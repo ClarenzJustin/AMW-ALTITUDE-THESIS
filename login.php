@@ -3,21 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Altitude Login</title>
-    <link rel="stylesheet" href="logstyle.css">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <img src="images/Logo.png" alt="Altitude Logo" class="logo">
-        <h2>WELCOME</h2>
-        <p>Let's Get Started</p>
+        <form class="login-form" id="loginForm">
+            <img src="images\Logo2.png" alt="Login Logo" class="login-logo">
+            <input type="text" placeholder="Username (Mobile number)" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">LOG IN</button>
+        </form>
     </div>
-    <div class="bottom-box">
-        <p class="greeting">Good Morning, Baguio!</p>
-        <div class="buttons">
-            <button onclick="location.href='login_page.php'">LOGIN</button>
-            <button onclick="location.href='register_page.php'">REGISTER</button>
-        </div>
-    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
