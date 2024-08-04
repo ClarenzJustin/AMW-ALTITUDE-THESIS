@@ -206,7 +206,7 @@ body {
 }
 
 .header-home img {
-    height: 50px;
+    height: 80px;
 }
 
 .container-home {
@@ -233,10 +233,14 @@ body {
 }
 
 .box {
-    margin-top: 20px;
+    width: 300px;
+    height: 200px;
+    margin: 20px auto;
     padding: 20px;
     border: 1px solid #ccc;
+    border-radius: 10px;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .box + .box {
@@ -250,9 +254,10 @@ body {
 }
 
 .box button {
-    background-color: yellow;
+    background-color: rgb(241, 182, 52);
     color: black;
     border: none;
+    border-radius: 10px;
     padding: 10px 20px;
     font-size: 16px;
     cursor: pointer;
