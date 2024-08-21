@@ -9,14 +9,14 @@
 <body>
     <div class="overlay" id="overlay"></div>
     <div class="container">
-        <form class="registration-form" id="registrationForm">
+        <form class="registration-form" id="registration-form" action="reg.php" method="POST">
             <h1>Registration</h1>
-            <input type="text" placeholder="First Name" required>
-            <input type="text" placeholder="Last Name" required>
-            <input type="text" placeholder="Username" required>
-            <input type="password" placeholder="Password" required>
-            <input type="confirmPassword" placeholder="Confirm Password" required>
-            <input type="tel" placeholder="Phone Number" required>
+            <input type="text" id="fName" name="fName" placeholder="First Name" required>
+            <input type="text" id="lName" name="lName" placeholder="Last Name" required>
+            <input type="text" id="userName" name="userName" placeholder="Username" required>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <input type="password" id="cpassword" name="cpassword" placeholder="Confirm Password" required>
+            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" required>
             <button type="submit">Register</button>
         </form>
     </div>
