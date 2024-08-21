@@ -22,31 +22,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (strlen($password) < 8 || strlen($password) > 16) {
-            $errors[] = "Password must be 8 to 16 characters in length";
-        }
-
-    // Prepare and execute the insertion into the `accounts` table
-    $sql = "INSERT INTO accounts (Username, Password, Forgot_Pass, Status, Acc_Type) VALUES (?, ?, ?, ?, ?)";
-    if ($stmt = $conn->prepare($sql)) {
-        $stmt->bind_param("sssss", $username, $password, $forgot_pass, $status, $acc_type);
-        $stmt->execute();
-
-        $acc_id = $stmt->insert_id;
-        $stmt->close();
-
-        $sql = "INSERT INTO mechanic_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Status) VALUES (?, ?, ?, ?, ?)";
-        if ($stmt = $conn->prepare($sql)) {
-            $stmt->bind_param("issss", $acc_id, $fName, $lName, $pNum, $mech_status);
-            $stmt->execute();
-            $stmt->close();
-        } else {
-            echo 'Error preparing statement for mechanic_credentials.';
-        }
-    } else {
-        echo 'Error preparing statement for accounts.';
+        $errors[] = "Password must be 8 to 16 characters in length";
     }
-    echo 'Registration successful!';
-}
 
-$conn->close();
+    $checkUsernameSql = "SELECT COUNT(*) FROM accounts WHERE Username = ?";
+    $checkUsernameStmt = $conn->prepare($checkUsernameSql);
+    $checkUsernameStmt->bind_param("s", $username);
+    $checkUsernameStmt->execute();
+    $checkUsernameStmt->bind_result($usernameCount);
+    $checkUsernameStmt->fetch();
+    $checkUsernameStmt->close();
+
+    if ($usernameCount > 0) {
+        $errors[] = "Username already taken";
+    }
+
+    if (empty($errors)) {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $sqlAcc = "INSERT INTO accounts (Username, Password, Forgot_Pass, Status, Acc_Type) VALUES (?, ?, ?, ?, ?)";
+        $stmtAcc = $conn->prepare($sqlAcc);
+        $stmtAcc->bind_param("sssss", $username, $hashedPassword, $forgot_pass, $status, $acc_type);
+
+        if ($stmtAcc->execute()) {
+            $acc_id = $stmtAcc->insert_id;
+
+            $sqlMech = "INSERT INTO mechanic_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Status) VALUES (?, ?, ?, ?, ?)";
+            $stmtMech = $conn->prepare($sqlMech);
+            $stmtMech->bind_param("issss", $acc_id, $fName, $lName, $pNum, $mech_status);
+
+            if ($stmtMech->execute()) {
+                echo "<script>
+                        alert('Account Successfully Registered');
+                        window.location.href = 'index.php';
+                      </script>";
+            } else {
+                $errors[] = $stmtMech->error;
+            }
+            $stmtMech->close();
+        } else {
+            $errors[] = $stmtAcc->error;
+        }
+        $stmtAcc->close();
+    }
+    if (!empty($errors)) {
+        foreach ($errors as $error) {
+            echo "<script>alert('$error');</script>";
+        }
+    }
+    $conn->close();
+}
 ?>
+
