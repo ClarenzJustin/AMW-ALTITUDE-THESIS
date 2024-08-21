@@ -1,4 +1,4 @@
-document.getElementById('registrationForm').addEventListener('submit', function(event) {
+document.getElementById('registration-form').addEventListener('submit', function(event) {
     event.preventDefault();
     document.getElementById('overlay').style.display = 'block';
     document.getElementById('popup').style.display = 'block';
