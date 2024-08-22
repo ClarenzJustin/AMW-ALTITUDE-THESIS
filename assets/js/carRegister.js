@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const carFeatures = [
                             //testing lang to
-        {icon: '🚗', text: 'Feature 1', link: 'feature1.php'},
+        {icon: '🚗', text: 'Chevrolet', link: 'manufacturers/chevrolet.php'},
         {icon: '🚙', text: 'Feature 2', link: 'feature2.php'},
         {icon: '🌊', text: 'Feature 3', link: 'feature3.php'},
         {icon: '🤭', text: 'Feature 4', link: 'feature4.php'},
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
         {icon: '😍', text: 'Feature 12', link: 'feature12.php'},
         {icon: '😥', text: 'Feature 13', link: 'feature13.php'},
         {icon: '😭', text: 'Feature 14', link: 'feature14.php'},
-        {icon: '🤔', text: 'Feature 15', link: 'feature15.php'},
+        {icon: '🤔', text: 'Feature 144', link: 'feature144.php'},
     ];
     
     //dito igegenarate yung carBox
