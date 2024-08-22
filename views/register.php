@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration Form</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
     <div class="overlay" id="overlay"></div>
     <div class="container">
-        <form class="registration-form" id="registration-form" action="reg.php" method="POST">
+        <form class="registration-form" id="registration-form" action="../core/reg.php" method="POST">
             <h1>Registration</h1>
             <input type="text" id="fName" name="fName" placeholder="First Name" required>
             <input type="text" id="lName" name="lName" placeholder="Last Name" required>
@@ -23,7 +23,7 @@
 
     <div class="popup" id="popup">
         <div class="popup-content">
-            <img src="images\check.png" alt="Check Logo" class="check-logo">
+            <img src="../assets/images/check.png" alt="Check Logo" class="check-logo">
             <h1>Success!</h1>
             <h2>Thank you  for registering</h2>
             <p class="message">message</p>
@@ -31,6 +31,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="../assets/js/register.js"></script>
 </body>
 </html>
