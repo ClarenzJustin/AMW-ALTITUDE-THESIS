@@ -21,6 +21,7 @@
         </form>
     </div>
 
+<!--
     <div class="popup" id="popup">
         <div class="popup-content">
             <img src="../assets/images/check.png" alt="Check Logo" class="check-logo">
@@ -30,7 +31,6 @@
             <button id="okButton">OK</button>
         </div>
     </div>
-
-    <script src="../assets/js/register.js"></script>
+    <script src="../assets/js/register.js"></script> -->
 </body>
 </html>

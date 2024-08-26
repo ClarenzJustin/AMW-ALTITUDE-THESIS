@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($stmtMech->execute()) {
                 echo "<script>
                         alert('Account Successfully Registered');
-                        window.location.href = 'index.php';
+                        window.location.href = '../index.php';
                       </script>";
             } else {
                 $errors[] = $stmtMech->error;
@@ -67,7 +67,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!empty($errors)) {
         foreach ($errors as $error) {
-            echo "<script>alert('$error');</script>";
+            echo "<script>alert('$error');
+                   window.location.href = '../views/register.php';
+            </script>";
         }
     }
     $conn->close();
