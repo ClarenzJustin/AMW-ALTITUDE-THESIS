@@ -20,10 +20,16 @@ if ($result->num_rows > 0) {
         header("Location: ../views/homepage.php?username=" . urlencode($row['Username']) . "&acc_type=" . urlencode($row['Acc_Type']));
         exit();
     } else {
-        echo "Invalid username or password";
+        echo "<script>
+               alert('Invalid username or password');
+               window.location.href = '../views/login.php';
+              </script>";
     }
 } else {
-    echo "Account not found";
+    echo "<script>
+           alert('Account not found');
+           window.location.href = '../views/login.php';
+          </script>";
 }
 
 $loginstmt->close();
