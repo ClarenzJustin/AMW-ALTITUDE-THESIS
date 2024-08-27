@@ -24,7 +24,7 @@
 
     <div class="footer-home">
         <button class="footer-button" alt="home-home">
-            <img src="../assets/images/ome.png" alt="homeButton">
+            <img src="../assets/images/home.png" alt="homeButton">
             Home
         </button>
         <button class="footer-button" alt="logout-home">

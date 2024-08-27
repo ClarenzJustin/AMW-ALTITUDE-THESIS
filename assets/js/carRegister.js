@@ -14,21 +14,37 @@ document.addEventListener('DOMContentLoaded', function() {
     
     .then(data => {
         console.log('Parsed JSON:', data);
+        const records = data.results;
         const dropdown = document.getElementById('car-dropdown');
-        if (data.records) {
-            data.records.forEach(record => {
-                const option = document.createElement('option');
-                option.value - record.fields.make || 'Unknown'; //testing kung undefined yung 'make'
-                option.textContent = record.fields.make || 'Unknown';
-                dropdown.appendChild(option);
+        if (Array.isArray(records)) {
+            const uniqueMakes = new Set();
+
+            records.forEach(record => {
+                const make = record.make;
+                if(make && !uniqueMakes.has(make)) {
+                    const option = document.createElement('option');
+                    option.value = make;
+                    option.textContent = make;
+                    dropdown.appendChild(option);
+                    uniqueMakes.add(make);
+
+                    // generate carBox
+                    const carBox = document.createElement('div');
+                    carBox.className = 'carBox';
+                    carBox.innerHTML = `<div class="carBox-icon">🚗</div><div class="carBox-text">${make}</div>`;
+                    carBox.onclick = () => window.location.href = `manufacturers/${make.toLowerCase()}.php`;
+                    container.appendChild(carBox);
+                    console.log('carBox added:', carBox);
+                }
             });
         } else {
-            console.error ('Expected "records" array in API response')
+            console.error('Expected an array in API response');
         }
     })
     
     .catch(error => console.error('Error Fetching API: ', error));
     
+   /*
     const carFeatures = [
                             //testing lang to
         {icon: '🚗', text: 'Chevrolet', link: 'manufacturers/chevrolet.php'},
@@ -47,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
         {icon: '😭', text: 'Feature 14', link: 'feature14.php'},
         {icon: '🤔', text: 'Feature 144', link: 'feature144.php'},
     ];
-    
+     */
     //dito igegenarate yung carBox
     
     const container = document.getElementById('register-container');
@@ -64,4 +80,5 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
         console.error('Container not found!');
     }
+       
 });
