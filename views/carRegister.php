@@ -1,3 +1,7 @@
+<?php
+require('../core/sessionValidation.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,14 +11,18 @@
     <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body class="carRegister-body">
-    <button id="back-button" onclick="window.location.href='homepage.php'">Back</button>
+    <div class="inv-navbar">
+        <button id="back-button" onclick="window.location.href='homepage.php'">Back</button> 
+    </div>
 
-    <div id="topQuestion">Which car do you drive?</div>
-
-    <select name="car-dropdown" id="car-dropdown"></select>
-
-    <div id="register-container">
-        <!-- Mga Generated Boxes dito mapupunta -->
+    <div id="content-wrapper">
+        <h1 id="topQuestion">Which car do you drive?</>
+        <select name="car-dropdown" id="car-dropdown">
+            <!-- car-dropdown options -->
+        </select>
+        <div id="register-container">
+            <!-- Mga Generated Boxes dito mapupunta -->
+        </div>
     </div>
 
     <script src="../assets/js/carRegister.js"></script>

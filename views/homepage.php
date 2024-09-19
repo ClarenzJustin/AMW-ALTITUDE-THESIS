@@ -1,3 +1,7 @@
+<?php
+require('../core/sessionValidation.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +16,7 @@
     </div>
 
     <div class="container-home">
-        <h1>Goodmorning, User!</h1>
+        <h1>Goodmorning, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
         <div class="profile-pic"></div>
         <div class="box">
             <img src="../assets/images/sedan.png" alt="sedan">
@@ -33,7 +37,7 @@
             <img src="../assets/images/request.png" alt="requestButton">
             Request
         </button>
-        <button class="footer-button" alt="logout-home">
+        <button id="logout-home" class="footer-button" alt="logout-home">
             <img src="../assets/images/logout.png" alt="logoutButton">
             Logout
         </button>

@@ -43,29 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
     })
     
     .catch(error => console.error('Error Fetching API: ', error));
-    
-   /*
-    const carFeatures = [
-                            //testing lang to
-        {icon: '🚗', text: 'Chevrolet', link: 'manufacturers/chevrolet.php'},
-        {icon: '🚙', text: 'Feature 2', link: 'feature2.php'},
-        {icon: '🌊', text: 'Feature 3', link: 'feature3.php'},
-        {icon: '🤭', text: 'Feature 4', link: 'feature4.php'},
-        {icon: '🤗', text: 'Feature 5', link: 'feature5.php'},
-        {icon: '🥰', text: 'Feature 6', link: 'feature6.php'},
-        {icon: '💖', text: 'Feature 7', link: 'feature7.php'},
-        {icon: '😅', text: 'Feature 8', link: 'feature8.php'},
-        {icon: '😘', text: 'Feature 9', link: 'feature9.php'},
-        {icon: '😊', text: 'Feature 10', link: 'feature10.php'},
-        {icon: '🥵', text: 'Feature 11', link: 'feature11.php'},
-        {icon: '😍', text: 'Feature 12', link: 'feature12.php'},
-        {icon: '😥', text: 'Feature 13', link: 'feature13.php'},
-        {icon: '😭', text: 'Feature 14', link: 'feature14.php'},
-        {icon: '🤔', text: 'Feature 144', link: 'feature144.php'},
-    ];
-     */
+
     //dito igegenarate yung carBox
-    
     const container = document.getElementById('register-container');
     if (container) {
         console.log('Container found:', container);

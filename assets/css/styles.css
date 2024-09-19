@@ -404,9 +404,13 @@ body {
 
 /* carRegister.php */
 
-.carRegister-body {
+.inv-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
     background-color: white;
-    margin: 20px;
 }
 
 #back-button {
@@ -415,13 +419,30 @@ body {
     left: 20px;
     padding: 10px 20px;
     background-color: white;
-    border: none;
+    border: 1px solid #ccc;
     border-radius: 5px;
     cursor: pointer;
+    margin: 10px;
+    z-index: 1;
+}
+
+.carRegister-body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
+
+#content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin-top: 20px;
 }
 
 #topQuestion {
-    margin-top: 60px;
+    margin-bottom: 30px;
     font-size: 30px;
     color: #0099ff;
     text-align: center;
@@ -429,29 +450,29 @@ body {
 }
 
 #car-dropdown {
-    margin-top: 20px;
+    display: block;
+    margin: 0 auto;
     padding: 10px;
     font-size: 18px;
-    width: 50%;
-    max-width: 400px;
+    width: 300px;
+    margin-bottom: 20px;
 }
 
 #register-container {
-    margin-top: 20px;
     display: grid;
-    grid-template-columns: repeat(3,1fr);
-    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-items: center;
     max-width: 1200px;
-    max-height: 200px;
-    padding: 10px;
+    margin-top: 20px;
+    max-height: 700px;
     overflow-y: auto;
-    display: grid;
-    gap: 10px;
+    padding: 10px;
 }
 
 .carBox {
-    width: 100px;
-    max-width: 150px;
+    width: 120px;
     height: 150px;
     display: flex;
     flex-direction: column;
