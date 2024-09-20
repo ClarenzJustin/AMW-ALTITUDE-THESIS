@@ -14,8 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Set default values
     $forgot_pass = 0;
     $status = 'Offline';
-    $acc_type = 'Mechanic';
-    $mech_status = 'Off Duty';
+    $acc_type = 'CarOwner';
+    $pfp = 'sample';
 
     if ($password !== $cpassword) {
         $errors[] = "Password and confirm password do not match";
@@ -47,9 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($stmtAcc->execute()) {
             $acc_id = $stmtAcc->insert_id;
 
-            $sqlMech = "INSERT INTO mechanic_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Status) VALUES (?, ?, ?, ?, ?)";
+            $sqlMech = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Pfp) VALUES (?, ?, ?, ?, ?)";
             $stmtMech = $conn->prepare($sqlMech);
-            $stmtMech->bind_param("issss", $acc_id, $fName, $lName, $pNum, $mech_status);
+            $stmtMech->bind_param("issss", $acc_id, $fName, $lName, $pNum, $pfp);
 
             if ($stmtMech->execute()) {
                 echo "<script>
