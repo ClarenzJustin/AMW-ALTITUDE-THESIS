@@ -47,19 +47,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($stmtAcc->execute()) {
             $acc_id = $stmtAcc->insert_id;
 
-            $sqlMech = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Pfp) VALUES (?, ?, ?, ?, ?)";
-            $stmtMech = $conn->prepare($sqlMech);
-            $stmtMech->bind_param("issss", $acc_id, $fName, $lName, $pNum, $pfp);
+            $sqlUser = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Pfp) VALUES (?, ?, ?, ?, ?)";
+            $stmtUser = $conn->prepare($sqlUser);
+            $stmtUser->bind_param("issss", $acc_id, $fName, $lName, $pNum, $pfp);
 
-            if ($stmtMech->execute()) {
+            if ($stmtUser->execute()) {
                 echo "<script>
                         alert('Account Successfully Registered');
                         window.location.href = '../index.php';
                       </script>";
             } else {
-                $errors[] = $stmtMech->error;
+                $errors[] = $stmtUser->error;
             }
-            $stmtMech->close();
+            $stmtUser->close();
         } else {
             $errors[] = $stmtAcc->error;
         }
