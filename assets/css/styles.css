@@ -43,7 +43,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
 }
 
 .registration-form button {
@@ -54,7 +54,7 @@ body {
     border-radius: 10px;
     color: black;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
     cursor: pointer;
     text-align: center;
 }
@@ -63,13 +63,13 @@ body {
     background-color: white;
 }
 
-.overlay  {
+.overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.7);
+    background: rgba(0, 0, 0, 0.7);
     display: none;
     z-index: 1000;
 }
@@ -82,7 +82,7 @@ body {
     background: #0099ff;
     padding: 20px;
     border-radius: 20px;
-    box-shadow:  0 0 10px rgba(0,0,0,0.3);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     display: none;
     z-index: 10001;
     text-align: center;
@@ -94,7 +94,7 @@ body {
 }
 
 .popup-content h1 {
-    color:  white;
+    color: white;
     margin-bottom: 10px;
 }
 
@@ -138,7 +138,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
 }
 
 .login-form button {
@@ -149,7 +149,7 @@ body {
     border-radius: 10px;
     color: black;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
     cursor: pointer;
     text-align: center;
 }
@@ -172,7 +172,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
 }
 
 .login-form button {
@@ -183,7 +183,7 @@ body {
     border-radius: 10px;
     color: black;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
     cursor: pointer;
     text-align: center;
 }
@@ -199,7 +199,7 @@ body {
 }
 
 .header-home {
-    background-color: #0099ff;
+    background-color: #1360B6;
     color: white;
     text-align: center;
     padding: 20px 0;
@@ -243,7 +243,7 @@ body {
     box-sizing: border-box;
 }
 
-.box + .box {
+.box+.box {
     margin-top: 15px;
 }
 
@@ -274,7 +274,7 @@ body {
     box-sizing: border-box;
 }
 
-.adminbox + .adminbox {
+.adminbox+.adminbox {
     margin-top: 15px;
 }
 
@@ -326,7 +326,7 @@ body {
     align-items: center;
     min-height: 100vh;
     background-color: #f8c726;
-    font-family: Arial, sans-serif; 
+    font-family: Arial, sans-serif;
 }
 
 .admin-form {
@@ -348,7 +348,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
 }
 
 .admin-form button {
@@ -359,7 +359,7 @@ body {
     border-radius: 10px;
     color: black;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
     cursor: pointer;
     text-align: center;
 }
@@ -382,7 +382,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
 }
 
 .admin-form button {
@@ -393,7 +393,7 @@ body {
     border-radius: 10px;
     color: black;
     font-size: 1rem;
-    font-weight: bold; 
+    font-weight: bold;
     cursor: pointer;
     text-align: center;
 }
@@ -497,4 +497,86 @@ body {
     margin-top: 10px;
     font-size: 15px;
     text-align: center;
+}
+
+/* profile.php */
+
+body.profile-page {
+    display: block;
+    justify-content: normal;
+    align-items: normal;
+    min-height: auto;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.profile-header {
+    background-color: #1360B6;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.profile-header h1 {
+    padding-top: 30px;
+    font-size: 30px;
+}
+
+.profile-container {
+    text-align: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 400px;
+    margin: auto;
+}
+
+.profile-container img {
+    height: 80px;
+    margin-bottom: 50px;
+}
+
+.profile-field {
+    text-align: left;
+}
+
+.profile-field .label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.profile-field .value {
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid #dfdfdf;
+}
+
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.btn {
+    display: block;
+    padding: 10px 10px;
+    margin: 20px auto;
+    width: 200px;
+    border: none;
+    color: white;
+    background-color: #ffc107;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #e0a800;
 }
