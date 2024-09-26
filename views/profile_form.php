@@ -1,5 +1,6 @@
 <?php
 require('../core/sessionValidation.php');
+require('../core/profile.php'); // This file should fetch the user data
 ?>
 
 <!DOCTYPE html>
@@ -20,17 +21,17 @@ require('../core/sessionValidation.php');
 
       <div class="profile-field">
         <span class="label">First Name</span>
-        <span class="value" id="firstName"></span>
+        <span class="value"><?php echo $firstName; ?></span>
       </div>
 
       <div class="profile-field">
         <span class="label">Last Name</span>
-        <span class="value" id="lastName"></span>
+        <span class="value"><?php echo $lastName; ?></span>
       </div>
-      
+
       <div class="profile-field">
         <span class="label">Mobile Number</span>
-        <span class="value" id="mobileNumber"></span>
+        <span class="value"><?php echo $mobileNumber; ?></span>
       </div>
 
       <button class="btn">Edit Profile</button>
@@ -38,4 +39,3 @@ require('../core/sessionValidation.php');
     </div>
 </body>
 </html>
-

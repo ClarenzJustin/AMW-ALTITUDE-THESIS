@@ -17,7 +17,7 @@ require('../core/sessionValidation.php');
 
     <div class="container-home">
         <h1>Goodmorning, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
-        <a href="profile.php" div class="profile-pic"></a></div>
+        <a href="profile_form.php" div class="profile-pic"></a></div>
         <div class="box">
             <img src="../assets/images/sedan.png" alt="sedan">
             <button id ="carRegister" class="carRegister" alt="carRegister">Register New Car Information</button>
