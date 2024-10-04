@@ -764,3 +764,26 @@ input[type="tel"] {
     margin: 0 0 15px;
 }
 
+/* adminApps.php */
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.appointment-history-button {
+    padding: 10px 20px;
+    background-color: transparent;
+    border: 2px solid #007BFF;
+    border-radius: 15px;
+    color: #007BFF;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.appointment-history-button:hover {
+    background-color: #007BFF;
+    color: white;
+}
+

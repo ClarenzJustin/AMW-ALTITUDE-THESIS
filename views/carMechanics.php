@@ -27,13 +27,13 @@ if ($result) {
     </div>
 
     <div class="container-home">
-        <h1>Car Mechanics Management</h1>
+        <h1>Car Mechanics</h1>
         <div class="adminbox">
-            <h2>Mechanics List</h2>
+            <h2>Name:       Status:</h2>
             <div id="mechanics-container">
                 <?php foreach ($mechanics as $mechanic): ?>
                     <div class="mechanic-item">
-                        <span>Name: <?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?></span>
+                        <span><?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?></span>
                         <button class="status-button <?php echo strtolower(str_replace(' ', '-', $mechanic['Status'])); ?>" onclick="showPopup('<?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?>', '<?php echo $mechanic['Status']; ?>')">
                             <?php echo $mechanic['Status']; ?>
                         </button>
