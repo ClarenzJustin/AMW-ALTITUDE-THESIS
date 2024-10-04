@@ -9,10 +9,10 @@
 
 <body class="admin-body">
     <div class="container">
-        <form class="admin-form" id="adminForm">
+        <form class="admin-form" id="adminForm" action="../core/adminlog.php" method="POST">
             <img src="../assets/images/Logo2.png" alt="Login Logo" class="login-logo">
-            <input type="text" placeholder="First Name" required>
-            <input type="password" placeholder="Password" required>
+            <input type="text" name="username" placeholder="First Name" required>
+            <input type="password" name="password" placeholder="Password" required>
             <button type="submit">LOG IN</button>
         </form>
     </div>

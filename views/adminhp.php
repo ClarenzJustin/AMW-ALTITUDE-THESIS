@@ -1,5 +1,5 @@
 <?php
-require('../core/sessionValidation.php');
+require('../core/adminSesVal.php');
 ?>
 
 <!DOCTYPE html>
@@ -19,20 +19,24 @@ require('../core/sessionValidation.php');
         <h1>Good Morning, Admin!</h1>
         <div class="adminbox">
             <img src="../assets/images/insurance.png" alt="insurance">
-            <button class="information" alt="information">Car Mechanics</button>
+            <button class="information" onclick="window.location.href='carMechanics.php'" alt="information">Car Mechanics</button>
         </div>
         <div class="adminbox">
             <img src="../assets/images/sedan.png" alt="sedan">
-            <button class="information" alr="information">APPOINTMENTS</button>
+            <button class="information" onclick="window.location.href='adminApps.php'" alt="information">APPOINTMENTS</button>
         </div>
     </div>
 
     <div class="footer-home">
-        <button class="footer-button" alt="home-home">
-            <img src="../assets/images/home.png" alt="homeButton">
-            Home
+        <button class="footer-button" onclick="window.location.href='adminServices.php'" alt="services-home">
+            <img src="../assets/images/services.png" alt="servicesButton">
+            Services
         </button>
-        <button class="footer-button" alt="logout-home">
+        <button class="footer-button" onclick="window.location.href='adminRecords.php'" alt="records-home">
+            <img src="../assets/images/request.png" alt="recordsButton">
+            Records
+        </button>
+        <button class="footer-button" onclick="window.location.href='../core/adminlogout.php'" alt="logout-home">
             <img src="../assets/images/logout.png" alt="logoutButton">
             Logout
         </button>
