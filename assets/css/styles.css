@@ -593,6 +593,77 @@ input[type="tel"] {
     background-color: #e0a800;
 }
 
+/* updateProfile.php */
+body.update-profile {
+    display: block;
+    justify-content: normal;
+    align-items: normal;
+    min-height: auto;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.update-header {
+    background-color: #1360B6;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 45px;
+}
+
+.update-header h1 {
+    padding-top: 30px;
+    font-size: 30px;
+}
+
+.update-container {
+    text-align: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 400px;
+    margin: auto;
+}
+
+.update-field {
+    text-align: left;
+}
+
+.update-field .label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: block;
+    padding: 10px 10px;
+    margin: 20px auto;
+    width: 200px;
+    border: none;
+    color: white;
+    background-color: #ffc107;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #e0a800;
+}
+
 /* carModel.php */
 .carModel-body {
     font-family: Arial, sans-serif;
@@ -611,9 +682,9 @@ input[type="tel"] {
     padding: 20px 15px;
     background-color: white;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    position: relative;   
-    top: 0;            
-    width: 100%;       
+    position: relative;
+    top: 0;
+    width: 100%;
 }
 
 .model-header h1 {
@@ -621,8 +692,8 @@ input[type="tel"] {
     color: #0099ff;
     font-weight: 600;
     flex-grow: 1;
-    text-align: center; 
-    
+    text-align: center;
+
 }
 
 .model-header button {
@@ -702,10 +773,21 @@ input[type="tel"] {
     font-weight: bold;
 }
 
-.on-going-job { background-color: #FFC107; }
-.unavailable { background-color: #DC3545; }
-.available { background-color: #28A745; }
-.OFF-DUTY { background-color: gray; }
+.on-going-job {
+    background-color: #FFC107;
+}
+
+.unavailable {
+    background-color: #DC3545;
+}
+
+.available {
+    background-color: #28A745;
+}
+
+.OFF-DUTY {
+    background-color: gray;
+}
 
 .cmpopup {
     display: none;
@@ -798,4 +880,3 @@ input[type="tel"] {
     background-color: #007BFF;
     color: white;
 }
-
