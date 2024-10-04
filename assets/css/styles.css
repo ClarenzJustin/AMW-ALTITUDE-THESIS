@@ -117,6 +117,18 @@ body {
     cursor: pointer;
 }
 
+.error-message {
+    width: 100%;
+    margin-bottom: 1%;
+    margin-top: -3%;
+    padding-top: 1%;
+    background-color: red;
+    height: 30px;
+    color: white;
+    display: none;
+}
+
+
 /* login.php */
 
 .login-form {

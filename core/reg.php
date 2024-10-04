@@ -1,21 +1,39 @@
 <?php
 include 'db.php';
 
+$fName = '';
+$lName = '';
+$username = '';
+$password = '';
+$cpassword = '';
+$pNum = '';
+
 $errors = array();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $fName = $_POST['fName'];
-    $lName = $_POST['lName'];
-    $username = $_POST['userName'];
-    $password = $_POST['password'];
-    $cpassword = $_POST['cpassword'];
-    $pNum = $_POST['pNum'];  // This should be treated as a string (which it already is)
+    $fName = isset($_POST['fName']) ? $_POST['fName'] : '';
+    $lName = isset($_POST['lName']) ? $_POST['lName'] : '';
+    $username = isset($_POST['userName']) ? $_POST['userName'] : '';
+    $password = isset($_POST['password']) ? $_POST['password'] : '';
+    $cpassword = isset($_POST['cpassword']) ? $_POST['cpassword'] : '';
+    $pNum = isset($_POST['pNum']) ? $_POST['pNum'] : ''; // This should be treated as a string (which it already is)
 
     // Set default values
     $forgot_pass = 0;
     $status = 'Offline';
     $acc_type = 'CarOwner';
     $pfp = 'sample';  // Default profile picture
+
+    $nameWarning = '';
+    // Function to validate names and username
+    function containsInvalidCharacters($input) {
+        return !preg_match('/^[a-zA-Z]+$/', $input) || empty($input);
+    }
+
+    // Validate first name, last name, and username for invalid characters
+    if (containsInvalidCharacters($fName) || containsInvalidCharacters($lName) || containsInvalidCharacters($username)) {
+        $nameWarning = "Invalid input!";
+    }
 
     // Validate password
     if ($password !== $cpassword) {
