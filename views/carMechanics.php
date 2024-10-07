@@ -21,72 +21,90 @@ if ($result) {
     <title>Car Mechanics</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body class="homepage-body">
-    <div class="header-home">
-        <img src="../assets/images/Logo2.png" alt="Logo2">
+<body class="car-mechanics">
+    <div class="cmech-header">
+        <img src="../assets/images/Logo2.png" alt="Altitude">
     </div>
 
-    <div class="container-home">
+    <div class="cmech-content">
         <h1>Car Mechanics</h1>
-        <div class="adminbox">
-            <h2>Name:       Status:</h2>
-            <div id="mechanics-container">
-                <?php foreach ($mechanics as $mechanic): ?>
-                    <div class="mechanic-item">
-                        <span><?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?></span>
-                        <button class="status-button <?php echo strtolower(str_replace(' ', '-', $mechanic['Status'])); ?>" onclick="showPopup('<?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?>', '<?php echo $mechanic['Status']; ?>')">
-                            <?php echo $mechanic['Status']; ?>
-                        </button>
-                    </div>
-                <?php endforeach; ?>
-            </div>
+
+        <div class="cmech-labels">
+            <span>Name:</span>
+            <span>Status</span>
         </div>
+
+        <ul class="mechanic-list">
+            <?php foreach ($mechanics as $mechanic): ?>
+                <li class="mechanic-item">
+                    <span class="mechanic-name"><?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?></span>
+                    <button class="status <?php echo strtolower(str_replace(' ', '-', $mechanic['Status'])); ?>" 
+                    onclick="openPopup('<?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?>', '<?php echo $mechanic['Status']; ?>')">
+                <?php echo $mechanic['Status']; ?>
+                </button>
+            </li>
+        <?php endforeach; ?>
+    </ul>
 
         <div class="add-remove-container">
             <button id="add-remove-mechanic-btn" onclick="showAddRemovePopup()">
                 <div class="icon-container">
                     <img src="../assets/images/editmech.png" alt="Edit Mechanic">
                 </div>
-            <span>Add / Remove Mechanic</span>
+                <span>ADD/REMOVE <br> MECHANIC</span>
             </button>
         </div>
     </div>
-
+    
     <div class="footer-home">
         <button class="footer-button" onclick="window.location.href='adminhp.php'" alt="home-home">
-            <img src="../assets/images/home.png" alt="homeButton">
-            Home
-        </button>
+            <img src="../assets/images/home.png" alt="homeButton">Home</button>
         <button class="footer-button" onclick="window.location.href='adminServices.php'" alt="services-home">
-            <img src="../assets/images/services.png" alt="servicesButton">
-            Services
-        </button>
+            <img src="../assets/images/services.png" alt="servicesButton">Services</button>
         <button class="footer-button" onclick="window.location.href='adminRecords.php'" alt="records-home">
-            <img src="../assets/images/request.png" alt="recordsButton">
-            Records
-        </button>
+            <img src="../assets/images/request.png" alt="recordsButton">Records</button>
         <button class="footer-button" onclick="window.location.href='../core/logout.php'" alt="logout-home">
-            <img src="../assets/images/logout.png" alt="logoutButton">
-            Logout
-        </button>
+            <img src="../assets/images/logout.png" alt="logoutButton">Logout</button>
     </div>
 
-    <div class="cmpopup" id="cmpopup">
-        <div class="cmpopup-content" id="cmpopup-content">
-            <h3 id="mechanic-name"></h3>
-            <p id="mechanic-status"></p>
-            <button onclick="closePopup()">Close</button>
+    <div id="status-popup" class="popup">
+        <div class="status-content">
+            <span class="close" onclick="closePopup()">&times;</span>
+            <h2>Select Status</h2>
+            <div class="status-options">
+                <button onclick="changeStatus('AVAILABLE')">AVAILABLE</button>
+                <button onclick="changeStatus('ON GOING JOB')">ON GOING JOB</button>
+                <button onclick="changeStatus('UNAVAILABLE')">UNAVAILABLE</button>
+                <button onclick="changeStatus('OFF DUTY')">OFF DUTY</button>
+            </div>
         </div>
     </div>
 
-    <div class="add-remove-popup" id="add-remove-popup">
-        <div class="add-remove-popup-content">
-            <h3>What would you like to do?</h3>
-            <button onclick="addMechanic()">Add</button>
-            <button onclick="removeMechanic()">Remove</button>
-            <button onclick="closeAddRemovePopup()">Close</button>
+    <div id="add-remove-popup" class="popup">
+    <div class="add-remove-content">
+        <span class="close" onclick="closeAddRemovePopup()">&times;</span>
+        <h2>Add or Remove Mechanic</h2>
+        <div id="add-mechanic">
+            <h3>Add Mechanic</h3>
+            <input type="text" id="add-first-name" placeholder="First Name" required>
+            <input type="text" id="add-last-name" placeholder="Last Name" required>
+            <input type="text" id="add-phone-number" placeholder="Phone Number" required>
+            <button onclick="addMechanic()">Add Mechanic</button>
+        </div>
+        <div id="remove-mechanic">
+            <h3>Remove Mechanic</h3>
+            <select id="remove-mechanic-select">
+                <option value="" disabled selected>Select a Mechanic</option>
+                <?php foreach ($mechanics as $mechanic): ?>
+                    <option value="<?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?>">
+                        <?php echo $mechanic['F_Name'] . ' ' . $mechanic['L_Name']; ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+            <button onclick="removeMechanic()">Remove Mechanic</button>
         </div>
     </div>
+</div>
 
     <script src="../assets/js/carMechanics.js"></script>
 </body>

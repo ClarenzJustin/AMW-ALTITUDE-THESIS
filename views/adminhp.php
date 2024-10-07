@@ -18,11 +18,11 @@ require('../core/adminSesVal.php');
     <div class="container-home">
         <h1>Good Morning, Admin!</h1>
         <div class="adminbox">
-            <img src="../assets/images/insurance.png" alt="insurance">
-            <button class="information" onclick="window.location.href='carMechanics.php'" alt="information">Car Mechanics</button>
+            <img src="../assets/images/mechanic.png" alt="insurance">
+            <button class="information" onclick="window.location.href='carMechanics.php'" alt="information">CAR MECHANICS</button>
         </div>
         <div class="adminbox">
-            <img src="../assets/images/sedan.png" alt="sedan">
+            <img src="../assets/images/car.png" alt="car">
             <button class="information" onclick="window.location.href='adminApps.php'" alt="information">APPOINTMENTS</button>
         </div>
     </div>

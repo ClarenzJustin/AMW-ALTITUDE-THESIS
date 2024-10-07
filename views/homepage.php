@@ -19,11 +19,11 @@ require('../core/sessionValidation.php');
         <h1>Goodmorning, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
         <a href="profile_form.php" div class="profile-pic"></a></div>
         <div class="box">
-            <img src="../assets/images/sedan.png" alt="sedan">
+            <img src="../assets/images/car.png" alt="sedan">
             <button id ="carRegister" class="carRegister" alt="carRegister">Register New Car Information</button>
         </div>
         <div class="box">
-            <img src="../assets/images/id.png" alt="id">
+            <img src="../assets/images/id2.png" alt="id">
             <button id ="updateProfile" class="updateProfile" alt="updateProfile">Update Profile Information</button>
         </div>
     </div>

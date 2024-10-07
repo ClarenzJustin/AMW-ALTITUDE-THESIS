@@ -49,7 +49,7 @@ if ($result) {
 
         <div class="button-container">
             <button class="appointment-history-button" onclick="window.location.href='appointmentHistory.php'">
-                Appointment History
+               APPOINTMENT HISTORY
             </button>
         </div>
         
