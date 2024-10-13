@@ -417,99 +417,89 @@ body {
 
 /* carRegister.php */
 
-.inv-navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 30px;
-    background-color: white;
+body.carRegister_body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    padding: 20px;
 }
 
-#back-button {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    padding: 10px 20px;
-    background-color: white;
+.carRegister_container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+}
+
+.carRegister_container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+#carRegisterForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#carRegisterForm label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+#carRegisterForm input,
+#carRegisterForm select {
+    padding: 10px;
+    margin-bottom: 20px;
     border: 1px solid #ccc;
     border-radius: 5px;
-    cursor: pointer;
-    margin: 10px;
-    z-index: 1;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease;
 }
 
-.carRegister-body {
-    background-color: white;
-    margin: 0;
-    padding: 0;
+#carRegisterForm input:focus,
+#carRegisterForm select:focus {
+    border-color: #007BFF;
+    outline: none;
 }
 
-#content-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    margin-top: 20px;
-}
-
-#topQuestion {
-    margin-bottom: 30px;
-    font-size: 30px;
-    color: #0099ff;
-    text-align: center;
-    width: 100%;
-}
-
-#car-dropdown {
-    display: block;
-    margin: 0 auto;
-    padding: 10px;
-    font-size: 18px;
-    width: 300px;
-    margin-bottom: 20px;
-}
-
-#register-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-items: center;
-    max-width: 1200px;
-    margin-top: 20px;
-    max-height: 700px;
-    overflow-y: auto;
-    padding: 10px;
-}
-
-.carBox {
-    width: 120px;
-    height: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: white;
-    border: 1px solid lightgray;
+#carRegisterForm button {
+    background-color: #007BFF;
+    color: #fff;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s ease;
 }
 
-.carBox:hover {
-    background-color: lightgray;
+#carRegisterForm button:hover {
+    background-color: #0056b3;
 }
 
-.carBox-icon {
-    font-size: 30px;
-}
+@media (max-width: 768px) {
+    .carRegister_container {
+        padding: 20px;
+    }
 
-.carBox-text {
-    margin-top: 10px;
-    font-size: 15px;
-    text-align: center;
+    #carRegisterForm input,
+    #carRegisterForm select {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #carRegisterForm button {
+        padding: 10px;
+        font-size: 14px;
+    }
 }
 
 /* profile.php */

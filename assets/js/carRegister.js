@@ -1,63 +1,75 @@
-//for debugging purposes DO NOT REMOVE unless project is finished
-console.log('carRegister.js loaded');
+const apiUrl = 'https://public.opendatasoft.com/api/records/1.0/search/?dataset=all-vehicles-model&rows=100';
 
-document.addEventListener('DOMContentLoaded', function() {
-    fetch('https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/all-vehicles-model/records?limit=20' , {
-        method: `GET`
-    })
-    .then(response => {
+async function fetchCarData() {
+    try {
+        const response = await fetch(apiUrl);
         if (!response.ok) {
-            throw new Error('response not ok');
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
-        return response.json();
-    })
-    
-    .then(data => {
-        console.log('Parsed JSON:', data);
-        const records = data.results;
-        const dropdown = document.getElementById('car-dropdown');
-        if (Array.isArray(records)) {
-            const uniqueMakes = new Set();
-
-            records.forEach(record => {
-                const make = record.make;
-                if(make && !uniqueMakes.has(make)) {
-                    const option = document.createElement('option');
-                    option.value = make;
-                    option.textContent = make;
-                    dropdown.appendChild(option);
-                    uniqueMakes.add(make);
-
-                    // generate carBox
-                    const carBox = document.createElement('div');
-                    carBox.className = 'carBox';
-                    carBox.innerHTML = `<div class="carBox-icon">🚗</div><div class="carBox-text">${make}</div>`;
-                    carBox.onclick = () => window.location.href = `manufacturers/${make.toLowerCase()}.php`;
-                    container.appendChild(carBox);
-                    console.log('carBox added:', carBox);
-                }
-            });
-        } else {
-            console.error('Expected an array in API response');
-        }
-    })
-    
-    .catch(error => console.error('Error Fetching API: ', error));
-
-    //dito igegenarate yung carBox
-    const container = document.getElementById('register-container');
-    if (container) {
-        console.log('Container found:', container);
-        carFeatures.forEach(feature => {
-            const carBox = document.createElement('div');
-            carBox.className = 'carBox';
-            carBox.innerHTML = `<div class="carBox-icon">${feature.icon}</div><div class="carBox-text">${feature.text}</div>`;
-            carBox.onclick = () => window.location.href = feature.link;
-            container.appendChild(carBox);
-            console.log('CarBox added:', carBox);
-        });
-    } else {
-        console.error('Container not found!');
+        const data = await response.json();
+        return data.records;
+    } catch (error) {
+        console.error('Error fetching car data:', error);
+        alert('Failed to load car data. Please try again.');
+        return [];
     }
-       
+}
+
+async function populateCarManufacturers() {
+    const carData = await fetchCarData();
+    const carManufacturerSelect = document.getElementById('carManufacturer');
+    const manufacturers = [...new Set(carData.map(car => car.fields.make))];
+
+    manufacturers.forEach(manufacturer => {
+        const option = document.createElement('option');
+        option.value = manufacturer;
+        option.textContent = manufacturer;
+        carManufacturerSelect.appendChild(option);
+    });
+}
+
+async function populateCarModels() {
+    const carData = await fetchCarData();
+    const selectedManufacturer = document.getElementById('carManufacturer').value;
+    const carModelSelect = document.getElementById('carModel');
+
+    carModelSelect.innerHTML = '<option value="">Select Model</option>';
+
+    if (selectedManufacturer) {
+        const filteredModels = carData
+            .filter(car => car.fields.make === selectedManufacturer)
+            .map(car => car.fields.model);
+
+        filteredModels.forEach(model => {
+            const option = document.createElement('option');
+            option.value = model;
+            option.textContent = model;
+            carModelSelect.appendChild(option);
+        });
+    }
+}
+
+document.getElementById('carManufacturer').addEventListener('change', populateCarModels);
+
+populateCarManufacturers();
+
+document.getElementById('carRegisterForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    // Capture form data
+    const carManufacturer = document.getElementById('carManufacturer').value;
+    const carModel = document.getElementById('carModel').value;
+    const fuelType = document.getElementById('fuelType').value;
+    const yearModel = parseInt(document.getElementById('yearModel').value, 10);
+    const plateNumber = document.getElementById('plateNumber').value;
+
+    if (yearModel < 1990 || yearModel > 2025) {
+        alert('Please enter a year model between 1990 and 2025.');
+        return;
+    }
+
+    if (carManufacturer && carModel && fuelType && yearModel && plateNumber) {
+        alert('Car registered successfully!');
+    } else {
+        alert('Please fill all the fields.');
+    }
 });
