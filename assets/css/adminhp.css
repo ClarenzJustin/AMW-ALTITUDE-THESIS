@@ -1,0 +1,162 @@
+/* Reset default browser margins and paddings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    overflow-x: hidden;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2E3A46;
+    padding: 10px 20px;
+    color: white;
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 100;
+}
+
+/* Navbar Elements */
+.navbar-left h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.toggle-button {
+    margin-left: 10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.icon-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: 60px;
+    background-color: white;
+    min-width: 100px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 200;
+}
+.dropdown-content a {
+    padding: 8px 12px;
+    display: block;
+    color: black;
+    text-decoration: none;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 60px;
+    background-color: #2E3A46;
+    position: fixed;
+    height: 100%;
+    overflow: hidden;
+    transition: width 0.3s, visibility 0.3s;
+    top: 60px;
+    z-index: 100;
+}
+
+/* Sidebar Content Hidden by Default */
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+.sidebar ul li {
+    padding: 15px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sidebar ul li span {
+    display: none; /* Hide the text initially */
+}
+.sidebar.expanded ul li span {
+    display: inline; /* Show text when expanded */
+}
+.dropdown-menu {
+    display: none;
+    padding-left: 20px;
+}
+
+/* Expand Sidebar */
+.sidebar.expanded {
+    width: 200px;
+}
+.sidebar.expanded ul li {
+    justify-content: flex-start;
+}
+
+/* Main Content */
+.main-container {
+    margin-left: 60px;
+    padding: 80px 20px;
+    transition: margin-left 0.3s;
+}
+.sidebar.expanded + .main-container {
+    margin-left: 200px;
+}
+
+/* Cards and Overview Section */
+.row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.card {
+    flex: 1;
+    padding: 20px;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 8px;
+}
+.card:hover {
+    background-color: #e0e0e0;
+}
+
+/* Overview Section */
+.overview-container {
+    margin-top: 20px;
+}
+.overview-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+#appointmentsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+#appointmentsTable th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}

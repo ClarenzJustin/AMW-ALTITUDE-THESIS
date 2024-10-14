@@ -44,10 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($updateStmt->execute()) {
         echo "<script>
         alert('Account Updated Successfuly');
-        window.location.href = '../views/updateProfile.php';
+        window.location.href = '../views/homepage.php';
        </script>";
     } else {
-        echo json_encode(["message" => "Failed to update profile"]);
+        echo json_encode(["success" => false, "message" => "Failed to update profile"]);
     }
     exit; // Prevent further execution after sending JSON response
 }
