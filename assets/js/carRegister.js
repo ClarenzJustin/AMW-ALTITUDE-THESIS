@@ -53,14 +53,26 @@ document.getElementById('carManufacturer').addEventListener('change', populateCa
 
 populateCarManufacturers();
 
-document.getElementById('carRegisterForm').addEventListener('submit', function (e) {
+document.getElementById('carRegisterForm').addEventListener('submit', async function (e) {
     e.preventDefault();
-    // Capture form data
-    const carManufacturer = document.getElementById('carManufacturer').value;
-    const carModel = document.getElementById('carModel').value;
-    const fuelType = document.getElementById('fuelType').value;
-    const yearModel = parseInt(document.getElementById('yearModel').value, 10);
-    const plateNumber = document.getElementById('plateNumber').value;
+    const formData = new FormData(this);
+
+    try {
+        const response = await fetch('carRegister.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('Car registered successfully!');
+            window.location.href = 'homepage.php';
+        } else {
+            alert('Failed to register car. Please try again.');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+    }
 
     if (yearModel < 1990 || yearModel > 2025) {
         alert('Please enter a year model between 1990 and 2025.');
