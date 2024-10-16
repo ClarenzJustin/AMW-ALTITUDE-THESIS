@@ -54,7 +54,6 @@ document.getElementById('carManufacturer').addEventListener('change', populateCa
 populateCarManufacturers();
 
 document.getElementById('carRegisterForm').addEventListener('submit', async function (e) {
-document.getElementById('carRegisterForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     const formData = new FormData(this);
 

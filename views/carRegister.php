@@ -18,26 +18,21 @@
     <form id="carRegisterForm" method="POST" action="../core/carReg.php">
         <label for="carManufacturer">Car Manufacturer</label>
         <select id="carManufacturer" name="carManufacturer" required>
-        <select id="carManufacturer" name="carManufacturer" required>
             <option value="">Select Manufacturer</option>
         </select>
 
         <label for="carModel">Car Model</label>
-        <select id="carModel" name="carModel" required>
         <select id="carModel" name="carModel" required>
             <option value="">Select Model</option>
         </select>
 
         <label for="fuelType">Fuel Type</label>
         <input type="text" id="fuelType" name="fuelType" placeholder="Enter Fuel Type" required>
-        <input type="text" id="fuelType" name="fuelType" placeholder="Enter Fuel Type" required>
 
         <label for="yearModel">Year Model</label>
         <input type="number" id="yearModel" name="yearModel" min="1990" max="2025" placeholder="Year Model" required>
-        <input type="number" id="yearModel" name="yearModel" min="1990" max="2025" placeholder="Year Model" required>
 
         <label for="plateNumber">Plate Number</label>
-        <input type="text" id="plateNumber" name="plateNumber" placeholder="Enter Plate Number" required>
         <input type="text" id="plateNumber" name="plateNumber" placeholder="Enter Plate Number" required>
 
         <button type="submit">Register Car</button>
