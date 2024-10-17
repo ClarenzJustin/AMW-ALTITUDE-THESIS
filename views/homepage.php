@@ -33,8 +33,8 @@ require('../core/sessionValidation.php');
             <img src="../assets/images/home.png" alt="homeButton">
             Home
         </button>
-        <button class="footer-button" alt="request-home">
-            <img src="../assets/images/request.png" alt="requestButton">
+        <button onclick="window.location.href='views/servRequest.php';" class="footer-button">
+            <img src="../assets/images/request.png" alt="Request Button">
             Request
         </button>
         <button id="logout-home" class="footer-button" alt="logout-home">
