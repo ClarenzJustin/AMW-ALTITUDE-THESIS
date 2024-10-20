@@ -1,6 +1,14 @@
 function openPopup(serviceTitle) {
     const popup = document.getElementById('servicePopup');
     const dimmedBackground = document.querySelector('.service-dimmed-background');
+
+    popup.classList.remove('hidden');
+    dimmedBackground.classList.remove('hidden');
+}
+
+function openShopPopup(serviceTitle) {
+    const popup = document.getElementById('servicePopup');
+    const dimmedBackground = document.querySelector('.service-dimmed-background');
     const popupServiceDesc = document.getElementById('popupServiceDesc');
 
     popupServiceDesc.textContent = serviceTitle;
