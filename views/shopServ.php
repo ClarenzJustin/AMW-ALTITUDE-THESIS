@@ -31,8 +31,8 @@ require('../core/db.php');
                     $serviceFee = htmlspecialchars($row['Service_Fee']);
                     $serviceIcon = !empty($row['Service_Icon']) ? htmlspecialchars($row['Service_Icon']) : 'servicetest1.png';
                     ?>
-                    <div class="service-card">
-                        <img src="../assets/images/<?php echo $serviceIcon; ?>" alt="<?php echo $serviceDesc; ?>" class="service-image" style="margin: 5px; max-width: 100%; height: auto;">
+                    <div class="service-card" onclick="openPopup('<?php echo $serviceDesc; ?>')">
+                        <img src="../assets/images/<?php echo $serviceIcon; ?>" alt="<?php echo $serviceDesc; ?>" class="service-image">
                         <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
                         <p class="service-price">$<?php echo $serviceFee; ?></p>
                     </div>
@@ -60,5 +60,17 @@ require('../core/db.php');
         </button>
     </div>
 
+    <div class="service-dimmed-background hidden" id="dimmedBackground" onclick="closePopup()"></div>
+
+    <div class="service-popup-container hidden" id="servicePopup">
+        <h2 class="popup-title">Service Details</h2>
+        <h3 id="popupServiceDesc" class="popup-title"></h3>
+        <button class="popup-button">Select a Car</button>
+        <button class="popup-button">Date</button>
+        <button class="popup-button">Time</button>
+        <button class="popup-submit-button">Submit</button>
+    </div>
+
+    <script src="../assets/js/service.js"></script>
 </body>
 </html>
