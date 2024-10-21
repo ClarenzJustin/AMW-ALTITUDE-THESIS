@@ -23,8 +23,8 @@ require('../core/sessionValidation.php');
             <button id ="carRegister" class="carRegister" alt="carRegister">Register New Car Information</button>
         </div>
         <div class="box">
-            <img src="../assets/images/id2.png" alt="id">
-            <button id ="updateProfile" class="updateProfile" alt="updateProfile">Update Profile Information</button>
+            <img src="../assets/images/appointment.png" alt="id">
+            <button id ="appointment" class="appointment" alt="appointment">My Appointments</button>
         </div>
     </div>
 

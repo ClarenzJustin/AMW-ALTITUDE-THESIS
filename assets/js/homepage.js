@@ -6,8 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
         window.location.href = 'carRegister.php';
     });
 
-    document.getElementById('updateProfile').addEventListener('click', function() {
-        window.location.href = 'updateProfile.php';
+    document.getElementById('appointment').addEventListener('click', function() {
+        window.location.href = 'myAppointments.php';
     });
 
     document.getElementById('logout-home').addEventListener('click', function() {

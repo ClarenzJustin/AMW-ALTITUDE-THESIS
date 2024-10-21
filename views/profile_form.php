@@ -34,8 +34,10 @@ require('../core/profile.php'); // This file should fetch the user data
         <span class="value"><?php echo $mobileNumber; ?></span>
       </div>
 
-      <button class="btn">Edit Profile</button>
-      <button class="btn">List of Cars</button>
+      <button id ="updateProfile" class="btn" alt="updateProfile">Update Profile </button>
+      <button id ="carList" class="btn" alt="carList">List of Cars</button>
     </div>
+
+    <script src="../assets/js/profileForm.js"></script>
 </body>
 </html>
