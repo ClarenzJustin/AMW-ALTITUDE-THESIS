@@ -1,6 +1,34 @@
 <?php
 require('../core/sessionValidation.php');
 require('../core/db.php');
+
+$loggedInAccID = $_SESSION['Acc_ID']; 
+
+$carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
+$carOwnerStmt = $conn->prepare($carOwnerQuery);
+$carOwnerStmt->bind_param("i", $loggedInAccID);
+$carOwnerStmt->execute();
+$carOwnerResult = $carOwnerStmt->get_result();
+
+if ($carOwnerResult->num_rows > 0) {
+    $carOwnerRow = $carOwnerResult->fetch_assoc();
+    $carOwnerID = $carOwnerRow['CarOwner_ID'];
+
+    $carQuery = "SELECT Plate_Num FROM car_information WHERE CarOwner_ID = ?";
+    $carStmt = $conn->prepare($carQuery);
+    $carStmt->bind_param("i", $carOwnerID);
+    $carStmt->execute();
+    $carResult = $carStmt->get_result();
+
+    $plateNumbers = [];
+    
+    while ($carRow = $carResult->fetch_assoc()) {
+        $plateNumbers[] = $carRow['Plate_Num'];
+    }
+} else {
+    $plateNumbers = [];
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -65,7 +93,14 @@ require('../core/db.php');
     <div class="service-popup-container hidden" id="servicePopup">
         <h2 class="popup-title">Home Service</h2>
         <input type="text" class="popup-input" placeholder="Location">
-        <button class="popup-button">Select a Car</button>
+        
+        <select class="popup-input" id="carSelect">
+            <option value="">Select a Car</option>
+            <?php foreach ($plateNumbers as $plateNum): ?>
+                <option value="<?php echo htmlspecialchars($plateNum); ?>"><?php echo htmlspecialchars($plateNum); ?></option>
+            <?php endforeach; ?>
+        </select>
+
         <button class="popup-button">Date</button>
         <button class="popup-button">Time</button>
         <button class="popup-submit-button">Submit</button>
