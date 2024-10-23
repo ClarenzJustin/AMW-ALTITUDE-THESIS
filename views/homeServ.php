@@ -4,6 +4,7 @@ require('../core/db.php');
 
 $loggedInAccID = $_SESSION['Acc_ID']; 
 
+// Fetch CarOwner_ID for the logged-in user
 $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
 $carOwnerStmt = $conn->prepare($carOwnerQuery);
 $carOwnerStmt->bind_param("i", $loggedInAccID);
@@ -14,6 +15,7 @@ if ($carOwnerResult->num_rows > 0) {
     $carOwnerRow = $carOwnerResult->fetch_assoc();
     $carOwnerID = $carOwnerRow['CarOwner_ID'];
 
+    // Fetch Plate Numbers of cars owned by the logged-in user
     $carQuery = "SELECT Plate_Num FROM car_information WHERE CarOwner_ID = ?";
     $carStmt = $conn->prepare($carQuery);
     $carStmt->bind_param("i", $carOwnerID);
@@ -21,7 +23,6 @@ if ($carOwnerResult->num_rows > 0) {
     $carResult = $carStmt->get_result();
 
     $plateNumbers = [];
-    
     while ($carRow = $carResult->fetch_assoc()) {
         $plateNumbers[] = $carRow['Plate_Num'];
     }
@@ -50,16 +51,18 @@ if ($carOwnerResult->num_rows > 0) {
 
         <div class="service-container">
             <?php
-            $query = "SELECT Service_Desc, Service_Fee FROM car_services WHERE Home_Service = 1"; 
+            // Fetch home services
+            $query = "SELECT Service_ID, Service_Desc, Service_Fee FROM car_services WHERE Home_Service = 1"; 
             $result = mysqli_query($conn, $query);
 
             if ($result && mysqli_num_rows($result) > 0) {
                 while ($row = mysqli_fetch_assoc($result)) {
+                    $serviceID = htmlspecialchars($row['Service_ID']);
                     $serviceDesc = htmlspecialchars($row['Service_Desc']);
                     $serviceFee = htmlspecialchars($row['Service_Fee']);
-                    $serviceIcon = 'servicetest1.png';
+                    $serviceIcon = 'servicetest1.png'; 
                     ?>
-                    <div class="service-card" onclick="openPopup('<?php echo $serviceDesc; ?>')">
+                    <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>')">
                         <img src="../assets/images/<?php echo $serviceIcon; ?>" alt="<?php echo $serviceDesc; ?>" class="service-image">
                         <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
                         <p class="service-price">$<?php echo $serviceFee; ?></p>
@@ -88,23 +91,30 @@ if ($carOwnerResult->num_rows > 0) {
         </button>
     </div>
 
-    <div class="service-dimmed-background hidden" id="dimmedBackground" onclick="closePopup()"></div>
-
+    <!-- Popup for home service details -->
     <div class="service-popup-container hidden" id="servicePopup">
-        <h2 class="popup-title">Home Service</h2>
-        <input type="text" class="popup-input" placeholder="Location">
-        
-        <select class="popup-input" id="carSelect">
-            <option value="">Select a Car</option>
-            <?php foreach ($plateNumbers as $plateNum): ?>
-                <option value="<?php echo htmlspecialchars($plateNum); ?>"><?php echo htmlspecialchars($plateNum); ?></option>
-            <?php endforeach; ?>
-        </select>
+    <h2 class="popup-title">Home Service</h2>
+    
+    <!-- Hidden input to store the selected service ID -->
+    <input type="hidden" id="serviceID" value="">
 
-        <button class="popup-button">Date</button>
-        <button class="popup-button">Time</button>
-        <button class="popup-submit-button">Submit</button>
-    </div>
+    <input type="text" class="popup-input" placeholder="Location" id="location">
+    
+    <!-- Car Selection Dropdown -->
+    <select class="popup-input" id="carSelect">
+        <option value="">Select a Car</option>
+        <?php foreach ($plateNumbers as $plateNum): ?>
+            <option value="<?php echo htmlspecialchars($plateNum); ?>"><?php echo htmlspecialchars($plateNum); ?></option>
+        <?php endforeach; ?>
+    </select>
+
+    <!-- Date and Time -->
+    <input type="date" class="popup-input" id="dateSelect" min="<?= date('Y-m-d') ?>">
+    <input type="time" class="popup-input" id="timeSelect" min="08:00" max="17:00">
+
+    <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
+</div>
+
 
     <script src="../assets/js/service.js"></script>
 </body>
