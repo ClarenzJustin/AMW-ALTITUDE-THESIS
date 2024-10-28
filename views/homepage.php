@@ -28,22 +28,21 @@ require('../core/sessionValidation.php');
         </div>
     </div>
 
-    <div class="footer-home">
-        <button class="footer-button" alt="home-home">
-            <img src="../assets/images/home.png" alt="homeButton">
-            Home
+    <div class="home-footer">
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
         </button>
-        <button onclick="window.location.href='./servRequest.php';" class="footer-button">
-            <img src="../assets/images/request.png" alt="Request Button">
-            Request
+        <button class="home-footer-button" onclick="location.href='servRequest.php'">
+            <img src="../assets/images/request.png" alt="Request">
+            <span>Request</span>
         </button>
-        <button id="logout-home" class="footer-button" alt="logout-home">
-            <img src="../assets/images/logout.png" alt="logoutButton">
-            Logout
+        <button class="home-footer-button" onclick="location.href='../core/logout.php'">
+            <img src="../assets/images/logout.png" alt="Logout">
+            <span>Logout</span>
         </button>
     </div>
-
+    
     <script src="../assets/js/homepage.js"></script>
-
 </body>
 </html>

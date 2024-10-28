@@ -62,7 +62,7 @@ if ($carOwnerResult->num_rows > 0) {
                     <div class="service-card" onclick="openPopup('<?php echo $serviceDesc; ?>')">
                         <img src="../assets/images/<?php echo $serviceIcon; ?>" alt="<?php echo $serviceDesc; ?>" class="service-image">
                         <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
-                        <p class="service-price">$<?php echo $serviceFee; ?></p>
+                        <p class="service-price">₱<?php echo $serviceFee; ?></p>
                     </div>
                     <?php
                 }
