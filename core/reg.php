@@ -70,9 +70,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $acc_id = $stmtAcc->insert_id;  // Get the last inserted ID
 
             // Insert into car_owner_credentials (handling Phone_Number as a string)
-            $sqlUser = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Pfp) VALUES (?, ?, ?, ?, ?)";
+            $sqlUser = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number) VALUES (?, ?, ?, ?)";
             $stmtUser = $conn->prepare($sqlUser);
-            $stmtUser->bind_param("issss", $acc_id, $fName, $lName, $pNum, $pfp);  // pNum is a string
+            $stmtUser->bind_param("isss", $acc_id, $fName, $lName, $pNum);  // pNum is a string
 
             if ($stmtUser->execute()) {
                 // Registration successful
