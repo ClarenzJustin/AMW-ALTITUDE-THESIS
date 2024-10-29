@@ -50,17 +50,29 @@ if ($carOwnerResult->num_rows > 0) {
         
         <div class="service-container">
             <?php
-            $query = "SELECT Service_Desc, Service_Fee, Service_Icon FROM car_services";
-            $result = mysqli_query($conn, $query);
+            $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services WHERE Status = ?";
+            $param = $conn->prepare($query);
+            $i = 1;
+            $param->bind_param("i", $i);
+            $param->execute();
+            $result = $param->get_result();
 
             if ($result && mysqli_num_rows($result) > 0) {
                 while ($row = mysqli_fetch_assoc($result)) {
+                    $serviceID = htmlspecialchars($row['Service_ID']);
                     $serviceDesc = htmlspecialchars($row['Service_Desc']);
                     $serviceFee = htmlspecialchars($row['Service_Fee']);
-                    $serviceIcon = !empty($row['Service_Icon']) ? htmlspecialchars($row['Service_Icon']) : 'servicetest1.png';
+                    $serviceIcon = ($row['Service_Icon']);
+                    $finfo = new finfo(FILEINFO_MIME_TYPE);
+                    $image_mime_type = $finfo->buffer($serviceIcon);
+
+                    $base64_image = base64_encode($serviceIcon);
                     ?>
-                    <div class="service-card" onclick="openPopup('<?php echo $serviceDesc; ?>')">
-                        <img src="../assets/images/<?php echo $serviceIcon; ?>" alt="<?php echo $serviceDesc; ?>" class="service-image">
+                    <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>')">
+                        <img id="service_icon_<?php echo $serviceID; ?>"
+                             src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
+                             alt="<?php echo $serviceDesc; ?>"
+                             class="service-image">
                         <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
                         <p class="service-price">₱<?php echo $serviceFee; ?></p>
                     </div>
