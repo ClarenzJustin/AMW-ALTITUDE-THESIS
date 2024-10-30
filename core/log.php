@@ -40,8 +40,8 @@ if ($result->num_rows > 0) {
             $updateStatusStmt->execute();
             $updateStatusStmt->close();
 
-            // Redirect to homepage with the username and account type
-            header("Location: ../views/homepage.php?username=" . urlencode($row['Username']) . "&acc_type=" . urlencode($row['Acc_Type']));
+            // Redirect to homepage
+            header("Location: ../views/homepage.php");
             exit();
         }
     } else {
