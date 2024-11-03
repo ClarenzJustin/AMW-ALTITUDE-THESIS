@@ -1,5 +1,4 @@
 <?php
-// Enable error reporting for debugging
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -10,7 +9,6 @@ require('../core/db.php');
 try {
     $loggedInAccID = $_SESSION['Acc_ID']; 
 
-    // Retrieve CarOwner_ID for the logged-in user
     $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
     $carOwnerStmt = $conn->prepare($carOwnerQuery);
     $carOwnerStmt->bind_param("i", $loggedInAccID);
@@ -21,7 +19,6 @@ try {
         $carOwnerRow = $carOwnerResult->fetch_assoc();
         $carOwnerID = $carOwnerRow['CarOwner_ID'];
 
-        // Retrieve cars owned by the logged-in user
         $carQuery = "SELECT Car_ID, Plate_Num FROM car_information WHERE CarOwner_ID = ?";
         $carStmt = $conn->prepare($carQuery);
         $carStmt->bind_param("i", $carOwnerID);
@@ -39,7 +36,6 @@ try {
         $plateNumbers = [];
     }
 
-    // Handle form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputData = json_decode(file_get_contents("php://input"), true);
 
@@ -47,34 +43,17 @@ try {
             $selectedCar = $inputData['car'];
             $selectedDate = $inputData['date'];
             $selectedTime = $inputData['time'];
+            $location = "Shop";
             $serviceID = $inputData['serviceID'];
             $status = "Pending";
             $requestStatus = "Requested";
 
-            // Validate time range (08:00 AM to 05:00 PM)
-            $timeParts = explode(':', $selectedTime);
-            $hours = (int) $timeParts[0];
-            $minutes = (int) $timeParts[1];
-            if ($hours < 8 || ($hours >= 17 && $minutes > 0)) {
-                echo json_encode(["success" => false, "message" => "Please select a time between 08:00 AM and 05:00 PM."]);
-                exit;
-            }
-
-            // Check if the selected date and time are valid (not in the past)
-            $currentDateTime = new DateTime();
-            $selectedDateTime = new DateTime("$selectedDate $selectedTime");
-            if ($selectedDateTime < $currentDateTime) {
-                echo json_encode(["success" => false, "message" => "Cannot select a past date or time."]);
-                exit;
-            }
-
-            // Insert the appointment into the database
             $appointmentQuery = "
                 INSERT INTO appointments 
-                (Date, Time, Car_ID, Type, Service_ID, Status, Request_Status) 
-                VALUES (?, ?, ?, 'Shop Service', ?, ?, ?)";
+                (Date, Time, Car_ID, Type, Service_ID, Location, Status, Request_Status) 
+                VALUES (?, ?, ?, 'Home Service', ?, ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
-            $stmt->bind_param("ssis", $selectedDate, $selectedTime, $selectedCar, $serviceID, $status, $requestStatus);
+            $stmt->bind_param("ssissss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status, $requestStatus);
 
             if ($stmt->execute()) {
                 echo json_encode(["success" => true]);
