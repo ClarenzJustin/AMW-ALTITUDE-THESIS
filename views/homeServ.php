@@ -144,8 +144,7 @@ try {
     <span class="service-popup-close" onclick="closePopup()">×</span>
 
     <h2 class="popup-title">Home Service</h2>
-    
-    <!-- Hidden input to store the selected service ID -->
+
     <input type="hidden" id="serviceID" value="">
     <input type="text" class="popup-input" placeholder="Location" id="location">
     
@@ -165,6 +164,7 @@ try {
     <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
 </div>
 
+<div class="service-dimmed-background hidden"></div>
 
     <script src="../assets/js/service.js"></script>
 </body>
