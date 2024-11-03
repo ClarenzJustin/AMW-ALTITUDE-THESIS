@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log("DOM is ready, and service.js is running!");
 
     function openPopup(serviceID) {
@@ -25,10 +25,12 @@ document.addEventListener('DOMContentLoaded', function() {
         if (dimmedBackground) dimmedBackground.classList.add('hidden');
     }
 
+    // Attach event listener to close the popup when clicking outside of it
     document.addEventListener('click', function(event) {
         const popup = document.getElementById('servicePopup');
         const dimmedBackground = document.querySelector('.service-dimmed-background');
-
+        
+        // If the clicked element is the dimmed background or outside the popup
         if (dimmedBackground && event.target === dimmedBackground) {
             closePopup();
         }
@@ -51,6 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentDate = now.toISOString().split('T')[0];
         const currentTime = now.toTimeString().split(' ')[0].slice(0, 5);
 
+        // Check if the selected date and time are valid
         if (selectedDate < currentDate || 
             (selectedDate === currentDate && selectedTime < currentTime)) {
             alert('Cannot select a past date or time.');
