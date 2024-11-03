@@ -221,7 +221,7 @@ body {
     position: fixed;
     bottom: 0;
     width: 100%;
-    background-color: #fff;
+    background-color: #1360B6;
     display: flex;
     justify-content: space-around;
     padding: 10px 0;
@@ -247,6 +247,7 @@ body {
 .home-footer-button span {
     font-size: 12px;
     margin-top: 5px;
+    color: white;
 }
 
 .hidden {
@@ -325,23 +326,6 @@ body {
 
 .carRegister_container form button:hover {
     background-color: #45a049;
-}
-
-@media (max-width: 768px) {
-    .carRegister_container {
-        padding: 20px;
-    }
-
-    #carRegisterForm input,
-    #carRegisterForm select {
-        font-size: 14px;
-        padding: 8px;
-    }
-
-    #carRegisterForm button {
-        padding: 10px;
-        font-size: 14px;
-    }
 }
 
 /* profile_form.php */
@@ -643,38 +627,6 @@ body.my-appoints {
     font-size: 30px;
 }
 
-.appoints-footer {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    background-color: #fff;
-    display: flex;
-    justify-content: space-around;
-    padding: 10px 0;
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-    z-index: 3;
-}
-
-.appoints-footer-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: none;
-    border: none;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.appoints-footer-button img {
-    width: 24px;
-    height: 24px;
-}
-
-.appoints-footer-button span {
-    font-size: 12px;
-    margin-top: 5px;
-}
-
 .tab-container {
     display: flex;
     justify-content: space-around;
@@ -730,4 +682,23 @@ body.my-appoints {
 .appointment-detail span {
     font-size: 18px;
     color: #333;
+}
+
+/* MEDIA QUERIES */
+/* carRegister.php */
+@media (max-width: 768px) {
+    .carRegister_container {
+        padding: 20px;
+    }
+
+    #carRegisterForm input,
+    #carRegisterForm select {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #carRegisterForm button {
+        padding: 10px;
+        font-size: 14px;
+    }
 }
