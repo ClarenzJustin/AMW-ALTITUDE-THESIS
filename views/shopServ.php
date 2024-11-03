@@ -177,7 +177,13 @@ try {
             <?php endforeach; ?>
         </select>
 
-        <input type="date" class="popup-input" id="dateSelect" min="<?= date('Y-m-d') ?>">
+        <?php
+        // Calculate the date range for the date picker
+        $currentDate = date('Y-m-d');
+        $maxDate = date('Y-m-d', strtotime('+7 days'));
+        ?>
+
+        <input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
         <input type="time" class="popup-input" id="timeSelect" min="08:00" max="17:00">
 
         <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
@@ -186,3 +192,4 @@ try {
     <script src="../assets/js/service.js"></script>
 </body>
 </html>
+

@@ -15,26 +15,27 @@ try {
     $carOwnerStmt->execute();
     $carOwnerResult = $carOwnerStmt->get_result();
 
-        if ($carOwnerResult->num_rows > 0) {
-            $carOwnerRow = $carOwnerResult->fetch_assoc();
-            $carOwnerID = $carOwnerRow['CarOwner_ID'];
+    if ($carOwnerResult->num_rows > 0) {
+        $carOwnerRow = $carOwnerResult->fetch_assoc();
+        $carOwnerID = $carOwnerRow['CarOwner_ID'];
 
-    $carQuery = "SELECT Car_ID, Plate_Num FROM car_information WHERE CarOwner_ID = ?";
-    $carStmt = $conn->prepare($carQuery);
-    $carStmt->bind_param("i", $carOwnerID);
-    $carStmt->execute();
-    $carResult = $carStmt->get_result();
+        $carQuery = "SELECT Car_ID, Plate_Num FROM car_information WHERE CarOwner_ID = ?";
+        $carStmt = $conn->prepare($carQuery);
+        $carStmt->bind_param("i", $carOwnerID);
+        $carStmt->execute();
+        $carResult = $carStmt->get_result();
 
-    $plateNumbers = [];
-    while ($carRow = $carResult->fetch_assoc()) {
-        $plateNumbers[] = [
-            'Car_ID' => $carRow['Car_ID'],
-            'Plate_Num' => $carRow['Plate_Num']
-        ];
+        $plateNumbers = [];
+        while ($carRow = $carResult->fetch_assoc()) {
+            $plateNumbers[] = [
+                'Car_ID' => $carRow['Car_ID'],
+                'Plate_Num' => $carRow['Plate_Num']
+            ];
+        }
+    } else {
+        $plateNumbers = [];
     }
-} else {
-    $plateNumbers = [];
-}
+
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputData = json_decode(file_get_contents("php://input"), true);
 
@@ -144,27 +145,32 @@ try {
     <span class="service-popup-close" onclick="closePopup()">×</span>
 
     <h2 class="popup-title">Home Service</h2>
-
+    
+    <!-- Hidden input to store the selected service ID -->
     <input type="hidden" id="serviceID" value="">
     <input type="text" class="popup-input" placeholder="Location" id="location">
     
     <!-- Car Selection Dropdown -->
     <select class="popup-input" id="carSelect">
-    <option value="">Select a Car</option>
-    <?php foreach ($plateNumbers as $car): ?>
-        <option value="<?php echo htmlspecialchars($car['Car_ID']); ?>">
-            <?php echo htmlspecialchars($car['Plate_Num']); ?>
-        </option>
-    <?php endforeach; ?>
-</select>
+        <option value="">Select a Car</option>
+        <?php foreach ($plateNumbers as $car): ?>
+            <option value="<?php echo htmlspecialchars($car['Car_ID']); ?>">
+                <?php echo htmlspecialchars($car['Plate_Num']); ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
 
-    <input type="date" class="popup-input" id="dateSelect" min="<?= date('Y-m-d') ?>">
+    <?php
+    // Calculate the date range for the date picker
+    $currentDate = date('Y-m-d');
+    $maxDate = date('Y-m-d', strtotime('+7 days'));
+    ?>
+
+    <input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
     <input type="time" class="popup-input" id="timeSelect" min="08:00" max="17:00">
 
     <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
 </div>
-
-<div class="service-dimmed-background hidden"></div>
 
     <script src="../assets/js/service.js"></script>
 </body>
