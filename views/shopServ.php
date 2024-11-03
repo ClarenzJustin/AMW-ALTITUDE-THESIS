@@ -1,34 +1,98 @@
 <?php
+// Enable error reporting for debugging
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
-$loggedInAccID = $_SESSION['Acc_ID']; 
+try {
+    $loggedInAccID = $_SESSION['Acc_ID']; 
 
-$carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
-$carOwnerStmt = $conn->prepare($carOwnerQuery);
-$carOwnerStmt->bind_param("i", $loggedInAccID);
-$carOwnerStmt->execute();
-$carOwnerResult = $carOwnerStmt->get_result();
+    // Retrieve CarOwner_ID for the logged-in user
+    $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
+    $carOwnerStmt = $conn->prepare($carOwnerQuery);
+    $carOwnerStmt->bind_param("i", $loggedInAccID);
+    $carOwnerStmt->execute();
+    $carOwnerResult = $carOwnerStmt->get_result();
 
-if ($carOwnerResult->num_rows > 0) {
-    $carOwnerRow = $carOwnerResult->fetch_assoc();
-    $carOwnerID = $carOwnerRow['CarOwner_ID'];
+    if ($carOwnerResult->num_rows > 0) {
+        $carOwnerRow = $carOwnerResult->fetch_assoc();
+        $carOwnerID = $carOwnerRow['CarOwner_ID'];
 
-    $carQuery = "SELECT Plate_Num FROM car_information WHERE CarOwner_ID = ?";
-    $carStmt = $conn->prepare($carQuery);
-    $carStmt->bind_param("i", $carOwnerID);
-    $carStmt->execute();
-    $carResult = $carStmt->get_result();
+        // Retrieve cars owned by the logged-in user
+        $carQuery = "SELECT Car_ID, Plate_Num FROM car_information WHERE CarOwner_ID = ?";
+        $carStmt = $conn->prepare($carQuery);
+        $carStmt->bind_param("i", $carOwnerID);
+        $carStmt->execute();
+        $carResult = $carStmt->get_result();
 
-    $plateNumbers = [];
-    
-    while ($carRow = $carResult->fetch_assoc()) {
-        $plateNumbers[] = $carRow['Plate_Num'];
+        $plateNumbers = [];
+        while ($carRow = $carResult->fetch_assoc()) {
+            $plateNumbers[] = [
+                'Car_ID' => $carRow['Car_ID'],
+                'Plate_Num' => $carRow['Plate_Num']
+            ];
+        }
+    } else {
+        $plateNumbers = [];
     }
-} else {
-    $plateNumbers = [];
-}
 
+    // Handle form submission
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $inputData = json_decode(file_get_contents("php://input"), true);
+
+        if ($inputData) {
+            $selectedCar = $inputData['car'];
+            $selectedDate = $inputData['date'];
+            $selectedTime = $inputData['time'];
+            $serviceID = $inputData['serviceID'];
+            $status = "Pending";
+            $requestStatus = "Requested";
+
+            // Validate time range (08:00 AM to 05:00 PM)
+            $timeParts = explode(':', $selectedTime);
+            $hours = (int) $timeParts[0];
+            $minutes = (int) $timeParts[1];
+            if ($hours < 8 || ($hours >= 17 && $minutes > 0)) {
+                echo json_encode(["success" => false, "message" => "Please select a time between 08:00 AM and 05:00 PM."]);
+                exit;
+            }
+
+            // Check if the selected date and time are valid (not in the past)
+            $currentDateTime = new DateTime();
+            $selectedDateTime = new DateTime("$selectedDate $selectedTime");
+            if ($selectedDateTime < $currentDateTime) {
+                echo json_encode(["success" => false, "message" => "Cannot select a past date or time."]);
+                exit;
+            }
+
+            // Insert the appointment into the database
+            $appointmentQuery = "
+                INSERT INTO appointments 
+                (Date, Time, Car_ID, Type, Service_ID, Status, Request_Status) 
+                VALUES (?, ?, ?, 'Shop Service', ?, ?, ?)";
+            $stmt = $conn->prepare($appointmentQuery);
+            $stmt->bind_param("ssis", $selectedDate, $selectedTime, $selectedCar, $serviceID, $status, $requestStatus);
+
+            if ($stmt->execute()) {
+                echo json_encode(["success" => true]);
+            } else {
+                echo json_encode(["success" => false, "message" => "Failed to submit appointment."]);
+            }
+
+            $stmt->close();
+            exit;
+        } else {
+            echo json_encode(["success" => false, "message" => "Invalid input data."]);
+            exit;
+        }
+    }
+} catch (Exception $e) {
+    echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -50,12 +114,9 @@ if ($carOwnerResult->num_rows > 0) {
         
         <div class="service-container">
             <?php
-            $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services WHERE Status = ?";
-            $param = $conn->prepare($query);
-            $i = 1;
-            $param->bind_param("i", $i);
-            $param->execute();
-            $result = $param->get_result();
+            // Retrieve available services for shop appointments
+            $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services WHERE Status = 1";
+            $result = mysqli_query($conn, $query);
 
             if ($result && mysqli_num_rows($result) > 0) {
                 while ($row = mysqli_fetch_assoc($result)) {
@@ -104,19 +165,22 @@ if ($carOwnerResult->num_rows > 0) {
 
     <div class="service-popup-container hidden" id="servicePopup">
         <h2 class="popup-title">Service Details</h2>
-        <h3 id="popupServiceDesc" class="popup-title"></h3>
-        
+        <input type="hidden" id="serviceID" value="">
+
+        <!-- Car Selection Dropdown -->
         <select class="popup-input" id="carSelect">
             <option value="">Select a Car</option>
-            <?php foreach ($plateNumbers as $plateNum): ?>
-                <option value="<?php echo htmlspecialchars($plateNum); ?>"><?php echo htmlspecialchars($plateNum); ?></option>
+            <?php foreach ($plateNumbers as $car): ?>
+                <option value="<?php echo htmlspecialchars($car['Car_ID']); ?>">
+                    <?php echo htmlspecialchars($car['Plate_Num']); ?>
+                </option>
             <?php endforeach; ?>
         </select>
 
+        <input type="date" class="popup-input" id="dateSelect" min="<?= date('Y-m-d') ?>">
+        <input type="time" class="popup-input" id="timeSelect" min="08:00" max="17:00">
 
-        <button class="popup-button">Date</button>
-        <button class="popup-button">Time</button>
-        <button class="popup-submit-button">Submit</button>
+        <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
     </div>
 
     <script src="../assets/js/service.js"></script>

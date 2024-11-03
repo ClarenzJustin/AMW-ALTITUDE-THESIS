@@ -30,25 +30,33 @@ document.addEventListener('DOMContentLoaded', function () {
         const popup = document.getElementById('servicePopup');
         const dimmedBackground = document.querySelector('.service-dimmed-background');
         
-        // If the clicked element is the dimmed background or outside the popup
         if (dimmedBackground && event.target === dimmedBackground) {
             closePopup();
         }
     });
 
-    
     function submitAppointment() {
         const selectedCar = document.getElementById('carSelect').value;
         const selectedDate = document.getElementById('dateSelect').value;
         const selectedTime = document.getElementById('timeSelect').value;
-        const location = document.getElementById('location').value;
+        const locationInput = document.getElementById('location'); // Only available for home service
+        const location = locationInput ? locationInput.value : null;
         const serviceID = document.getElementById('serviceID').value;
 
-        if (!selectedCar || !selectedDate || !selectedTime || !location) {
+        // Check if all required fields are filled
+        if (!selectedCar || !selectedDate || !selectedTime || (locationInput && !location)) {
             alert('Please fill out all the required fields.');
             return;
         }
 
+        // Validate time range (08:00 AM to 05:00 PM)
+        const [hours, minutes] = selectedTime.split(':').map(Number);
+        if (hours < 8 || (hours >= 17 && minutes > 0)) {
+            alert('Please select a time between 08:00 AM and 05:00 PM.');
+            return;
+        }
+
+        // Get the current date and time
         const now = new Date();
         const currentDate = now.toISOString().split('T')[0];
         const currentTime = now.toTimeString().split(' ')[0].slice(0, 5);
@@ -60,23 +68,37 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
+        // Determine the type of appointment (home or shop)
+        const appointmentType = locationInput ? 'homeServ.php' : 'shopServ.php';
+        
+        // Prepare the data to be sent
         const appointmentData = {
             car: selectedCar,
             date: selectedDate,
             time: selectedTime,
-            location: location,
             serviceID: serviceID
         };
 
-        fetch('homeServ.php', {
+        if (location) {
+            appointmentData.location = location;
+        }
+
+        // Send the request
+        fetch(appointmentType, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(appointmentData)
         })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
         .then(data => {
             if (data.success) {
                 alert('Appointment successfully submitted!');
+                closePopup();
             } else {
                 alert('Error: ' + data.message);
             }
@@ -87,6 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Export the functions to be used globally (for onclick in HTML)
     window.openPopup = openPopup;
     window.submitAppointment = submitAppointment;
     window.closePopup = closePopup;
