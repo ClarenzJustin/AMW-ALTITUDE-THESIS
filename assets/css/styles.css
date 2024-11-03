@@ -14,7 +14,6 @@ body {
 }
 
 /* Register.php */
-
 .container {
     display: flex;
     justify-content: center;
@@ -127,9 +126,7 @@ body {
     display: none;
 }
 
-
 /* login.php */
-
 .login-form {
     padding: 2rem;
     width: 100%;
@@ -203,7 +200,7 @@ body {
     background-color: white;
 }
 
-/* adminhp.php and homepage.php */
+/* homepage.php */
 .homepage-body {
     display: block;
     background-color: white;
@@ -220,203 +217,43 @@ body {
     height: 80px;
 }
 
-.container-home {
-    background-color: white;
-    padding: 20px;
-    position: relative;
-}
-
-.container-home h1 {
-    text-align: center;
-    margin: 0;
-}
-
-.profile-pic {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background-image: url('../images/user-profile.png');
-    background-size: cover;
-    background-position: center;
-}
-
-.box {
-    width: 300px;
-    height: 200px;
-    margin: 20px auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.box+.box {
-    margin-top: 15px;
-}
-
-.box img {
-    display: block;
-    margin: 0 auto 10px auto;
-    height: 100px;
-}
-
-.box button {
-    background-color: rgb(241, 182, 52);
-    color: black;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 20px;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.adminbox {
-    width: 300px;
-    height: 200px;
-    margin: 20px auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.adminbox+.adminbox {
-    margin-top: 15px;
-}
-
-.adminbox img {
-    display: block;
-    margin: 0 auto 10px auto;
-    height: 100px;
-}
-
-.adminbox button {
-    background-color: #1360B6;
-    color: white;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.footer-home {
+.home-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #fff;
     display: flex;
-    justify-content: center;
-    padding: 20px 0;
-    background-color: white;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 3;
 }
 
-.footer-button {
-    margin: 0 20px;
-    text-align: center;
-    background: none;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;
+.home-footer-button {
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.footer-button img {
-    height: 30px;
-    margin-bottom: 5px;
-}
-
-/* admin.php */
-
-.admin-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background-color: #f8c726;
-    font-family: Arial, sans-serif;
-}
-
-.admin-form {
-    padding: 2rem;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-}
-
-.admin-form img.login-logo {
-    width: 300px;
-    margin-bottom: 30px;
-}
-
-.admin-form input {
-    width: 100%;
-    padding: 0.75rem;
-    margin-bottom: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: bold;
-}
-
-.admin-form button {
-    width: 80%;
-    padding: 0.75rem;
-    background-color: white;
-    border: 2px solid #f8c726;
-    border-radius: 10px;
-    color: black;
-    font-size: 1rem;
-    font-weight: bold;
+    background: none;
+    border: none;
+    text-decoration: none;
     cursor: pointer;
-    text-align: center;
 }
 
-.admin-form button:hover {
-    background-color: white;
+.home-footer-button img {
+    width: 24px;
+    height: 24px;
 }
 
-.admin-form {
-    padding: 2rem;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
+.home-footer-button span {
+    font-size: 12px;
+    margin-top: 5px;
 }
 
-.admin-form input {
-    width: 100%;
-    padding: 0.75rem;
-    margin-bottom: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: bold;
-}
-
-.admin-form button {
-    width: 80%;
-    padding: 0.75rem;
-    background-color: white;
-    border: 2px solid #f8c726;
-    border-radius: 10px;
-    color: black;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    text-align: center;
-}
-
-.admin-form button:hover {
-    background-color: white;
+.hidden {
+    display: none;
 }
 
 /* carRegister.php */
-
 .carRegister_body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -490,7 +327,6 @@ body {
     background-color: #45a049;
 }
 
-
 @media (max-width: 768px) {
     .carRegister_container {
         padding: 20px;
@@ -509,7 +345,6 @@ body {
 }
 
 /* profile_form.php */
-
 body.profile-page {
     display: block;
     justify-content: normal;
@@ -785,231 +620,114 @@ input[type="tel"] {
     padding-bottom: 20px;
 }
 
-/* carMechanics.php */
-body.car-mechanics {
+/* myAppointments.php */
+body.my-appoints {
     display: block;
+    justify-content: normal;
+    align-items: normal;
     min-height: auto;
-    background-color: white;
+    background-color: #fff;
     font-family: Arial, sans-serif;
 }
 
-.cmech-header {
+.appoints-header {
     background-color: #1360B6;
     color: white;
     text-align: center;
     padding: 20px 0;
-    margin-bottom: 25px;
+    margin-bottom: 45px;
 }
 
-.cmech-header img {
-    width: 10%;
+.appoints-header h1 {
+    padding-top: 30px;
+    font-size: 30px;
 }
 
-.cmech-content {
-    padding: 20px;
-    text-align: center;
-    margin: auto 10%;
-}
-
-.cmech-content h1 {
-    font-size: 24px;
-}
-
-.cmech-labels {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 15px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.mechanic-list {
-    list-style-type: none;
-}
-
-.mechanic-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #fff;
-    margin-bottom: 10px;
-    padding: 10px 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.mechanic-name {
-    font-weight: bold;
-}
-
-.status {
-    padding: 5px 10px;
-    border-radius: 5px;
-    background-color: #ffcc00;
-    color: black;
-}
-
-.status.ongoing {
-    background-color: #ffcc00;
-    color: black;
-}
-
-.status.unavailable {
-    background-color: #ff6666;
-    color: black;
-}
-
-.status.available {
-    background-color: #33cc33;
-    color: black;
-}
-
-.status.off-duty {
-    background-color: #c8c7c7;
-    color: black;
-}
-
-
-.add-remove-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
-}
-
-.add-remove-container button {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 16px;
-    color: black;
-}
-
-.add-remove-container button .icon-container img {
-    width: 30px;
-    height: 30px;
-    margin-bottom: 5px;
-}
-
-#status-popup {
-    display: none;
+.appoints-footer {
     position: fixed;
+    bottom: 0;
     width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: #fff;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 3;
 }
 
-.status-content {
-    background-color: #fefefe;
-    color: black;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 300px;
-}
-
-.status-options {
+.appoints-footer-button {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.status-options button {
-    padding: 10px;
+    align-items: center;
+    background: none;
     border: none;
-    border-radius: 5px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-    color: black;
     text-decoration: none;
     cursor: pointer;
 }
 
-#add-remove-popup {
-    display: none;
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgb(0, 0, 0);
-    background-color: rgba(0, 0, 0, 0.4);
+.appoints-footer-button img {
+    width: 24px;
+    height: 24px;
 }
 
-.add-remove-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 30%;
+.appoints-footer-button span {
+    font-size: 12px;
+    margin-top: 5px;
 }
 
-#add-remove-popup h3 {
-    margin-top: 18px;
+.tab-container {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 2px solid #ccc;
     margin-bottom: 20px;
 }
 
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-#add-remove-popup button {
-    background: #1360B6;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-#remove-mechanic-select {
-    font-size: 18px;
-}
-
-/* adminApps.php */
-.button-container {
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
-}
-
-.appointment-history-button {
-    background-color: #1360B6;
-    color: white;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
+.tab {
     padding: 10px 20px;
-    font-size: 16px;
     cursor: pointer;
+    color: #333;
+    font-weight: bold;
 }
 
-.appointment-history-button:hover {
-    background-color: #007BFF;
-    color: white;
+.tab.active {
+    color: #1360B6;
+    border-bottom: 3px solid #1360B6;
+}
+
+.tab-content {
+    display: none;
+    width: 40%;
+    height: 250px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 20px;
+}
+
+.tab-content h4 {
+    padding-bottom: 10px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.appointment-detail {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+}
+
+.appointment-detail label {
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: 10px;
+    text-align: right;
+}
+
+.appointment-detail span {
+    font-size: 18px;
+    color: #333;
 }

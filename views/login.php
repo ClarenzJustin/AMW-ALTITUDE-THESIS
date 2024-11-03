@@ -18,7 +18,7 @@ if (isset($_GET['redirect'])) {
     <div class="container">
         <form class="login-form" id="loginForm" action="../core/log.php" method="POST">
             <img src="../assets/images/Logo2.png" alt="Login Logo" class="login-logo">
-            <input type="text" id="userName" name="userName" placeholder="Username (Mobile number)" required>
+            <input type="text" id="userName" name="userName" placeholder="Username" required>
             <input type="password" id="password" name="password" placeholder="Password" required>
             <button type="submit">LOG IN</button>
         </form>

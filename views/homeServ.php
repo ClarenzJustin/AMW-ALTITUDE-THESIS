@@ -92,7 +92,8 @@ try {
 
         <div class="service-container">
             <?php
-            $query = "SELECT Service_ID, Service_Desc, Service_Fee FROM car_services WHERE Home_Service = 1"; 
+            // Fetch home services
+            $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services WHERE Home_Service = 1 AND Status = 1"; 
             $result = mysqli_query($conn, $query);
 
             if ($result && mysqli_num_rows($result) > 0) {
@@ -100,12 +101,19 @@ try {
                     $serviceID = htmlspecialchars($row['Service_ID']);
                     $serviceDesc = htmlspecialchars($row['Service_Desc']);
                     $serviceFee = htmlspecialchars($row['Service_Fee']);
-                    $serviceIcon = 'servicetest1.png'; 
+                    $serviceIcon = ($row['Service_Icon']);
+                    $finfo = new finfo(FILEINFO_MIME_TYPE);
+                    $image_mime_type = $finfo->buffer($serviceIcon);
+
+                    $base64_image = base64_encode($serviceIcon);
                     ?>
                     <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>')">
-                        <img src="../assets/images/<?php echo $serviceIcon; ?>" alt="<?php echo $serviceDesc; ?>" class="service-image">
+                        <img id="service_icon_<?php echo $serviceID; ?>"
+                             src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
+                             alt="<?php echo $serviceDesc; ?>"
+                             class="service-image">
                         <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
-                        <p class="service-price">$<?php echo $serviceFee; ?></p>
+                        <p class="service-price">₱<?php echo $serviceFee; ?></p>
                     </div>
                     <?php
                 }
@@ -131,13 +139,16 @@ try {
         </button>
     </div>
 
+    <div class="service-dimmed-background hidden" id="dimmedBackground" onclick="closePopup()"></div>
     <div class="service-popup-container hidden" id="servicePopup">
+    <span class="service-popup-close" onclick="closePopup()">×</span>
+
     <h2 class="popup-title">Home Service</h2>
 
     <input type="hidden" id="serviceID" value="">
-
     <input type="text" class="popup-input" placeholder="Location" id="location">
-
+    
+    <!-- Car Selection Dropdown -->
     <select class="popup-input" id="carSelect">
     <option value="">Select a Car</option>
     <?php foreach ($plateNumbers as $car): ?>
