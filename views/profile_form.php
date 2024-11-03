@@ -60,9 +60,26 @@ while ($carRow = $carResult->fetch_assoc()) {
                 <?php endif; ?>
             </div>
         </div>
-
     </div>
 
+    <div class="home-footer">
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carRegister.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Vehicle</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
     <script src="../assets/js/profileForm.js"></script>
 </body>
 </html>

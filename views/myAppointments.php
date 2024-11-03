@@ -83,18 +83,22 @@ require('../core/db.php');
         </div>
     </div>
 
-    <div class="appoints-footer">
-        <button class="appoints-footer-button" onclick="location.href='homepage.php'">
+    <div class="home-footer">
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
             <img src="../assets/images/home.png" alt="Home">
             <span>Home</span>
         </button>
-        <button class="appoints-footer-button" onclick="location.href='servRequest.php'">
-            <img src="../assets/images/request.png" alt="Request">
-            <span>Request</span>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
         </button>
-        <button class="appoints-footer-button" onclick="location.href='../core/logout.php'">
-            <img src="../assets/images/logout.png" alt="Logout">
-            <span>Logout</span>
+        <button class="home-footer-button" onclick="location.href='carRegister.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Vehicle</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
         </button>
     </div>
 
