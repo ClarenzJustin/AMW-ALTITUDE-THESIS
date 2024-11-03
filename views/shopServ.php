@@ -51,7 +51,7 @@ try {
             $appointmentQuery = "
                 INSERT INTO appointments 
                 (Date, Time, Car_ID, Type, Service_ID, Location, Status, Request_Status) 
-                VALUES (?, ?, ?, 'Home Service', ?, ?, ?, ?)";
+                VALUES (?, ?, ?, 'Shop Service', ?, ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
             $stmt->bind_param("ssissss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status, $requestStatus);
 
