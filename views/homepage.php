@@ -48,24 +48,22 @@ if ($carOwnerResult->num_rows > 0) {
     </div>
 
     <div class="service-main-content">
-        <h2 style="text-align: center;">List of Services by Autobarts</h2>
-        
+        <h2>List of Services by Autobarts</h2>
         <div class="service-container">
             <?php
-            $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services";
-            $result = mysqli_query($conn, $query);
+                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services";
+                $result = mysqli_query($conn, $query);
 
-            if ($result && mysqli_num_rows($result) > 0) {
-                while ($row = mysqli_fetch_assoc($result)) {
-                    $serviceID = htmlspecialchars($row['Service_ID']);
-                    $serviceDesc = htmlspecialchars($row['Service_Desc']);
-                    $serviceFee = htmlspecialchars($row['Service_Fee']);
-                    $serviceIcon = ($row['Service_Icon']);
-                    $finfo = new finfo(FILEINFO_MIME_TYPE);
-                    $image_mime_type = $finfo->buffer($serviceIcon);
-
-                    $base64_image = base64_encode($serviceIcon);
-                    ?>
+                if ($result && mysqli_num_rows($result) > 0) {
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        $serviceID = htmlspecialchars($row['Service_ID']);
+                        $serviceDesc = htmlspecialchars($row['Service_Desc']);
+                        $serviceFee = htmlspecialchars($row['Service_Fee']);
+                        $serviceIcon = ($row['Service_Icon']);
+                        $finfo = new finfo(FILEINFO_MIME_TYPE);
+                        $image_mime_type = $finfo->buffer($serviceIcon);
+                        $base64_image = base64_encode($serviceIcon);
+                        ?>
                     <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>')">
                         <img id="service_icon_<?php echo $serviceID; ?>"
                              src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
@@ -83,6 +81,14 @@ if ($carOwnerResult->num_rows > 0) {
         </div>
     </div>
 
+    <div class="service-dimmed-background" style="display: none;" onclick="closePopup()"></div>
+    <div class="service-popup-container" style="display: none;">
+        <button class="popup-close-button" onclick="closePopup()">×</button>
+        <h2>Choose Mode of Appointment</h2>
+        <div class="service-button-container">
+            <button class="service-button" onclick="location.href='homeServ.php'">Home Service</button>
+            <button class="service-button" onclick="location.href='shopServ.php'">Shop Appointment</button>
+        </div>
     </div>
 
     <div class="home-footer">

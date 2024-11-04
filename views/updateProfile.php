@@ -89,7 +89,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="file" accept="image/jpeg, image/png, image/jpg" id="file-path" name="profile_picture">
             </div>
             
-            <button class="btn" type="submit">Update Profile</button>
+            <button class="btn" type="submit">Update</button>
+            <button class="btn" type="button" onclick="location.href='profile_form.php'">Back</button>
         </form>
     </div>
 
