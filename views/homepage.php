@@ -86,8 +86,8 @@ if ($carOwnerResult->num_rows > 0) {
         <button class="popup-close-button" onclick="closePopup()">×</button>
         <h2>Choose Mode of Appointment</h2>
         <div class="service-button-container">
-            <button class="service-button" onclick="location.href='homeServ.php'">Home Service</button>
-            <button class="service-button" onclick="location.href='shopServ.php'">Shop Appointment</button>
+            <button class="service-button" onclick="redirectToServicePage('homeServ.php')">Home Service</button>
+        <button class="service-button" onclick="redirectToServicePage('shopServ.php')">Shop Appointment</button>
         </div>
     </div>
 

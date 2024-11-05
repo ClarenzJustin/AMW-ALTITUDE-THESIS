@@ -2,38 +2,25 @@ document.addEventListener('DOMContentLoaded', function () {
     console.log("DOM is ready, and service.js is running!");
 
     function openPopup(serviceID) {
-        const serviceIDInput = document.getElementById('serviceID');
-        const popup = document.getElementById('servicePopup');
+        const popup = document.querySelector('.service-popup-container');
         const dimmedBackground = document.querySelector('.service-dimmed-background');
-    
-        if (serviceIDInput) {
-            serviceIDInput.value = serviceID;
+
+        // Store the serviceID in a data attribute for easy retrieval
+        popup.setAttribute('data-service-id', serviceID);
+        popup.style.display = 'block';
+        dimmedBackground.style.display = 'block';
+    }
+
+    function redirectToServicePage(page) {
+        const serviceID = document.querySelector('.service-popup-container').getAttribute('data-service-id');
+        if (serviceID) {
+            // Redirect to the selected page with the serviceID as a URL parameter
+            window.location.href = `${page}?serviceID=${serviceID}`;
         } else {
-            console.error('Service ID input element not found!');
-            return;
+            alert("Service ID not found.");
         }
-    
-        popup.classList.remove('hidden');
-        if (dimmedBackground) dimmedBackground.classList.remove('hidden');
     }
 
-    function closePopup() {
-        const popup = document.getElementById('servicePopup');
-        const dimmedBackground = document.querySelector('.service-dimmed-background');
-    
-        popup.classList.add('hidden');
-        if (dimmedBackground) dimmedBackground.classList.add('hidden');
-    }
-
-    // Attach event listener to close the popup when clicking outside of it
-    document.addEventListener('click', function(event) {
-        const popup = document.getElementById('servicePopup');
-        const dimmedBackground = document.querySelector('.service-dimmed-background');
-        
-        if (dimmedBackground && event.target === dimmedBackground) {
-            closePopup();
-        }
-    });
 
     function submitAppointment() {
         const selectedCar = document.getElementById('carSelect').value;

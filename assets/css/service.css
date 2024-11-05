@@ -102,8 +102,8 @@
     margin-top: 10px;
     border: none;
     border-radius: 8px;
-    background-color: #fff;
-    color: #333;
+    background-color: #0052cc;
+    color: #ffffff;
     font-weight: bold;
     font-size: 18px;
     cursor: pointer;
@@ -111,7 +111,8 @@
 }
 
 .popup-submit-button:hover {
-    background-color: #e0e0e0;
+    background-color: #0167ff;
+    color: rgb(255, 255, 255);
 }
 
 .popup-close-button {
@@ -177,42 +178,6 @@
 .service-price {
     font-size: 18px;
     color: #0052cc;
-}
-
-.service-footer {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    background-color: #fff;
-    display: flex;
-    justify-content: space-around;
-    padding: 10px 0;
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-    z-index: 3;
-}
-
-.service-footer-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: none;
-    border: none;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.service-footer-button img {
-    width: 24px;
-    height: 24px;
-}
-
-.service-footer-button span {
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.hidden {
-    display: none;
 }
 
 @media (max-width: 768px) {

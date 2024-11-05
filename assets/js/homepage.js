@@ -31,6 +31,9 @@ document.addEventListener('DOMContentLoaded', function() {
 console.log('homepage.js loaded');
 
 function openPopup(serviceID) {
+    // Store the serviceID in a data attribute for later use
+    document.querySelector('.service-popup-container').dataset.serviceId = serviceID;
+
     // Display the popup
     document.querySelector('.service-popup-container').style.display = 'block';
     document.querySelector('.service-dimmed-background').style.display = 'block';
@@ -47,3 +50,15 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelector('.service-dimmed-background').addEventListener('click', closePopup);
 });
 
+// Function to redirect to the selected service page with serviceID as a parameter
+function redirectToServicePage(page) {
+    // Retrieve the serviceID from the data attribute set in openPopup
+    const serviceID = document.querySelector('.service-popup-container').dataset.serviceId;
+
+    if (serviceID) {
+        // Redirect to the page with the serviceID in the URL
+        window.location.href = `${page}?serviceID=${serviceID}`;
+    } else {
+        alert('Service ID is missing.');
+    }
+}

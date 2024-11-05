@@ -36,6 +36,32 @@ try {
         $plateNumbers = [];
     }
 
+    // Retrieve service information if serviceID is provided in the URL
+    if (isset($_GET['serviceID'])) {
+        $serviceID = $_GET['serviceID'];
+
+        // Fetch service details from the database
+        $serviceQuery = "SELECT Service_Desc, Service_Fee FROM car_services WHERE Service_ID = ?";
+        $stmt = $conn->prepare($serviceQuery);
+        $stmt->bind_param("i", $serviceID);
+        $stmt->execute();
+        $serviceResult = $stmt->get_result();
+
+        if ($serviceResult->num_rows > 0) {
+            $serviceData = $serviceResult->fetch_assoc();
+            $serviceDesc = $serviceData['Service_Desc'];
+            $serviceFee = $serviceData['Service_Fee'];
+        } else {
+            $serviceDesc = "Unknown Service";
+            $serviceFee = "N/A";
+        }
+        $stmt->close();
+    } else {
+        echo json_encode(["success" => false, "message" => "Service ID not provided."]);
+        exit;
+    }
+
+    // Handle the form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputData = json_decode(file_get_contents("php://input"), true);
 
@@ -44,7 +70,6 @@ try {
             $selectedDate = $inputData['date'];
             $selectedTime = $inputData['time'];
             $location = $inputData['location'];
-            $serviceID = $inputData['serviceID'];
             $status = "Pending";
             $requestStatus = "Requested";
 
@@ -84,67 +109,10 @@ try {
 </head>
 <body class="service-body">
 
-    <div class="service-navbar">
-        Home Appointment Services
-    </div>
-
-    <div class="service-main-content">
-        <h2 style="text-align: center;">List of Home Services by Autobarts</h2>
-
-        <div class="service-container">
-            <?php
-            // Fetch home services
-            $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services WHERE Home_Service = 1 AND Status = 1"; 
-            $result = mysqli_query($conn, $query);
-
-            if ($result && mysqli_num_rows($result) > 0) {
-                while ($row = mysqli_fetch_assoc($result)) {
-                    $serviceID = htmlspecialchars($row['Service_ID']);
-                    $serviceDesc = htmlspecialchars($row['Service_Desc']);
-                    $serviceFee = htmlspecialchars($row['Service_Fee']);
-                    $serviceIcon = ($row['Service_Icon']);
-                    $finfo = new finfo(FILEINFO_MIME_TYPE);
-                    $image_mime_type = $finfo->buffer($serviceIcon);
-
-                    $base64_image = base64_encode($serviceIcon);
-                    ?>
-                    <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>')">
-                        <img id="service_icon_<?php echo $serviceID; ?>"
-                             src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
-                             alt="<?php echo $serviceDesc; ?>"
-                             class="service-image">
-                        <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
-                        <p class="service-price">₱<?php echo $serviceFee; ?></p>
-                    </div>
-                    <?php
-                }
-            } else {
-                echo "<p>No home services available.</p>";
-            }
-            ?>
-        </div>
-    </div>
-
-    <div class="service-footer">
-        <button class="service-footer-button" onclick="location.href='homepage.php'">
-            <img src="../assets/images/home.png" alt="Home">
-            <span>Home</span>
-        </button>
-        <button class="service-footer-button" onclick="location.href='servRequest.php'">
-            <img src="../assets/images/request.png" alt="Request">
-            <span>Request</span>
-        </button>
-        <button class="service-footer-button" onclick="location.href='../core/logout.php'">
-            <img src="../assets/images/logout.png" alt="Logout">
-            <span>Logout</span>
-        </button>
-    </div>
-
-    <div class="service-dimmed-background hidden" id="dimmedBackground" onclick="closePopup()"></div>
     <div class="service-popup-container hidden" id="servicePopup">
-    <span class="service-popup-close" onclick="closePopup()">×</span>
-
     <h2 class="popup-title">Home Service</h2>
+    <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>
+    <p>Service Fee: ₱<?php echo htmlspecialchars($serviceFee); ?></p>
     
     <!-- Hidden input to store the selected service ID -->
     <input type="hidden" id="serviceID" value="">
