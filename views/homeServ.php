@@ -9,9 +9,8 @@ require('../core/db.php');
 try {
     $loggedInAccID = $_SESSION['Acc_ID'];
 
-    // If this is a POST request, handle it as an API call for form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        header('Content-Type: application/json'); // Ensure JSON response for API call
+        header('Content-Type: application/json');
         $inputData = json_decode(file_get_contents("php://input"), true);
 
         if ($inputData && isset($inputData['serviceID'])) {
@@ -39,14 +38,12 @@ try {
         } else {
             echo json_encode(["success" => false, "message" => "Invalid input data or missing Service ID."]);
         }
-        exit; // Ensure no further output
+        exit;
     }
 
-    // If this is a GET request, prepare data for HTML rendering
     if (isset($_GET['serviceID'])) {
         $serviceID = intval($_GET['serviceID']);
 
-        // Fetch service details
         $serviceQuery = "SELECT Service_Desc, Service_Fee FROM car_services WHERE Service_ID = ?";
         $stmt = $conn->prepare($serviceQuery);
         $stmt->bind_param("i", $serviceID);
@@ -67,7 +64,6 @@ try {
         exit;
     }
 
-    // Fetch user's car plate numbers for the dropdown
     $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
     $carOwnerStmt = $conn->prepare($carOwnerQuery);
     $carOwnerStmt->bind_param("i", $loggedInAccID);
@@ -116,13 +112,11 @@ try {
         <h2 class="popup-title">Home Service</h2>
         <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>
         <p>Service Fee: ₱<?php echo htmlspecialchars($serviceFee); ?></p>
-        
-        <!-- Hidden input to store the selected service ID -->
+
         <input type="hidden" id="serviceID" value="<?php echo htmlspecialchars($serviceID); ?>">
 
         <input type="text" class="popup-input" placeholder="Location" id="location">
-        
-        <!-- Car Selection Dropdown -->
+
         <select class="popup-input" id="carSelect">
             <option value="">Select a Car</option>
             <?php foreach ($plateNumbers as $car): ?>

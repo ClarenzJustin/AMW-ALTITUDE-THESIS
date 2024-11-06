@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
             body: JSON.stringify(appointmentData)
         })
         .then(response => {
+            console.log("Raw response:", response); 
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
@@ -69,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log('Success:', data.message);  // Debugging
                 alert('Appointment successfully submitted!');
                 closePopup();
-                window.location.href = 'http://localhost/AMW_ALTITUDE/views/homepage.php'; // Replace '/homepage-url' with your actual homepage URL
+                window.location.href = 'http://localhost/AMW-ALTITUDE-BETA/views/homepage.php';
             } else {
                 console.log('Error in response:', data.message);  // Debugging
                 alert('Error: ' + data.message);
