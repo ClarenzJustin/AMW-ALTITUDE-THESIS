@@ -839,8 +839,8 @@ body.my-appoints {
 
 .tab-content {
     display: none;
-    width: 40%;
-    height: 250px;
+    width: 50%;
+    height: 100%;
     margin: 20px auto;
     padding: 20px;
     border: 2px solid #ccc;
@@ -857,10 +857,24 @@ body.my-appoints {
     display: block;
 }
 
+.appointment-list {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+.appointment-box {
+    background-color: #63a5f0;
+    border-radius: 10px;
+    margin: 10px 0;
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
 .appointment-detail {
     display: flex;
     justify-content: space-between;
-    padding-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 .appointment-detail label {
@@ -873,6 +887,12 @@ body.my-appoints {
 .appointment-detail span {
     font-size: 18px;
     color: #333;
+    margin-left: 10px;
+}
+
+#current {
+    max-height: 600px;
+    overflow-y: auto;
 }
 
 /* MEDIA QUERIES */

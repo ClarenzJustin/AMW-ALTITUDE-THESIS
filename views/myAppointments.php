@@ -1,6 +1,58 @@
 <?php
 require('../core/sessionValidation.php');
 require('../core/db.php');
+
+try {
+    $loggedInAccID = $_SESSION['Acc_ID'];
+
+    $ownerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
+    $stmt = $conn->prepare($ownerQuery);
+    $stmt->bind_param("i", $loggedInAccID);
+    $stmt->execute();
+    $ownerResult = $stmt->get_result();
+    $ownerData = $ownerResult->fetch_assoc();
+    $carOwnerID = $ownerData['CarOwner_ID'];
+    $stmt->close();
+
+    $appointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID, 
+                                 a.Location, a.Status, a.Estimated_Date, a.Request_Status, s.Service_Fee
+                          FROM appointments a
+                          JOIN car_services s ON a.Service_ID = s.Service_ID
+                          WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+                          AND a.Status != 'Done'
+                          ORDER BY a.Date DESC, a.Time DESC";
+    $stmt = $conn->prepare($appointmentsQuery);
+    $stmt->bind_param("i", $carOwnerID);
+    $stmt->execute();
+    $appointmentsResult = $stmt->get_result();
+
+    $appointments = [];
+    while ($row = $appointmentsResult->fetch_assoc()) {
+        $appointments[] = $row;
+    }
+    $stmt->close();
+
+    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID, 
+                                     a.Location, a.Status, a.Estimated_Date, a.Request_Status, s.Service_Fee
+                               FROM appointments a
+                               JOIN car_services s ON a.Service_ID = s.Service_ID
+                               WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+                               AND a.Status = 'Done'
+                               ORDER BY a.Date DESC, a.Time DESC";
+    $stmt = $conn->prepare($doneAppointmentsQuery);
+    $stmt->bind_param("i", $carOwnerID);
+    $stmt->execute();
+    $doneAppointmentsResult = $stmt->get_result();
+
+    $doneAppointments = [];
+    while ($row = $doneAppointmentsResult->fetch_assoc()) {
+        $doneAppointments[] = $row;
+    }
+    $stmt->close();
+} catch (Exception $e) {
+    echo "Error: " . $e->getMessage();
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -22,65 +74,98 @@ require('../core/db.php');
     </div>
     
     <div id="current" class="tab-content active">
-        <div class="appointment-detail">
-            <label>Date:</label>
-            <span>2024-10-29</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Time:</label>
-            <span>10:00 AM</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Type:</label>
-            <span>Maintenance</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Service:</label>
-            <span>Oil Change</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Mechanic:</label>
-            <span>John Doe</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Expected Completion:</label>
-            <span>2024-10-29, 2:00 PM</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Status:</label>
-            <span>In Progress</span>
-        </div>
+    <?php if (count($appointments) > 0): ?>
+        <?php foreach ($appointments as $appointment): ?>
+            <div class="appointment-box">
+                <div class="appointment-detail">
+                        <label>Date:</label>
+                        <span><?php echo htmlspecialchars($appointment['Date']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Time:</label>
+                        <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Service:</label>
+                        <span><?php echo htmlspecialchars($appointment['Service_Desc']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Fee:</label>
+                        <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Mechanic ID:</label>
+                        <span><?php echo htmlspecialchars($appointment['Mech_ID']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Status:</label>
+                        <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Location:</label>
+                        <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Estimated Date:</la>
+                        <span><?php echo htmlspecialchars($appointment['Estimated_Date']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Request Status:</label>
+                        <span><?php echo htmlspecialchars($appointment['Request_Status']); ?></span>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No current appointments available.</p>
+        <?php endif; ?>
     </div>
+
     
     <div id="done" class="tab-content">
-        <div class="appointment-detail">
-            <label>Date:</label>
-            <span>2024-10-28</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Time:</label>
-            <span>09:00 AM</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Type:</label>
-            <span>Repair</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Service:</label>
-            <span>Tire Replacement</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Mechanic:</label>
-            <span>Jane Smith</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Completion Date:</label>
-            <span>2024-10-28, 1:00 PM</span>
-        </div>
-        <div class="appointment-detail">
-            <label>Status:</label>
-            <span>Completed</span>
-        </div>
+        <?php if (count($doneAppointments) > 0): ?>
+            <?php foreach ($doneAppointments as $appointment): ?>
+                <div class="appointment-box">
+                    <div class="appointment-detail">
+                        <label>Date:</label>
+                        <span><?php echo htmlspecialchars($appointment['Date']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Time:</label>
+                        <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Service:</label>
+                        <span><?php echo htmlspecialchars($appointment['Service_Desc']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Fee:</label>
+                        <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Mechanic ID:</label>
+                        <span><?php echo htmlspecialchars($appointment['Mech_ID']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Status:</label>
+                        <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Location:</label>
+                        <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Estimated Date:</la>
+                        <span><?php echo htmlspecialchars($appointment['Estimated_Date']); ?></span>
+                    </div>
+                    <div class="appointment-detail">
+                        <label>Request Status:</label>
+                        <span><?php echo htmlspecialchars($appointment['Request_Status']); ?></span>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No completed appointments available.</p>
+        <?php endif; ?>
     </div>
 
     <div class="home-footer">
