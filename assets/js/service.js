@@ -1,76 +1,58 @@
 document.addEventListener('DOMContentLoaded', function () {
     console.log("DOM is ready, and service.js is running!");
 
-    function openPopup(serviceID) {
-        const popup = document.querySelector('.service-popup-container');
-        const dimmedBackground = document.querySelector('.service-dimmed-background');
-
-        // Store the serviceID in a data attribute for easy retrieval
-        popup.setAttribute('data-service-id', serviceID);
-        popup.style.display = 'block';
-        dimmedBackground.style.display = 'block';
-    }
-
-    function redirectToServicePage(page) {
-        const serviceID = document.querySelector('.service-popup-container').getAttribute('data-service-id');
-        if (serviceID) {
-            // Redirect to the selected page with the serviceID as a URL parameter
-            window.location.href = `${page}?serviceID=${serviceID}`;
+    function closePopup() {
+        const popup = document.getElementById('servicePopup');
+        if (popup) {
+            popup.style.display = 'none';
+            console.log("Popup closed");
         } else {
-            alert("Service ID not found.");
+            console.warn("Popup element not found.");
         }
     }
-
 
     function submitAppointment() {
         const selectedCar = document.getElementById('carSelect').value;
         const selectedDate = document.getElementById('dateSelect').value;
         const selectedTime = document.getElementById('timeSelect').value;
-        const locationInput = document.getElementById('location'); // Only available for home service
+        const locationInput = document.getElementById('location');
         const location = locationInput ? locationInput.value : null;
         const serviceID = document.getElementById('serviceID').value;
 
-        // Check if all required fields are filled
         if (!selectedCar || !selectedDate || !selectedTime || (locationInput && !location)) {
             alert('Please fill out all the required fields.');
             return;
         }
 
-        // Validate time range (08:00 AM to 05:00 PM)
         const [hours, minutes] = selectedTime.split(':').map(Number);
         if (hours < 8 || (hours >= 17 && minutes > 0)) {
             alert('Please select a time between 08:00 AM and 05:00 PM.');
             return;
         }
 
-        // Get the current date and time
         const now = new Date();
         const currentDate = now.toISOString().split('T')[0];
         const currentTime = now.toTimeString().split(' ')[0].slice(0, 5);
 
-        // Check if the selected date and time are valid
         if (selectedDate < currentDate || 
             (selectedDate === currentDate && selectedTime < currentTime)) {
             alert('Cannot select a past date or time.');
             return;
         }
 
-        // Determine the type of appointment (home or shop)
         const appointmentType = locationInput ? 'homeServ.php' : 'shopServ.php';
         
-        // Prepare the data to be sent
         const appointmentData = {
             car: selectedCar,
             date: selectedDate,
             time: selectedTime,
-            serviceID: serviceID
+            serviceID: serviceID,
         };
 
         if (location) {
             appointmentData.location = location;
         }
 
-        // Send the request
         fetch(appointmentType, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -84,20 +66,27 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(data => {
             if (data.success) {
+                console.log('Success:', data.message);  // Debugging
                 alert('Appointment successfully submitted!');
                 closePopup();
+                window.location.href = 'http://localhost/AMW_ALTITUDE/views/homepage.php'; // Replace '/homepage-url' with your actual homepage URL
             } else {
+                console.log('Error in response:', data.message);  // Debugging
                 alert('Error: ' + data.message);
             }
         })
         .catch(error => {
-            console.error('Error:', error);
-            alert('Failed to submit appointment.');
+            console.error('Caught an error:', error);
+            if (error.message !== 'Appointment successfully submitted!') {
+                alert('Failed to submit appointment.');
+            }
+        })
+        .finally(() => {
+            console.log('Request completed');  // Debugging to see if this line is reached
         });
     }
 
-    // Export the functions to be used globally (for onclick in HTML)
-    window.openPopup = openPopup;
+    // Export the function to be used globally (for onclick in HTML)
     window.submitAppointment = submitAppointment;
-    window.closePopup = closePopup;
+    window.closePopup = closePopup; // Ensure closePopup is accessible
 });

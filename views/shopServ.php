@@ -6,12 +6,15 @@ error_reporting(E_ALL);
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
-try {
-    $loggedInAccID = $_SESSION['Acc_ID']; 
+header('Content-Type: application/json'); // Set header to JSON
 
-    // Retrieve service details if serviceID is provided
-    if (isset($_GET['serviceID'])) {
-        $serviceID = $_GET['serviceID'];
+try {
+    $loggedInAccID = $_SESSION['Acc_ID'];
+
+    $inputData = json_decode(file_get_contents("php://input"), true);
+
+    if (isset($inputData['serviceID'])) {
+        $serviceID = $inputData['serviceID'];
 
         // Fetch service details from the database
         $serviceQuery = "SELECT Service_Desc, Service_Fee FROM car_services WHERE Service_ID = ?";
@@ -25,42 +28,16 @@ try {
             $serviceDesc = $serviceData['Service_Desc'];
             $serviceFee = $serviceData['Service_Fee'];
         } else {
-            $serviceDesc = "Unknown Service";
-            $serviceFee = "N/A";
+            echo json_encode(["success" => false, "message" => "Invalid Service ID."]);
+            exit;
         }
         $stmt->close();
     } else {
-        echo "Service ID not provided.";
+        echo json_encode(["success" => false, "message" => "Service ID not provided."]);
         exit;
     }
 
-    $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
-    $carOwnerStmt = $conn->prepare($carOwnerQuery);
-    $carOwnerStmt->bind_param("i", $loggedInAccID);
-    $carOwnerStmt->execute();
-    $carOwnerResult = $carOwnerStmt->get_result();
-
-    if ($carOwnerResult->num_rows > 0) {
-        $carOwnerRow = $carOwnerResult->fetch_assoc();
-        $carOwnerID = $carOwnerRow['CarOwner_ID'];
-
-        $carQuery = "SELECT Car_ID, Plate_Num FROM car_information WHERE CarOwner_ID = ?";
-        $carStmt = $conn->prepare($carQuery);
-        $carStmt->bind_param("i", $carOwnerID);
-        $carStmt->execute();
-        $carResult = $carStmt->get_result();
-
-        $plateNumbers = [];
-        while ($carRow = $carResult->fetch_assoc()) {
-            $plateNumbers[] = [
-                'Car_ID' => $carRow['Car_ID'],
-                'Plate_Num' => $carRow['Plate_Num']
-            ];
-        }
-    } else {
-        $plateNumbers = [];
-    }
-
+    // Handle the form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputData = json_decode(file_get_contents("php://input"), true);
 
@@ -68,15 +45,14 @@ try {
             $selectedCar = $inputData['car'];
             $selectedDate = $inputData['date'];
             $selectedTime = $inputData['time'];
-            $location = "Shop";
-            $serviceID = $inputData['serviceID'];
+            $location = $inputData['location'];
             $status = "Pending";
             $requestStatus = "Requested";
 
             $appointmentQuery = "
                 INSERT INTO appointments 
                 (Date, Time, Car_ID, Type, Service_ID, Location, Status, Request_Status) 
-                VALUES (?, ?, ?, 'Shop Service', ?, ?, ?, ?)";
+                VALUES (?, ?, ?, 'Home Service', ?, ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
             $stmt->bind_param("ssissss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status, $requestStatus);
 
@@ -114,6 +90,7 @@ try {
         <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>
         <p>Service Fee: ₱<?php echo htmlspecialchars($serviceFee); ?></p>
         <input type="hidden" id="serviceID" value="">
+
 
         <!-- Car Selection Dropdown -->
         <select class="popup-input" id="carSelect">
