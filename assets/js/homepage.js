@@ -30,13 +30,19 @@ document.addEventListener('DOMContentLoaded', function() {
 // Popup for the home service or shop appointment
 console.log('homepage.js loaded');
 
-function openPopup(serviceID) {
+function openPopup(serviceID, isHomeServ) {
+
     // Store the serviceID in a data attribute for later use
     document.querySelector('.service-popup-container').dataset.serviceId = serviceID;
 
-    // Display the popup
-    document.querySelector('.service-popup-container').style.display = 'block';
-    document.querySelector('.service-dimmed-background').style.display = 'block';
+    if (isHomeServ == '0'){
+        redirectToServicePage('shopServ.php');
+    } else {
+        // Display the popup
+        document.querySelector('.service-popup-container').style.display = 'block';
+        document.querySelector('.service-dimmed-background').style.display = 'block';
+    }
+
 }
 
 // Function to close the popup when clicking outside or on 'close' button

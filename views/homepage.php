@@ -51,7 +51,7 @@ if ($carOwnerResult->num_rows > 0) {
         <h2>List of Services by Autobarts</h2>
         <div class="service-container">
             <?php
-                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon FROM car_services";
+                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services";
                 $result = mysqli_query($conn, $query);
 
                 if ($result && mysqli_num_rows($result) > 0) {
@@ -60,11 +60,12 @@ if ($carOwnerResult->num_rows > 0) {
                         $serviceDesc = htmlspecialchars($row['Service_Desc']);
                         $serviceFee = htmlspecialchars($row['Service_Fee']);
                         $serviceIcon = ($row['Service_Icon']);
+                        $isHomeServ = ($row['Home_Service']);
                         $finfo = new finfo(FILEINFO_MIME_TYPE);
                         $image_mime_type = $finfo->buffer($serviceIcon);
                         $base64_image = base64_encode($serviceIcon);
                         ?>
-                    <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>')">
+                    <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>', <?php echo $isHomeServ; ?>)">
                         <img id="service_icon_<?php echo $serviceID; ?>"
                              src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
                              alt="<?php echo $serviceDesc; ?>"
