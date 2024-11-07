@@ -804,7 +804,7 @@ body {
 }
 
 .carRegister_container {
-    max-width: 400px;
+    max-width: 700px;
     margin: 100px auto;
     padding: 20px;
     background-color: #ffc107;
@@ -1166,7 +1166,7 @@ body.my-appoints {
 
 .tab-content {
     display: none;
-    width: 50%;
+    width: 60%; /* Increased the width for the container */
     height: 100%;
     margin: 20px auto;
     padding: 20px;
@@ -1221,6 +1221,7 @@ body.my-appoints {
     max-height: 600px;
     overflow-y: auto;
 }
+
 
 /* MEDIA QUERIES */
 /* index.php */
@@ -1297,5 +1298,130 @@ body.my-appoints {
     #carRegisterForm button {
         padding: 10px;
         font-size: 14px;
+    }
+}
+
+/* myAppointments.php */
+
+@media (max-width: 768px) {
+    .appoints-header h1 {
+        font-size: 24px;
+        padding-top: 20px;
+    }
+
+    .tab-container {
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+
+    .tab {
+        padding: 12px 30px;
+        font-size: 18px;
+    }
+
+    .tab-content {
+        width: 70%; 
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .appointment-box {
+        padding: 12px;
+    }
+
+    .appointment-detail {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .appointment-detail label {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+
+    .appointment-detail span {
+        margin-left: 0;
+    }
+
+    .appointment-list {
+        max-height: 400px;
+    }
+
+    #current {
+        max-height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .appoints-header h1 {
+        font-size: 20px;
+    }
+
+    .tab {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    .tab-content {
+        font-size: 16px;
+        padding: 10px;
+        width: 90%; 
+    }
+
+    .appointment-box {
+        padding: 10px;
+    }
+
+    .appointment-detail label {
+        font-size: 16px;
+    }
+
+    .appointment-detail span {
+        font-size: 16px;
+    }
+
+    .appointment-list {
+        max-height: 300px;
+    }
+
+    #current {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .appoints-header h1 {
+        font-size: 20px;
+    }
+
+    .tab {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    .tab-content {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .appointment-box {
+        padding: 10px;
+    }
+
+    .appointment-detail label {
+        font-size: 16px;
+    }
+
+    .appointment-detail span {
+        font-size: 16px;
+    }
+
+    .appointment-list {
+        max-height: 30px;
+    }
+
+    #current {
+        max-height: 300px;
     }
 }
