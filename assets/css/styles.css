@@ -13,32 +13,124 @@ body {
     background-color: #1360B6;
     font-family: Arial, sans-serif;
 }
-/* logo */
 
+/* index.php */
+.index_body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(to bottom, #000000, #0f0f3d, #0a0524);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.index_body .container {
+    text-align: center;
+    padding-top: 50px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.index_body .logo {
+    width: 250px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.index_body h2 {
+    margin: 10px 0;
+    font-size: 24px;
+}
+
+.index_body h1 {
+    margin: 5px 0;
+    font-size: 18px;
+}
+
+.index_body .bottom-box {
+    background-color: white;
+    color: black;
+    border-radius: 20px 20px 0 0;
+    padding: 30px 20px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.index_body .greeting {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.index_body .buttons {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.index_body .button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 80%;
+    max-width: 300px;
+    margin: 10px 0;
+}
+
+.index_body .button:hover {
+    background-color: #0056b3;
+}
+
+/* logo */
 /* Center the Logo */
 .logo-container {
     position: absolute;
-    top: 10px;  /* Adjust top position to give some margin */
-    left: 50%;  /* Position it at the center horizontally */
-    transform: translateX(-50%); /* Adjust the position to truly center it horizontally */
-    z-index: 1000; /* Keep the logo on top */
+    top: 10px;
+    /* Adjust top position to give some margin */
+    left: 50%;
+    /* Position it at the center horizontally */
+    transform: translateX(-50%);
+    /* Adjust the position to truly center it horizontally */
+    z-index: 1000;
+    /* Keep the logo on top */
     text-align: center;
-    width: 100%; /* Ensure it's full width to allow center alignment */
+    width: 100%;
+    /* Ensure it's full width to allow center alignment */
 }
 
 /* Optional: Adjust logo size */
 .logo {
-    width: 150px; /* Adjust width to your preferred logo size */
-    height: auto; /* Keep aspect ratio intact */
+    width: 150px;
+    /* Adjust width to your preferred logo size */
+    height: auto;
+    /* Keep aspect ratio intact */
 }
 
 /* Add a border below the logo */
 .logo-container::after {
     content: "";
     display: block;
-    width: 10%;  /* Adjust width of the line */
-    margin: 10px auto 0;  /* Adds space between logo and line */
-    border-bottom: 2px solid white;  /* Adjust thickness and color */
+    width: 10%;
+    /* Adjust width of the line */
+    margin: 10px auto 0;
+    /* Adds space between logo and line */
+    border-bottom: 2px solid white;
+    /* Adjust thickness and color */
 }
 
 /* Register.php */
@@ -47,8 +139,10 @@ body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    min-height: 100vh;  /* Ensure the container takes full height */
-    padding-top: 150px; /* Increased space to ensure form doesn't overlap logo */
+    min-height: 100vh;
+    /* Ensure the container takes full height */
+    padding-top: 150px;
+    /* Increased space to ensure form doesn't overlap logo */
 }
 
 /* Adjust registration form to prevent overlap */
@@ -57,15 +151,19 @@ body {
     width: 100%;
     max-width: 400px;
     text-align: center;
-    background-color: rgba(9, 15, 63, 0.543); /* Semi-transparent background to improve contrast */
-    border-radius: 15px;  /* Optional: rounded corners */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* Add some shadow for better visibility */
+    background-color: rgba(9, 15, 63, 0.543);
+    /* Semi-transparent background to improve contrast */
+    border-radius: 15px;
+    /* Optional: rounded corners */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Add some shadow for better visibility */
 }
 
 .registration-form h1 {
     margin-bottom: 1.5rem;
     color: white;
-    font-size: 30px;  /* Adjust font size for h1 */
+    font-size: 30px;
+    /* Adjust font size for h1 */
     font-weight: bold;
 }
 
@@ -73,7 +171,8 @@ body {
     margin-top: -8px;
     margin-bottom: 1.5rem;
     color: white;
-    font-size: 1rem;  /* Adjust font size for h3 */
+    font-size: 1rem;
+    /* Adjust font size for h3 */
     font-weight: bold;
 }
 
@@ -85,21 +184,26 @@ body {
     padding: 0.75rem;
     margin-bottom: 1rem;
     border: 1px solid #ccc;
-    border-radius: 30px;  /* Rounded borders */
+    border-radius: 30px;
+    /* Rounded borders */
     font-size: 1rem;
     font-weight: bold;
-    background-color: #f9f9f9;  /* Light background */
-    text-align: center; /* Center text inside input fields */
+    background-color: #f9f9f9;
+    /* Light background */
+    text-align: center;
+    /* Center text inside input fields */
 }
 
 .registration-form input[type="text"]:focus,
 .registration-form input[type="password"]:focus,
 .registration-form input[type="tel"]:focus {
-    border: 1px solid #3498db;  /* Blue border on focus */
-    background-color: #fff;  /* White background on focus */
+    border: 1px solid #3498db;
+    /* Blue border on focus */
+    background-color: #fff;
+    /* White background on focus */
 }
 
-.registration-form h6{
+.registration-form h6 {
     color: white;
     margin-bottom: 0.4rem;
     font-size: 0.8rem;
@@ -188,44 +292,54 @@ body {
     color: white;
     display: none;
 }
+
 /* For Tablets and Small Screens (up to 768px) */
 @media (max-width: 768px) {
     .logo-container {
-        top: 60px;  /* Reduce top margin for smaller screens */
+        top: 60px;
+        /* Reduce top margin for smaller screens */
         left: 50%;
         transform: translateX(-50%);
         width: 100%;
     }
 
     .logo {
-        width: 120px;  /* Adjust logo size for smaller screens */
+        width: 120px;
+        /* Adjust logo size for smaller screens */
     }
 
     .container {
-        padding-top: 100px; /* Reduce top padding to allow more space for smaller screens */
+        padding-top: 100px;
+        /* Reduce top padding to allow more space for smaller screens */
     }
 
     .registration-form {
-        max-width: 90%;  /* Make form wider on smaller screens */
-        padding: 1.5rem;  /* Adjust padding */
+        max-width: 90%;
+        /* Make form wider on smaller screens */
+        padding: 1.5rem;
+        /* Adjust padding */
     }
 
     .registration-form h1 {
-        font-size: 30px; /* Adjust font size */
+        font-size: 30px;
+        /* Adjust font size */
     }
 
     .registration-form h3 {
-        font-size: 0.9rem; /* Adjust font size */
+        font-size: 0.9rem;
+        /* Adjust font size */
     }
 
     .registration-form input[type="text"],
     .registration-form input[type="password"],
     .registration-form input[type="tel"] {
-        font-size: 0.9rem;  /* Adjust font size for smaller inputs */
+        font-size: 0.9rem;
+        /* Adjust font size for smaller inputs */
     }
 
     .registration-form button {
-        width: 50%;  /* Make button slightly wider */
+        width: 50%;
+        /* Make button slightly wider */
         border-radius: 30px;
 
     }
@@ -234,38 +348,47 @@ body {
 /* For Mobile Screens (up to 480px) */
 @media (max-width: 480px) {
     .logo-container {
-        top: 60px;  /* Further reduce top margin */
+        top: 60px;
+        /* Further reduce top margin */
     }
 
     .logo {
-        width: 100px;  /* Adjust logo size for mobile screens */
+        width: 100px;
+        /* Adjust logo size for mobile screens */
     }
 
     .container {
-        padding-top: 80px;  /* Reduce padding further for mobile */
+        padding-top: 80px;
+        /* Reduce padding further for mobile */
     }
 
     .registration-form {
-        max-width: 95%;  /* Make the form take up more space */
-        padding: 1rem;  /* Reduce padding */
+        max-width: 95%;
+        /* Make the form take up more space */
+        padding: 1rem;
+        /* Reduce padding */
     }
 
     .registration-form h1 {
-        font-size: 30px; /* Adjust font size */
+        font-size: 30px;
+        /* Adjust font size */
     }
 
     .registration-form h3 {
-        font-size: 0.8rem; /* Adjust font size */
+        font-size: 0.8rem;
+        /* Adjust font size */
     }
 
     .registration-form input[type="text"],
     .registration-form input[type="password"],
     .registration-form input[type="tel"] {
-        font-size: 0.85rem; /* Adjust font size for mobile inputs */
+        font-size: 0.85rem;
+        /* Adjust font size for mobile inputs */
     }
 
     .registration-form button {
-        width: 50%;  /* Make button fill the screen width */
+        width: 50%;
+        /* Make button fill the screen width */
         border-radius: 30px;
     }
 }
