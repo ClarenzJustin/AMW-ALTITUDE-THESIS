@@ -779,24 +779,19 @@ body {
 
 /* carRegister.php */
 .carRegister_body {
+    display: block;
+    justify-content: normal;
+    align-items: normal;
+    min-height: auto;
+    background-color: #fff;
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f7f7f7;
 }
 
-.carRegister_back-button {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background-color: #f0f0f0;
-    border: none;
-    padding: 10px 15px;
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    transition: background-color 0.3s ease;
+.carRegistration-header {
+    background-color: #1360B6;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
 }
 
 .carRegister_back-button:hover {
@@ -812,9 +807,9 @@ body {
     max-width: 400px;
     margin: 100px auto;
     padding: 20px;
-    background-color: white;
+    background-color: #ffc107;
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.719);
 }
 
 .carRegister_container h1 {
@@ -841,14 +836,14 @@ body {
 }
 
 .carRegister_container form button {
-    background-color: #4CAF50;
-    color: white;
+    background-color: #1360B6;
+    color: rgb(255, 255, 255);
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
 .carRegister_container form button:hover {
-    background-color: #45a049;
+    background-color: #003d99;
 }
 
 /* profile_form.php */
