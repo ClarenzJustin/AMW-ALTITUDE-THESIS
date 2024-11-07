@@ -394,16 +394,70 @@ body {
 }
 
 /* login.php */
+/* Main Background */
+.login_body {
+    background-color: white;
+}
+
+/* Logo Container */
+.logo-container {
+    background-color: #1360B6;
+    height: 55%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 30px;
+    margin-top: -60px; /* Default margin for larger screens */
+}
+
+.logo-container img {
+    margin-top: 50px;
+    width: 150px;
+    height: auto;
+}
+
+.logo-container h1 {
+    color: white;
+    margin-top: 20px;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo-container h2 {
+    color: white;
+    margin-top: 20px;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* Login Form Styling */
 .login-form {
     padding: 2rem;
     width: 100%;
     max-width: 400px;
     text-align: center;
+    background-color: #1360B6;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 150px; /* Default margin for larger screens */
 }
 
-.login-form img.login-logo {
-    width: 300px;
-    margin-bottom: 30px;
+.login-form h1 {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.login-form h6 {
+    color: white;
+    font-size: 0.8rem;
+    text-align: left;
+    margin-bottom: 0.4rem;
 }
 
 .login-form input {
@@ -417,55 +471,65 @@ body {
 }
 
 .login-form button {
-    width: 80%;
-    padding: 0.75rem;
+    width: 50%;
+    padding: 0.5rem;
+    margin-top: 10px;
     background-color: white;
-    border: 2px solid #007bff;
-    border-radius: 10px;
-    color: black;
-    font-size: 1rem;
+    border: 2px solid #1360B6;
+    border-radius: 30px;
+    color: #1360B6;
+    font-size: 1.3rem;
     font-weight: bold;
     cursor: pointer;
     text-align: center;
+    transition: background-color 0.3s;
 }
 
 .login-form button:hover {
-    background-color: white;
+    background-color: #f0f0f0;
 }
 
-.login-form {
-    padding: 2rem;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
+@media (max-width: 480px) {
+    /* Ensure logo container stays at the top but with some space */
+    .logo-container {
+        height: auto; /* Adjust height to fit content */
+        padding-top: 10px; /* Small padding to prevent crowding */
+        position: absolute; /* Allow it to be positioned at the top */
+        top: 60px; /* Move the container down slightly */
+        width: 100%; /* Ensure full width */
+    }
+    .login-form {
+        padding: 2rem;
+        width: 90%; /* Allow the form to take up more space on smaller screens */
+        max-width: 400px;
+        text-align: center;
+        background-color: #1360B6;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        position: absolute; /* Make the form absolute to allow precise positioning */
+        top: 50%; /* Center vertically */
+        left: 50%; /* Center horizontally */
+        transform: translate(-50%, -50%); /* Adjust positioning to ensure the form is centered */
+        margin-top: 0; /* Remove the margin-top to prevent shifting */
+    }
+
+    /* Adjust heading and logo size for mobile */
+    .logo-container img {
+        margin-top: 10px;
+        width: 120px; /* Smaller logo for mobile */
+    }
+
+    .logo-container h1 {
+        font-size: 30px;
+        margin-top: 5px; /* Adjust spacing */
+    }
+
+    .logo-container h2 {
+        font-size: 25px;
+        margin-top: 5px; /* Adjust spacing */
+    }
 }
 
-.login-form input {
-    width: 100%;
-    padding: 0.75rem;
-    margin-bottom: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: bold;
-}
-
-.login-form button {
-    width: 80%;
-    padding: 0.75rem;
-    background-color: white;
-    border: 2px solid #007bff;
-    border-radius: 10px;
-    color: black;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    text-align: center;
-}
-
-.login-form button:hover {
-    background-color: white;
-}
 
 /* homepage.php */
 .homepage-body {
