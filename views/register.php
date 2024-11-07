@@ -7,22 +7,33 @@
     <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
+
+<div class="logo-container">
+            <img src="../assets/images/Logo.png" alt="App Logo" class="logo">
+</div>
+
 <div class="container">
     <form class="registration-form" id="registration-form" action="../core/reg.php" method="POST">
-        <h1>Registration</h1>
+
+        <h1>Welcome to Altitude</h1>
+        <h3> One stop auto repair shop </h3>
         
+        <h6> First Name </h6>
         <input type="text" id="fName" name="fName" placeholder="First Name" required>
         <div class="error-message" id="fNameError">Invalid name!</div>
-
+        <h6> Last Name </h6>
         <input type="text" id="lName" name="lName" placeholder="Last Name" required>
         <div class="error-message" id="lNameError">Invalid name!</div>
-
+        <h6> Username </h6>
         <input type="text" id="userName" name="userName" placeholder="Username" required>
         <div class="error-message" id="userNameError">Invalid username! </div>
-
-        <input type="password" id="password" name="password" placeholder="Password" required>
-        <input type="password" id="cpassword" name="cpassword" placeholder="Confirm Password" required>
+        <h6> Phone Number </h6>
         <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" required>
+        <h6> Password </h6>
+        <input type="password" id="password" name="password" placeholder="Password" required>
+        <h6> Confirm Password </h6>
+        <input type="password" id="cpassword" name="cpassword" placeholder="Confirm Password" required>
+
 
         <button type="submit">Register</button>
     </form>
