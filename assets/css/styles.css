@@ -24,8 +24,10 @@ body {
     background: linear-gradient(to bottom, #000000, #0f0f3d, #0a0524);
     font-family: Arial, sans-serif;
     color: white;
+    transition: background 0.3s ease;
 }
 
+/* Container for center alignment */
 .index_body .container {
     text-align: center;
     padding-top: 50px;
@@ -36,22 +38,30 @@ body {
     align-items: center;
 }
 
+/* Logo styling with scale on hover */
 .index_body .logo {
     width: 250px;
     height: auto;
     margin-bottom: 20px;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeInLogo 0.6s ease-out 1.5s forwards;
 }
 
+/* Hover effect for logo */
+.index_body .logo:hover {
+    transform: scale(1.05);
+}
+
+/* Header Styles */
 .index_body h2 {
     margin: 10px 0;
     font-size: 24px;
+    opacity: 0;
+    animation: fadeInText 0.5s ease-out 2s forwards;
 }
 
-.index_body h1 {
-    margin: 5px 0;
-    font-size: 18px;
-}
-
+/* Bottom Box Design */
 .index_body .bottom-box {
     background-color: white;
     color: black;
@@ -64,13 +74,22 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    opacity: 0;
+    animation: fadeInBottomBox 0.6s ease-out 2.5s forwards;
 }
 
+/* Hover effect for bottom box */
+.index_body .bottom-box:hover {
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Greeting Text */
 .index_body .greeting {
     font-size: 18px;
     margin: 10px 0;
 }
 
+/* Button Container */
 .index_body .buttons {
     margin-top: 20px;
     width: 100%;
@@ -79,6 +98,7 @@ body {
     align-items: center;
 }
 
+/* Button Styles */
 .index_body .button {
     background-color: #007bff;
     color: white;
@@ -90,11 +110,67 @@ body {
     width: 80%;
     max-width: 300px;
     margin: 10px 0;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    animation: fadeInButtons 0.5s ease-out 3s forwards;
 }
 
+/* Button hover effect */
 .index_body .button:hover {
     background-color: #0056b3;
+    transform: scale(1.02);
 }
+
+/* Button active effect */
+.index_body .button:active {
+    transform: scale(0.98);
+}
+
+/* Fade-in Animations */
+@keyframes fadeInLogo {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInBottomBox {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInButtons {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 /* logo */
 /* Center the Logo */
@@ -292,6 +368,8 @@ body {
     color: white;
     display: none;
 }
+
+
 
 /* For Tablets and Small Screens (up to 768px) */
 @media (max-width: 768px) {
