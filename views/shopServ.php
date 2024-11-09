@@ -55,13 +55,13 @@ try {
             $serviceDesc = $serviceData['Service_Desc'];
             $serviceFee = $serviceData['Service_Fee'];
         } else {
-            echo "Invalid Service ID.";
-            exit;
+            $serviceDesc = "Service not found";
+            $serviceFee = 0;
         }
         $stmt->close();
     } else {
-        echo "Service ID not provided.";
-        exit;
+        $serviceDesc = "No Service ID provided";
+        $serviceFee = 0;
     }
 
     $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
@@ -99,6 +99,7 @@ try {
 }
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,7 +135,19 @@ try {
         ?>
 
         <input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
-        <input type="time" class="popup-input" id="timeSelect" min="08:00" max="17:00">
+
+        <!-- Custom time dropdown for 30-minute intervals -->
+        <select class="popup-input" id="timeSelect">
+            <?php
+            for ($hour = 8; $hour <= 17; $hour++) {
+                foreach ([0, 30] as $minute) {
+                    $timeValue = sprintf("%02d:%02d", $hour, $minute);
+                    $displayTime = date("g:i A", strtotime($timeValue));
+                    echo "<option value='$timeValue'>$displayTime</option>";
+                }
+            }
+            ?>
+        </select>
 
         <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
     </div>

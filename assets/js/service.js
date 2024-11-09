@@ -15,33 +15,27 @@ document.addEventListener('DOMContentLoaded', function () {
         const selectedCar = document.getElementById('carSelect').value;
         const selectedDate = document.getElementById('dateSelect').value;
         const selectedTime = document.getElementById('timeSelect').value;
-        const locationInput = document.getElementById('location');
-        const location = locationInput ? locationInput.value : null;
         const serviceID = document.getElementById('serviceID').value;
 
-        if (!selectedCar || !selectedDate || !selectedTime || (locationInput && !location)) {
+        if (!selectedCar || !selectedDate || !selectedTime) {
             alert('Please fill out all the required fields.');
             return;
         }
 
-        const [hours, minutes] = selectedTime.split(':').map(Number);
-        if (hours < 8 || (hours >= 17 && minutes > 0)) {
-            alert('Please select a time between 08:00 AM and 05:00 PM.');
-            return;
-        }
-
+        // Get the current date and time
         const now = new Date();
-        const currentDate = now.toISOString().split('T')[0];
-        const currentTime = now.toTimeString().split(' ')[0].slice(0, 5);
+        const currentDate = now.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+        const currentTime = now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes(); // Exact current time in HH:MM format
 
-        if (selectedDate < currentDate || 
-            (selectedDate === currentDate && selectedTime < currentTime)) {
-            alert('Cannot select a past date or time.');
-            return;
+        // Check if selected date is today
+        if (selectedDate === currentDate) {
+            // Check if the selected time is in the past
+            if (selectedTime <= currentTime) {
+                alert('Cannot select a past time.');
+                return;
+            }
         }
 
-        const appointmentType = locationInput ? 'homeServ.php' : 'shopServ.php';
-        
         const appointmentData = {
             car: selectedCar,
             date: selectedDate,
@@ -49,17 +43,12 @@ document.addEventListener('DOMContentLoaded', function () {
             serviceID: serviceID,
         };
 
-        if (location) {
-            appointmentData.location = location;
-        }
-
-        fetch(appointmentType, {
+        fetch('shopServ.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(appointmentData)
         })
         .then(response => {
-            console.log("Raw response:", response); 
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
@@ -67,27 +56,22 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(data => {
             if (data.success) {
-                console.log('Success:', data.message);  // Debugging
                 alert('Appointment successfully submitted!');
                 closePopup();
-                window.location.href = 'http://localhost/AMW-ALTITUDE-BETA/views/homepage.php';
+                window.location.href = 'http://localhost:8012/AMW-ALTITUDE-BETA/views/homepage.php';
             } else {
-                console.log('Error in response:', data.message);  // Debugging
                 alert('Error: ' + data.message);
             }
         })
         .catch(error => {
             console.error('Caught an error:', error);
-            if (error.message !== 'Appointment successfully submitted!') {
-                alert('Failed to submit appointment.');
-            }
+            alert('Failed to submit appointment.');
         })
         .finally(() => {
-            console.log('Request completed');  // Debugging to see if this line is reached
+            console.log('Request completed');
         });
     }
 
-    // Export the function to be used globally (for onclick in HTML)
     window.submitAppointment = submitAppointment;
-    window.closePopup = closePopup; // Ensure closePopup is accessible
+    window.closePopup = closePopup;
 });
