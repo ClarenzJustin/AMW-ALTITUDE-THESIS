@@ -12,23 +12,36 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Content-Type: application/json');
         $inputData = json_decode(file_get_contents("php://input"), true);
-
+    
         if ($inputData && isset($inputData['serviceID'])) {
             $selectedCar = $inputData['car'];
             $selectedDate = $inputData['date'];
             $selectedTime = $inputData['time'];
+            
+            // Validate that selected date and time are not in the past
+            $currentDateTime = new DateTime();
+            $appointmentDateTime = new DateTime($selectedDate . ' ' . $selectedTime);
+    
+         /***    if ($appointmentDateTime < $currentDateTime) {
+              echo json_encode(["success" => false, "message" => "Cannot select a past time."]);
+               exit;
+                
+           } 
+        */
+    
+            // Proceed with inserting into database if validation passes
             $location = "Shop";
             $serviceID = $inputData['serviceID'];
             $status = "Pending";
             $requestStatus = "Requested";
-
+    
             $appointmentQuery = "
                 INSERT INTO appointments 
                 (Date, Time, Car_ID, Type, Service_ID, Location, Status, Request_Status) 
                 VALUES (?, ?, ?, 'Shop Service', ?, ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
             $stmt->bind_param("ssissss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status, $requestStatus);
-
+    
             if ($stmt->execute()) {
                 echo json_encode(["success" => true]);
             } else {
@@ -40,6 +53,7 @@ try {
         }
         exit;
     }
+    
 
     if (isset($_GET['serviceID'])) {
         $serviceID = intval($_GET['serviceID']);

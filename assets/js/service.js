@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const selectedTime = document.getElementById('timeSelect').value;
         const serviceID = document.getElementById('serviceID').value;
 
+        // Check for missing fields
         if (!selectedCar || !selectedDate || !selectedTime) {
             alert('Please fill out all the required fields.');
             return;
@@ -24,18 +25,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Get the current date and time
         const now = new Date();
-        const currentDate = now.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-        const currentTime = now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes(); // Exact current time in HH:MM format
+        const currentDateTime = now.getTime(); // Current date and time in milliseconds
 
-        // Check if selected date is today
-        if (selectedDate === currentDate) {
-            // Check if the selected time is in the past
-            if (selectedTime <= currentTime) {
-                alert('Cannot select a past time.');
-                return;
-            }
+        // Create a Date object for the selected date and time
+        const selectedDateTime = new Date(`${selectedDate}T${selectedTime}:00`).getTime(); // Converts to milliseconds
+
+        console.log("Current DateTime:", now);
+        console.log("Selected DateTime:", new Date(selectedDateTime));
+
+        // Check if the selected date and time are in the past
+        if (selectedDateTime < currentDateTime) {
+            alert('Cannot select a past date and time.');
+            return;
         }
 
+        // Prepare data for submission
         const appointmentData = {
             car: selectedCar,
             date: selectedDate,
@@ -43,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
             serviceID: serviceID,
         };
 
+        // Submit the data to the server
         fetch('shopServ.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -55,6 +60,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return response.json();
         })
         .then(data => {
+            console.log("Response data:", data); // Log response data for debugging
+
             if (data.success) {
                 alert('Appointment successfully submitted!');
                 closePopup();
@@ -72,6 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Attach the submitAppointment function to the window object so it can be accessed from HTML
     window.submitAppointment = submitAppointment;
     window.closePopup = closePopup;
 });
