@@ -1,5 +1,6 @@
 <?php
 require('../core/db.php');
+require('../core/sessionValidation.php');
 
 // Set header to JSON for AJAX requests
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
