@@ -1,13 +1,18 @@
-const apiUrl = 'https://public.opendatasoft.com/api/records/1.0/search/?dataset=all-vehicles-model&rows=100';
+const jsonFilePath = '../database/vehicle-list.json';
 
 async function fetchCarData() {
     try {
-        const response = await fetch(apiUrl);
+        const response = await fetch(jsonFilePath);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
         const data = await response.json();
-        return data.records;
+        data.sort((a, b) => a.brand.localeCompare(b.brand));
+        data.forEach(car => {
+            car.models.sort((a, b) => a.localeCompare(b));
+        });
+
+        return data;
     } catch (error) {
         console.error('Error fetching car data:', error);
         alert('Failed to load car data. Please try again.');
@@ -18,7 +23,7 @@ async function fetchCarData() {
 async function populateCarManufacturers() {
     const carData = await fetchCarData();
     const carManufacturerSelect = document.getElementById('carManufacturer');
-    const manufacturers = [...new Set(carData.map(car => car.fields.make))];
+    const manufacturers = [...new Set(carData.map(car => car.brand))];
 
     manufacturers.forEach(manufacturer => {
         const option = document.createElement('option');
@@ -36,16 +41,15 @@ async function populateCarModels() {
     carModelSelect.innerHTML = '<option value="">Select Model</option>';
 
     if (selectedManufacturer) {
-        const filteredModels = carData
-            .filter(car => car.fields.make === selectedManufacturer)
-            .map(car => car.fields.model);
-
-        filteredModels.forEach(model => {
-            const option = document.createElement('option');
-            option.value = model;
-            option.textContent = model;
-            carModelSelect.appendChild(option);
-        });
+        const selectedBrand = carData.find(car => car.brand === selectedManufacturer);
+        if (selectedBrand) {
+            selectedBrand.models.forEach(model => {
+                const option = document.createElement('option');
+                option.value = model;
+                option.textContent = model;
+                carModelSelect.appendChild(option);
+            });
+        }
     }
 }
 

@@ -10,18 +10,18 @@
 <body class="carRegister_body">
 
 <div class="carRegistration-header">
-    <h1>Car Registration</h1>
+    <h1>Vehicle Registration</h1>
 </div>
 
 
 <div class="carRegister_container">
     <form id="carRegisterForm" method="POST" action="../core/carReg.php">
-        <label for="carManufacturer">Car Manufacturer</label>
+        <label for="carManufacturer">Vehicle Manufacturer</label>
         <select id="carManufacturer" name="carManufacturer" required>
             <option value="">Select Manufacturer</option>
         </select>
 
-        <label for="carModel">Car Model</label>
+        <label for="carModel">Vehicle Model</label>
         <select id="carModel" name="carModel" required>
             <option value="">Select Model</option>
         </select>
