@@ -8,7 +8,6 @@ if (!isset($_SESSION['Acc_ID'])) {
     exit;
 }
 
-// Function to validate plate number
 function containsInvalidCharacters($input) {
     return !preg_match('/^[A-Z0-9]+$/', $input) || empty($input);
 }
@@ -48,7 +47,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    $checkPlateQuery = "SELECT COUNT(*) FROM car_information WHERE Plate_Num = ?";
+    $checkStmt = $conn->prepare($checkPlateQuery);
+    $checkStmt->bind_param('s', $plateNumber);
+    $checkStmt->execute();
+    $checkStmt->bind_result($plateCount);
+    $checkStmt->fetch();
+    $checkStmt->close();
 
+    if ($plateCount > 0) {
+        echo json_encode(['error' => 'Plate number already exists.']);
+        return;
+    }
 
     $insertQuery = "INSERT INTO car_information (CarOwner_ID, Brand, Model, Year, Plate_Num, Fuel_Type) 
                     VALUES (?, ?, ?, ?, ?, ?)";
