@@ -120,6 +120,9 @@
         <h6> Last Name </h6>
         <input type="text" id="lName" name="lName" placeholder="Last Name" required>
         <div class="error-message" id="lNameError">Invalid name!</div>
+
+        <h6> Address </h6>
+        <input type="text" id="address" name="address" placeholder="Address" required>
         
         <h6> Username </h6>
         <input type="text" id="userName" name="userName" placeholder="Username" required>

@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fName = isset($_POST['fName']) ? $_POST['fName'] : '';
     $lName = isset($_POST['lName']) ? $_POST['lName'] : '';
     $username = isset($_POST['userName']) ? $_POST['userName'] : '';
+    $address = isset($_POST['address']) ? $_POST['address'] : '';
     $password = isset($_POST['password']) ? $_POST['password'] : '';
     $cpassword = isset($_POST['cpassword']) ? $_POST['cpassword'] : '';
     $pNum = isset($_POST['pNum']) ? $_POST['pNum'] : ''; // This should be treated as a string (which it already is)
@@ -30,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return !preg_match('/^[a-zA-Z.-]+$/', $input) || empty($input);
     }
 
-    // Validate first name, last name, and username for invalid characters
-    if (containsInvalidCharacters($fName) || containsInvalidCharacters($lName) || containsInvalidCharacters($username)) {
+    // Validate first name, last name, and for invalid characters
+    if (containsInvalidCharacters($fName) || containsInvalidCharacters($lName)) {
         $nameWarning = "Invalid input!";
     }
 
@@ -70,9 +71,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $acc_id = $stmtAcc->insert_id;  // Get the last inserted ID
 
             // Insert into car_owner_credentials (handling Phone_Number as a string)
-            $sqlUser = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number) VALUES (?, ?, ?, ?)";
+            $sqlUser = "INSERT INTO car_owner_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Address) VALUES (?, ?, ?, ?, ?)";
             $stmtUser = $conn->prepare($sqlUser);
-            $stmtUser->bind_param("isss", $acc_id, $fName, $lName, $pNum);  // pNum is a string
+            $stmtUser->bind_param("issss", $acc_id, $fName, $lName, $pNum, $address);  // pNum is a string
 
             if ($stmtUser->execute()) {
                 // Registration successful
