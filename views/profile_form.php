@@ -48,10 +48,10 @@ while ($carRow = $carResult->fetch_assoc()) {
         </div>
 
         <button id="updateProfile" class="btn" alt="updateProfile">Update Profile</button>
-        <button class="btn" type="button" onclick="location.href='../core/logout.php'">Logout</button>
         <div class="profile-dropdown">
             <button class="btn" type="button" onclick="location.href='carList.php'">List of Cars</button>
         </div>
+        <button class="btn" type="button" onclick="location.href='../core/logout.php'">Logout</button>
     </div>
 
     <div class="home-footer">

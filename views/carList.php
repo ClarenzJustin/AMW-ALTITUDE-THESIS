@@ -17,6 +17,7 @@ $carResult = $carStmt->get_result();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Cars</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
@@ -24,14 +25,10 @@ $carResult = $carStmt->get_result();
     <div class="profile-header">
         <h1>My Registered Cars</h1>
     </div>
-
-    <div class="profile-container">
-        <img src="../assets/images/Logo3.png" alt="Logo">
-        
+    <div class="car-list-container">
         <table class = "car-list-table">
             <thead>
                 <tr>
-                <th>Car ID</th>
                 <th>Brand</th>
                 <th>Model</th>
                 <th>Year</th>
@@ -44,7 +41,6 @@ $carResult = $carStmt->get_result();
             if ($carResult->num_rows > 0) {
                 while ($carRow = $carResult->fetch_assoc()) {
                     echo "<tr>
-                            <td>" . htmlspecialchars($carRow['Car_ID']) . "</td>
                             <td>" . htmlspecialchars($carRow['Brand']) . "</td>
                             <td>" . htmlspecialchars($carRow['Model']) . "</td>
                             <td>" . htmlspecialchars($carRow['Year']) . "</td>
