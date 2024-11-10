@@ -5,7 +5,7 @@ document.getElementById("updateProfileForm").addEventListener("submit", function
     formData.append("fname", document.getElementById("fname").value);
     formData.append("lname", document.getElementById("lname").value);
     formData.append("mobile", document.getElementById("mobile").value);
-    formData.append("profile_picture", document.getElementById("file-path").files[0]);
+   
 
     fetch("updateProfile.php", {
         method: "POST",
@@ -19,3 +19,6 @@ document.getElementById("updateProfileForm").addEventListener("submit", function
         console.error("Error:", error);
     });
 });
+
+
+

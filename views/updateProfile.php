@@ -1,55 +1,60 @@
 <?php
-require('../core/sessionValidation.php');
 require('../core/db.php');
 
-// Check if Acc_ID is set in the session
-if (!isset($_SESSION['Acc_ID'])) {
-    echo "You are not logged in.";
-    exit;
-}
-
-// Initialize variables with default values to avoid undefined variable warnings
-$fname = '';
-$lname = '';
-$mobile = '';
-
-// Fetch user data based on session Acc_ID
-$userId = $_SESSION['Acc_ID'];
-
-$sql = "SELECT F_Name, L_Name, Phone_Number FROM car_owner_credentials WHERE Acc_ID = ?";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param('i', $userId);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows > 0) {
-    $user = $result->fetch_assoc();
-    $fname = $user['F_Name'];
-    $lname = $user['L_Name'];
-    $mobile = $user['Phone_Number'];
-}
-
-// Handle form submission for updates
+// Set header to JSON for AJAX requests
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $fname = $_POST['fname'];
-    $lname = $_POST['lname'];
-    $mobile = $_POST['mobile'];
+    header('Content-Type: application/json');
+
+    // Check if Acc_ID is set in the session
+    if (!isset($_SESSION['Acc_ID'])) {
+        echo json_encode(["success" => false, "message" => "You are not logged in."]);
+        exit();
+    }
+
+    $userId = $_SESSION['Acc_ID'];
+
+    // Retrieve and sanitize input values
+    $fname = $_POST['fname'] ?? '';
+    $lname = $_POST['lname'] ?? '';
+    $mobile = $_POST['mobile'] ?? '';
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $address = $_POST['address'] ?? '';
+
+    // Check if username is already taken by another user
+    $usernameCheckSql = "SELECT Acc_ID FROM accounts WHERE Username = ? AND Acc_ID != ?";
+    $usernameCheckStmt = $conn->prepare($usernameCheckSql);
+    $usernameCheckStmt->bind_param("si", $username, $userId);
+    $usernameCheckStmt->execute();
+    $usernameCheckStmt->store_result();
+
+    if ($usernameCheckStmt->num_rows > 0) {
+        echo json_encode(["success" => false, "message" => "Username is already taken."]);
+        $usernameCheckStmt->close();
+        exit();
+    }
+    $usernameCheckStmt->close();
+
+    // Hash the password
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
     // Update user details
-    $updateSql = "UPDATE car_owner_credentials SET F_Name = ?, L_Name = ?, Phone_Number = ? WHERE Acc_ID = ?";
+    $updateSql = "UPDATE car_owner_credentials AS c
+                  INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
+                  SET c.F_Name = ?, c.L_Name = ?, c.Phone_Number = ?, c.Address = ?, a.Username = ?, a.Password = ?
+                  WHERE c.Acc_ID = ?";
     $updateStmt = $conn->prepare($updateSql);
-    $updateStmt->bind_param('sssi', $fname, $lname, $mobile, $userId);
+    $updateStmt->bind_param("ssssssi", $fname, $lname, $mobile, $address, $username, $hashedPassword, $userId);
 
-    // Handle JSON response for all cases (since the request is coming from fetch())
     if ($updateStmt->execute()) {
-        echo "<script>
-        alert('Account Updated Successfuly');
-        window.location.href = '../views/homepage.php';
-       </script>";
+        echo json_encode(["success" => true, "message" => "Profile updated successfully"]);
     } else {
         echo json_encode(["success" => false, "message" => "Failed to update profile"]);
     }
-    exit; // Prevent further execution after sending JSON response
+
+    $updateStmt->close();
+    $conn->close();
+    exit();
 }
 ?>
 
@@ -71,22 +76,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form id="updateProfileForm" method="POST" enctype="multipart/form-data">
             <div class="update-field">
                 <span class="label">First Name</span>
-                <input type="text" id="fname" name="fname" value="<?php echo htmlspecialchars($fname); ?>" required>
+                <input type="text" id="fname" name="fname" required>
             </div>
             
             <div class="update-field">
                 <span class="label">Last Name</span>
-                <input type="text" id="lname" name="lname" value="<?php echo htmlspecialchars($lname); ?>" required>
+                <input type="text" id="lname" name="lname" required>
             </div>
             
             <div class="update-field">
                 <span class="label">Mobile</span>
-                <input type="tel" id="mobile" name="mobile" value="<?php echo htmlspecialchars($mobile); ?>" required>
+                <input type="tel" id="mobile" name="mobile" required>
             </div>
 
             <div class="update-field">
-                <span class="label">Update Profile Picture</span>
-                <input type="file" accept="image/jpeg, image/png, image/jpg" id="file-path" name="profile_picture">
+                <span class="label">Username</span>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="update-field">
+                <span class="label">Password</span>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="update-field">
+                <span class="label">Confirm New Password</span>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <div class="update-field">
+                <span class="label">Address</span>
+                <input type="text" id="address" name="address">
             </div>
             
             <button class="btn" type="submit">Update</button>
