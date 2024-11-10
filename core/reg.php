@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nameWarning = '';
     // Function to validate names and username
     function containsInvalidCharacters($input) {
-        return !preg_match('/^[a-zA-Z]+$/', $input) || empty($input);
+        return !preg_match('/^[a-zA-Z.-]+$/', $input) || empty($input);
     }
 
     // Validate first name, last name, and username for invalid characters

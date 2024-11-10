@@ -126,7 +126,7 @@
         <div class="error-message" id="userNameError">Invalid username! </div>
         
         <h6> Phone Number </h6>
-        <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" required>
+        <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10" required>
         
         <h6> Password </h6>
         <input type="password" id="password" name="password" placeholder="Password" required>
@@ -136,7 +136,7 @@
         
         <div class="terms-container">
             <input type="checkbox" id="agree-terms" name="agree-terms">
-            <label for="agree-terms">I agree to the <span class="terms-btn" id="open-terms-btn">Terms and Conditions</span></label>
+            <label for="agree-terms">I have read and agree to the <span class="terms-btn" id="open-terms-btn">Terms and Privacy Policy</span></label>
         </div>
 
         <div class="register-btn-container">
@@ -149,18 +149,125 @@
 <div id="terms-modal" class="modal">
     <div class="modal-content">
         <span class="modal-close" id="close-terms-btn">&times;</span>
-        <div class="modal-header">Terms and Conditions</div>
+        <div class="modal-header">Terms and Privacy Policy</div>
         <div class="modal-body">
-            <h4>Terms of Service</h4>
-            <p>By registering for this service, you agree to the following terms:</p>
+            <h4>Effective Date: </h4>
+            <h4>Last Updated: </h4>
+
+            <h4>1. Introduction</h4>
+            <p>Welcome to Altitude! By using Altitude, you agree to be bound by these Terms and Privacy Policy.
+                Please read them carefully. If you do not agree to these Terms, please do not use the Website.</p>
+
+            <h4>2. Account Registration</h4>
+            <h4>2.1 Registration Process</h4>
+            <p>When registering a new account, Altitude will ask to provide personal information about the user, including:
+            </p>
             <ul>
-                <li>You must be 18 years or older or have a valid driver's license or be a student to secure an appointment.</li>
-                <li>Services are available at both home and shop locations, subject to availability.</li>
-                <li>Appointments can be canceled or rescheduled with at least 24 hours notice.</li>
-                <li>All vehicles must be in a safe and drivable condition.</li>
-                <li>We reserve the right to refuse service to any customer at our discretion.</li>
-                <li>All services are subject to our standard warranty and limitations.</li>
-                <li>Payments must be made in full before the completion of service unless other arrangements have been agreed upon.</li>
+                <li>Full Name</li>
+                <li>Email Address</li>
+                <li>Phone Number</li>
+                <li>Address</li>
+            </ul>
+            <p>Registered users should have full responsibility for maintaining the confidentiality of your account
+                information and are fully responsible for all activities that occur under the account. </p>
+
+            <h4>2.2 Account Security</h4>
+            <p>Registered users agree to notify us immediately of any unauthorized use of the account or any other
+                breach of security.
+            </p>
+
+            <h4>3. User-Submitted Content</h4>
+            <h4>3.1 Vehicle Information Registration</h4>
+            <p>Registered users may register information regarding their vehicle, including, but not limited to,
+                plate number, manufacturer, model and year manufactured, and other related information.
+            </p>
+
+            <h4>3.2 Prohibited Content</h4>
+            <p>Registered users should agree to not upload any content that:</p>
+            <ul>
+                <li>Is false, inaccurate, or misleading</li>
+                <li>Violates any third-party rights, including intellectual property rights</li>
+                <li>Contains harmful and illegal material</li>
+            </ul>
+
+            <h4>4. Feedback & Reviews</h4>
+            <h4>4.1 Providing Feedback</h4>
+            <p>Users may provide feedback or reviews based on their satisfaction with their experience.
+                By submitting a feedback, you agree that it becomes a property of Altitude and may be used for future
+                purposes without any compensation.
+            </p>
+
+            <h4>4.2 Review Guidelines</h4>
+            <p>Feedback and reviews must be honest and not violate any applicable laws or third-party rights.
+                We reserve the right to remove any feedback that violates these guidelines.
+            </p>
+
+            <h4>5. Disclaimers and Limitation of Liability</h4>
+            <h4>5.1 Disclaimers</h4>
+            <p>Altitude is provided on an “as is” and “as available” basis. We make no warranties or representations
+                about the accuracy or completeness of any content on the Website.</p>
+
+            <h4>5.2 Limitation of Liability</h4>
+            <p>To the maximum extent permitted by law, Altitude will not be liable for any damages arising from the
+                use or inability to use the Website or from any content uploaded by users.
+            </p>
+
+            <h4>6. Privacy Policy</h4>
+            <h4>6.1 Information Collected</h4>
+            <p>When using Altitude, the following information may or will be collected: </p>
+            <ul>
+                <li>Personal information (Full name, Email address, Phone number, Address)</li>
+                <li>Usage Data (IP Address, Browser type, Operating system, Pages viewed, visit duration, and other
+                    diagnostic data)</li>
+                <li>Feedback & Reviews</li>
+            </ul>
+
+            <h4>6.2 How Information is Used</h4>
+            <p>Information collected may be used for the following purposes:</p>
+            <ul>
+                <li>Account Management</li>
+                <li>Service Improvement</li>
+                <li>Communication</li>
+                <li>Legal Obligation</li>
+            </ul>
+
+            <h4>6.3 How Information is Shared</h4>
+            <p>Information may be shared in the following purposes:</p>
+            <ul>
+                <li>Service Providers</li>
+                <li>Legal Requirements</li>
+                <li>Business Transfers</li>
+            </ul>
+
+            <h4>6.4 User Right & Choices</h4>
+            <p>With information collected, users have the following rights regarding personal data:</p>
+            <ul>
+                <li>Right to access to personal data</li>
+                <li>Right to correct inaccurate information</li>
+                <li>Right to delete personal data</li>
+                <li>Right to request a copy of personal data</li>
+                <li>Right to withdraw consent at any time</li>
+            </ul>
+
+            <h4>6.5 Data Security</h4>
+            <p>We implement appropriate technical and organizational security measures to protect personal data.
+                However, no internet transmission is completely secure, and we cannot guarantee absolute security.</p>
+
+            <h4>6.6 Data Retention</h4>
+            <p>We will retain user personal data only for as long as necessary to fulfill the purposes outlined in
+                this policy, unless a longer retention period is required or permitted by law.</p>
+
+            <h4>7. Amendments to Terms</h4>
+            <p>We may update these Terms from time to time. When we do, we will update the Effective Date at the
+                top of this page. Continued use of the Website after such updates constitutes acceptance
+                of the new Terms.</p>
+
+            <h4>8. Contact Us</h4>
+            <p>If you have any questions or concerns about these Terms and Privacy Policy, please contact us with
+                the following:</p>
+            <ul>
+                <li>Phone Number:</li>
+                <li>Email Address:</li>
             </ul>
         </div>
     </div>
