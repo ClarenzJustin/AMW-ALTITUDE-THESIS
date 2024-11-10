@@ -1379,7 +1379,32 @@ body.my-appoints {
     }
 }
 
-/* myAppointments.php */
+/* carList.php */
+
+.car-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.car-list-table th, .car-list-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.car-list-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.car-list-table th:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.car-list-table tr:hover {
+    background-color: #f1f1f1;
+}
 
 @media (max-width: 768px) {
     .appoints-header h1 {

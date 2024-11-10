@@ -50,15 +50,7 @@ while ($carRow = $carResult->fetch_assoc()) {
         <button id="updateProfile" class="btn" alt="updateProfile">Update Profile</button>
         <button class="btn" type="button" onclick="location.href='../core/logout.php'">Logout</button>
         <div class="profile-dropdown">
-            <button class="btn" id="carListButton">List of Cars</button>
-            <div class="profile-dropdown-content" id="carDropdown">
-                <?php foreach ($cars as $car): ?>
-                    <a href="#"><?php echo htmlspecialchars($car); ?></a>
-                <?php endforeach; ?>
-                <?php if (empty($cars)): ?>
-                    <span>No cars available</span>
-                <?php endif; ?>
-            </div>
+            <button class="btn" type="button" onclick="location.href='carList.php'">List of Cars</button>
         </div>
     </div>
 

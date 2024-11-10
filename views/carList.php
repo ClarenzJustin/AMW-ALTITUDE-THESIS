@@ -1,0 +1,88 @@
+<?php
+require('../core/sessionValidation.php');
+require('../core/db.php');
+
+$loggedInAccID = $_SESSION['Acc_ID'];
+
+$carQuery = "SELECT Car_ID, Brand, Model, Year, Plate_Num, Fuel_Type 
+             FROM car_information 
+             WHERE CarOwner_ID = (SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?)";
+$carStmt = $conn->prepare($carQuery);
+$carStmt->bind_param("i", $loggedInAccID);
+$carStmt->execute();
+$carResult = $carStmt->get_result();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cars</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="profile-page">
+    <div class="profile-header">
+        <h1>My Registered Cars</h1>
+    </div>
+
+    <div class="profile-container">
+        <img src="../assets/images/Logo3.png" alt="Logo">
+        
+        <table class = "car-list-table">
+            <thead>
+                <tr>
+                <th>Car ID</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Plate Number</th>
+                <th>Fuel Type</th>
+            </tr>
+            </thead>
+            <tbody>
+               <?php
+            if ($carResult->num_rows > 0) {
+                while ($carRow = $carResult->fetch_assoc()) {
+                    echo "<tr>
+                            <td>" . htmlspecialchars($carRow['Car_ID']) . "</td>
+                            <td>" . htmlspecialchars($carRow['Brand']) . "</td>
+                            <td>" . htmlspecialchars($carRow['Model']) . "</td>
+                            <td>" . htmlspecialchars($carRow['Year']) . "</td>
+                            <td>" . htmlspecialchars($carRow['Plate_Num']) . "</td>
+                            <td>" . htmlspecialchars($carRow['Fuel_Type']) . "</td>
+                          </tr>";
+                }
+            } else {
+                echo "<tr><td colspan='6'>No registered cars found.</td></tr>";
+            }
+            ?> 
+            </tbody>
+            
+        </table>
+    </div>
+
+    <div class="home-footer">
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carRegister.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Vehicle</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
+</body>
+</html>
+
+<?php
+$carStmt->close();
+$conn->close();
+?>
