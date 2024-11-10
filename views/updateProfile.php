@@ -1,6 +1,6 @@
 <?php
-require('../core/db.php');
 require('../core/sessionValidation.php');
+require('../core/db.php');
 
 // Set header to JSON for AJAX requests
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -55,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $updateStmt->close();
     $conn->close();
+    
     exit();
 }
 ?>
