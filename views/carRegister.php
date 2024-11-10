@@ -41,7 +41,7 @@
         <input type="text" id="plateNumber" name="plateNumber" placeholder="Enter Plate Number"
                oninput="toUpperCase(this)">
 
-        <button type="submit">Register Car</button>
+        <button type="submit">Register Vehicle</button>
     </form>
 </div>
 
