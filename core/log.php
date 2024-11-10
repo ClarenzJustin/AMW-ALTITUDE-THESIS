@@ -6,7 +6,7 @@ $username = $_POST['userName'];
 $password = $_POST['password'];
 
 // Modify query to select Acc_ID along with other fields
-$loginSQL = "SELECT Acc_ID, Password, Username, Acc_Type, Status FROM accounts WHERE Username = ?";
+$loginSQL = "SELECT Acc_ID, Password, Username, Acc_Type, Status FROM accounts WHERE Username = ? AND Acc_Type = 'CarOwner'";
 
 $loginstmt = $conn->prepare($loginSQL);
 $loginstmt->bind_param("s", $username);
@@ -24,7 +24,7 @@ if ($result->num_rows > 0) {
         if ($status === "Online"){
             echo "<script>
                     alert('Sorry, your account is currently logged in in another device.')
-                    window.location.href = '../views/login.php';
+                    window.location.href = '../index.php';
                   </script>";
         } else {
 
@@ -47,13 +47,13 @@ if ($result->num_rows > 0) {
     } else {
         echo "<script>
                alert('Invalid username or password');
-               window.location.href = '../views/login.php';
+               window.location.href = '../index.php';
               </script>";
     }
 } else {
     echo "<script>
            alert('Account not found');
-           window.location.href = '../views/login.php';
+           window.location.href = '../index.php';
           </script>";
 }
 
