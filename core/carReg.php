@@ -8,6 +8,11 @@ if (!isset($_SESSION['Acc_ID'])) {
     exit;
 }
 
+// Function to validate plate number
+function containsInvalidCharacters($input) {
+    return !preg_match('/^[A-Z0-9]+$/', $input) || empty($input);
+}
+
 $accountID = $_SESSION['Acc_ID'];
 
 $query = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
@@ -42,6 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode(['error' => 'All fields are required.']);
         exit;
     }
+
+
 
     $insertQuery = "INSERT INTO car_information (CarOwner_ID, Brand, Model, Year, Plate_Num, Fuel_Type) 
                     VALUES (?, ?, ?, ?, ?, ?)";
