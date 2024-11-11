@@ -77,6 +77,11 @@ while ($carRow = $carResult->fetch_assoc()) {
             <span>Profile</span>
         </button>
     </div>
+    <script>
+        window.addEventListener("beforeunload", function(event) {
+            // Create an AJAX request to call the logout script
+            navigator.sendBeacon("../core/logout.php");
+        });</script>
     <script src="../assets/js/profileForm.js"></script>
 </body>
 </html>

@@ -76,6 +76,12 @@ $carResult = $carStmt->get_result();
         </button>
     </div>
 </body>
+<script>
+    window.addEventListener("beforeunload", function(event) {
+        // Create an AJAX request to call the logout script
+        navigator.sendBeacon("../core/logout.php");
+    });
+</script>
 </html>
 
 <?php
