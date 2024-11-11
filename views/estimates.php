@@ -1,3 +1,43 @@
+<?php
+require('../core/sessionValidation.php');
+
+// Set inactivity timeout duration (600 seconds = 10 minutes)
+$inactivityLimit = 10;
+
+// Check if last activity is set and if the timeout period has passed
+if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $inactivityLimit)) {
+    // Destroy session and log out user if inactive for too long
+    session_unset();
+    session_destroy();
+    header("Location: ../core/logout.php"); // Redirect to logout page
+    exit();
+}
+
+// Update last activity timestamp
+$_SESSION['last_activity'] = time();
+?>
+<script>
+    // Set inactivity limit in milliseconds (600000ms = 10 minutes)
+    const inactivityLimit = 10000;
+    let inactivityTimer;
+
+    // Function to reset the inactivity timer
+    function resetInactivityTimer() {
+        // Clear existing timer
+        clearTimeout(inactivityTimer);
+
+        // Set a new timer that redirects after inactivity
+        inactivityTimer = setTimeout(() => {
+            window.location.href = '../core/logout.php';
+        }, inactivityLimit);
+    }
+
+    // Event listeners for resetting the timer on user activity
+    window.onload = resetInactivityTimer;
+    document.onmousemove = resetInactivityTimer;
+    document.onkeypress = resetInactivityTimer;
+    document.onscroll = resetInactivityTimer;
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -265,6 +305,16 @@
 
         // Enable the capture button
         photoTaken = false;
+
+        function openTab(event, tabId) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to clicked tab and corresponding content
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
     }
 </script>
 

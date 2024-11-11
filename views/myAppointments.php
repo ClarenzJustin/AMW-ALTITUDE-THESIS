@@ -14,6 +14,9 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 
     exit();
 }
 
+// Update last activity timestamp
+$_SESSION['last_activity'] = time();
+
 function getMechanicName($Mech_ID)
 {
     global $conn;
