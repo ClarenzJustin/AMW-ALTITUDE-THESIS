@@ -162,8 +162,12 @@ try {
                         <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Estimated Date:</la>
-                        <span><?php echo htmlspecialchars($appointment['Estimated_Date']); ?></span>
+                        <label>Estimated Date:</label>
+                        <span><?php
+                            if ($appointment['Estimated_Date'] === null){
+                                echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                            } else {
+                                echo htmlspecialchars($appointment['Estimated_Date']);} ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Request Status:</label>
@@ -194,7 +198,6 @@ try {
             <span>Profile</span>
         </button>
     </div>
-
     <script>
         function openTab(event, tabId) {
             // Remove active class from all tabs and content
@@ -205,6 +208,11 @@ try {
             event.currentTarget.classList.add('active');
             document.getElementById(tabId).classList.add('active');
         }
+
+        window.addEventListener("beforeunload", function(event) {
+            // Create an AJAX request to call the logout script
+            navigator.sendBeacon("../core/logout.php");
+        });
     </script>
 </body>
 </html>
