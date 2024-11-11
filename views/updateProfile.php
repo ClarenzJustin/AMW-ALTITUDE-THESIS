@@ -5,39 +5,62 @@ require('../core/db.php');
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Check if Acc_ID is set in the session
     if (!isset($_SESSION['Acc_ID'])) {
         echo json_encode(["success" => false, "message" => "You are not logged in."]);
         exit();
     }
 
     $userId = $_SESSION['Acc_ID'];
-
-    // Retrieve and sanitize input values
     $fname = $_POST['fname'] ?? '';
     $lname = $_POST['lname'] ?? '';
     $mobile = $_POST['mobile'] ?? '';
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     $address = $_POST['address'] ?? '';
-
-    // Hash the password
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-
-    // Start a transaction to ensure both updates occur together
     $conn->begin_transaction();
 
     try {
-        // Retrieve the current username from the database
-        $query = "SELECT a.Username FROM accounts AS a WHERE a.Acc_ID = ?";
+        $query = "SELECT a.Username, c.Phone_Number FROM accounts AS a
+                  INNER JOIN car_owner_credentials AS c ON a.Acc_ID = c.Acc_ID
+                  WHERE a.Acc_ID = ?";
         $stmt = $conn->prepare($query);
         $stmt->bind_param("i", $userId);
         $stmt->execute();
         $result = $stmt->get_result();
-        $currentUsername = $result->fetch_assoc()['Username'];
+        $userData = $result->fetch_assoc();
+        $currentUsername = $userData['Username'];
+        $currentPhoneNumber = $userData['Phone_Number'];
         $stmt->close();
 
-        // If the username has changed, set the status to 'Offline'
+        if ($username !== $currentUsername) {
+            $checkUsernameQuery = "SELECT 1 FROM accounts WHERE Username = ?";
+            $stmt = $conn->prepare($checkUsernameQuery);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $stmt->store_result();
+
+            if ($stmt->num_rows > 0) {
+                echo json_encode(["success" => false, "message" => "Username is not available."]);
+                exit();
+            }
+            $stmt->close();
+        }
+
+        if ($mobile !== $currentPhoneNumber) {
+            $checkPhoneQuery = "SELECT 1 FROM car_owner_credentials WHERE Phone_Number = ?";
+            $stmt = $conn->prepare($checkPhoneQuery);
+            $stmt->bind_param("s", $mobile);
+            $stmt->execute();
+            $stmt->store_result();
+
+            if ($stmt->num_rows > 0) {
+                echo json_encode(["success" => false, "message" => "Phone number is already in use."]);
+                exit();
+            }
+            $stmt->close();
+        }
+
         if ($username !== $currentUsername) {
             $statusSql = "UPDATE accounts SET Status = 'Offline' WHERE Acc_ID = ?";
             $statusStmt = $conn->prepare($statusSql);
@@ -46,7 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $statusStmt->close();
         }
 
-        // Update user details
         $updateSql = "UPDATE car_owner_credentials AS c
                       INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
                       SET c.F_Name = ?, c.L_Name = ?, c.Phone_Number = ?, c.Address = ?, a.Username = ?, a.Password = ?
@@ -55,10 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $updateStmt->bind_param("ssssssi", $fname, $lname, $mobile, $address, $username, $hashedPassword, $userId);
 
         if ($updateStmt->execute()) {
-            // Commit the transaction
             $conn->commit();
-
-            // If the username was not changed, keep the status 'Online'
             if ($username === $currentUsername) {
                 $statusSql = "UPDATE accounts SET Status = 'Online' WHERE Acc_ID = ?";
                 $statusStmt = $conn->prepare($statusSql);
@@ -67,13 +86,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $statusStmt->close();
             }
 
-            // Update the session with the new username
             $_SESSION['username'] = $username;
 
-            // Respond with success
             echo json_encode(["success" => true, "message" => "Profile updated successfully."]);
         } else {
-            // Rollback the transaction if the update fails
             $conn->rollback();
             echo json_encode(["success" => false, "message" => "Failed to update profile"]);
         }
@@ -81,7 +97,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $updateStmt->close();
         $conn->close();
     } catch (Exception $e) {
-        // Rollback the transaction if any error occurs
         $conn->rollback();
         echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
         $conn->close();
@@ -89,7 +104,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     exit();
 } elseif (isset($_GET['getUserData']) && $_GET['getUserData'] === 'true') {
-    // Serve current user data
     if (!isset($_SESSION['Acc_ID'])) {
         echo json_encode(["success" => false, "message" => "You are not logged in."]);
         exit();
@@ -119,6 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Change content-type to text/html for serving the HTML form
 header('Content-Type: text/html');
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -153,16 +168,16 @@ header('Content-Type: text/html');
                 <input type="text" id="username" name="username" required>
             </div>
             <div class="update-field">
-                <span class="label">Address</span>
-                <input type="text" id="address" name="address">
-            </div>
-            <div class="update-field">
                 <span class="label">Password</span>
                 <input type="password" id="password" name="password" required>
             </div>
             <div class="update-field">
                 <span class="label">Confirm New Password</span>
                 <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+            <div class="update-field">
+                <span class="label">Address</span>
+                <input type="text" id="address" name="address">
             </div>
             <button class="btn" type="submit">Update</button>
             <button class="btn" type="button" onclick="location.href='profile_form.php'">Back</button>
