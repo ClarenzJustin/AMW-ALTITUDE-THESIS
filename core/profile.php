@@ -32,7 +32,7 @@ if ($accountType == 'Mechanic') {
             FROM mechanic_credentials WHERE Acc_ID = ?";
 } else {
    
-    $sql = "SELECT F_Name AS firstName, L_Name AS lastName, Phone_Number AS mobileNumber
+    $sql = "SELECT F_Name AS firstName, L_Name AS lastName, Phone_Number AS mobileNumber, Address AS address
             FROM car_owner_credentials WHERE Acc_ID = ?";
 }
 
@@ -46,6 +46,7 @@ if ($stmt = $conn->prepare($sql)) {
         $firstName = $row['firstName'];
         $lastName = $row['lastName'];
         $mobileNumber = $row['mobileNumber'];
+        $address = $row['address'];
     } else {
         echo "No data found for the user in their respective table!";
         exit();
@@ -62,5 +63,6 @@ $conn->close();
         document.getElementById('firstName').innerText = "<?php echo $firstName; ?>";
         document.getElementById('lastName').innerText = "<?php echo $lastName; ?>";
         document.getElementById('mobileNumber').innerText = "<?php echo $mobileNumber; ?>";
+        document.getElementById('address').innerText = "<?php echo $address; ?>";
     };
 </script>

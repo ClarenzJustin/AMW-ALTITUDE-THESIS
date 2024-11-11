@@ -47,6 +47,11 @@ while ($carRow = $carResult->fetch_assoc()) {
             <span class="value"><?php echo htmlspecialchars($mobileNumber); ?></span>
         </div>
 
+        <div class="profile-field">
+            <span class="label">Address</span>
+            <span class="value"><?php echo htmlspecialchars($address); ?></span>
+        </div>
+
         <button id="updateProfile" class="btn" alt="updateProfile">Update Profile</button>
         <div class="profile-dropdown">
             <button class="btn" type="button" onclick="location.href='carList.php'">List of Cars</button>
