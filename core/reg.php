@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validate first name, last name, and for invalid characters
     if (containsInvalidCharacters($fName) || containsInvalidCharacters($lName)) {
-        $nameWarning = "Invalid input!";
+        $errors[] = "Invalid characters are not allowed!";
     }
 
     // Validate password
