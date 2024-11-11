@@ -95,7 +95,11 @@ try {
                     </div>
                     <div class="appointment-detail">
                         <label>Mechanic ID:</label>
-                        <span><?php echo htmlspecialchars($appointment['Mech_ID']); ?></span>
+                        <span><?php
+                            if ($appointment['Mech_ID'] === null){
+                                echo htmlspecialchars("No mechanic assigned at the moment");
+                            } else {
+                                echo htmlspecialchars($appointment['Mech_ID']);} ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Status:</label>
@@ -106,8 +110,12 @@ try {
                         <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Estimated Date:</la>
-                        <span><?php echo htmlspecialchars($appointment['Estimated_Date']); ?></span>
+                        <label>Estimated Date:</label>
+                            <span><?php
+                                if ($appointment['Estimated_Date'] === null){
+                                    echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                                } else {
+                                    echo htmlspecialchars($appointment['Estimated_Date']);} ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Request Status:</label>

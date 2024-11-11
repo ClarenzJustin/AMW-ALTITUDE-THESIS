@@ -134,16 +134,16 @@ header('Content-Type: text/html');
                 <input type="text" id="username" name="username" required>
             </div>
             <div class="update-field">
+                <span class="label">Address</span>
+                <input type="text" id="address" name="address">
+            </div>
+            <div class="update-field">
                 <span class="label">Password</span>
                 <input type="password" id="password" name="password" required>
             </div>
             <div class="update-field">
                 <span class="label">Confirm New Password</span>
                 <input type="password" id="confirmPassword" name="confirmPassword" required>
-            </div>
-            <div class="update-field">
-                <span class="label">Address</span>
-                <input type="text" id="address" name="address">
             </div>
             <button class="btn" type="submit">Update</button>
             <button class="btn" type="button" onclick="location.href='profile_form.php'">Back</button>
