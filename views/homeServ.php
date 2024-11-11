@@ -34,15 +34,14 @@ try {
             $selectedTime = $inputData['time'];
             $location = $inputData['location'];
             $serviceID = $inputData['serviceID'];
-            $status = "Pending";
-            $requestStatus = "Requested";
+            $status = "Requested";
 
             $appointmentQuery = "
                 INSERT INTO appointments 
-                (Date, Time, Car_ID, Type, Service_ID, Location, Status, Request_Status) 
-                VALUES (?, ?, ?, 'Home Service', ?, ?, ?, ?)";
+                (Date, Time, Car_ID, Type, Service_ID, Location, Status) 
+                VALUES (?, ?, ?, 'Home Service', ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
-            $stmt->bind_param("ssissss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status, $requestStatus);
+            $stmt->bind_param("ssisss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status);
 
             if ($stmt->execute()) {
                 echo json_encode(["success" => true]);
