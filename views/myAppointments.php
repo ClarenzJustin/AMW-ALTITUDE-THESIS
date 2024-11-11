@@ -17,6 +17,26 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 
 // Update last activity timestamp
 $_SESSION['last_activity'] = time();
 
+function getMechanicName($Mech_ID)
+{
+    global $conn;
+
+    $mechanicSql = "SELECT F_Name, L_Name FROM mechanic_credentials WHERE Mech_ID = ?";
+    $stmt = $conn->prepare($mechanicSql);
+    $stmt->bind_param("i", $Mech_ID);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    $mechanicName = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return $mechanicName['F_Name'] . " " . $mechanicName['L_Name'];
+}
+
+// Update last activity timestamp
+$_SESSION['last_activity'] = time();
+
 try {
     $loggedInAccID = $_SESSION['Acc_ID'];
 
@@ -115,7 +135,8 @@ try {
                             if ($appointment['Mech_ID'] === null){
                                 echo htmlspecialchars("No mechanic assigned at the moment");
                             } else {
-                                echo htmlspecialchars($appointment['Mech_ID']);} ?></span>
+                                $name = getMechanicName($appointment['Mech_ID']);
+                                echo htmlspecialchars($name);} ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Status:</label>
@@ -167,7 +188,7 @@ try {
                     </div>
                     <div class="appointment-detail">
                         <label>Mechanic ID:</label>
-                        <span><?php echo htmlspecialchars($appointment['Mech_ID']); ?></span>
+                        <span><?php echo htmlspecialchars(getMechanicName($appointment['Mech_ID'])); ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Location:</label>
@@ -182,7 +203,7 @@ try {
                                 echo htmlspecialchars($appointment['Estimated_Date']);} ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Feedback</label>
+                        <label>Feedback:</label>
                         <span>
                             <?php
                                 echo $appointment['Feedback'];
