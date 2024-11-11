@@ -162,8 +162,12 @@ try {
                         <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Estimated Date:</la>
-                        <span><?php echo htmlspecialchars($appointment['Estimated_Date']); ?></span>
+                        <label>Estimated Date:</label>
+                        <span><?php
+                            if ($appointment['Estimated_Date'] === null){
+                                echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                            } else {
+                                echo htmlspecialchars($appointment['Estimated_Date']);} ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Request Status:</label>
