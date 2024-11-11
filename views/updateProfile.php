@@ -2,10 +2,9 @@
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
-// Set header to JSON for AJAX requests
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    header('Content-Type: application/json');
+header('Content-Type: application/json');
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check if Acc_ID is set in the session
     if (!isset($_SESSION['Acc_ID'])) {
         echo json_encode(["success" => false, "message" => "You are not logged in."]);
@@ -21,20 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     $address = $_POST['address'] ?? '';
-
-    // Check if username is already taken by another user
-    $usernameCheckSql = "SELECT Acc_ID FROM accounts WHERE Username = ? AND Acc_ID != ?";
-    $usernameCheckStmt = $conn->prepare($usernameCheckSql);
-    $usernameCheckStmt->bind_param("si", $username, $userId);
-    $usernameCheckStmt->execute();
-    $usernameCheckStmt->store_result();
-
-    if ($usernameCheckStmt->num_rows > 0) {
-        echo json_encode(["success" => false, "message" => "Username is already taken."]);
-        $usernameCheckStmt->close();
-        exit();
-    }
-    $usernameCheckStmt->close();
 
     // Hash the password
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
@@ -55,9 +40,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $updateStmt->close();
     $conn->close();
-    
+    exit();
+} elseif (isset($_GET['getUserData']) && $_GET['getUserData'] === 'true') {
+    // Serve current user data
+    if (!isset($_SESSION['Acc_ID'])) {
+        echo json_encode(["success" => false, "message" => "You are not logged in."]);
+        exit();
+    }
+
+    $userId = $_SESSION['Acc_ID'];
+    $query = "SELECT c.F_Name, c.L_Name, c.Phone_Number, c.Address, a.Username FROM car_owner_credentials AS c
+              INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
+              WHERE c.Acc_ID = ?";
+    $stmt = $conn->prepare($query);
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        $data = $result->fetch_assoc();
+        echo json_encode(["success" => true, "data" => $data]);
+    } else {
+        echo json_encode(["success" => false, "message" => "User data not found."]);
+    }
+
+    $stmt->close();
+    $conn->close();
     exit();
 }
+
+// Change content-type to text/html for serving the HTML form
+header('Content-Type: text/html');
 ?>
 
 <!DOCTYPE html>
@@ -80,37 +93,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <span class="label">First Name</span>
                 <input type="text" id="fname" name="fname" required>
             </div>
-            
             <div class="update-field">
                 <span class="label">Last Name</span>
                 <input type="text" id="lname" name="lname" required>
             </div>
-            
             <div class="update-field">
                 <span class="label">Mobile</span>
                 <input type="tel" id="mobile" name="mobile" required>
             </div>
-
             <div class="update-field">
                 <span class="label">Username</span>
                 <input type="text" id="username" name="username" required>
             </div>
-
             <div class="update-field">
                 <span class="label">Password</span>
                 <input type="password" id="password" name="password" required>
             </div>
-
             <div class="update-field">
                 <span class="label">Confirm New Password</span>
                 <input type="password" id="confirmPassword" name="confirmPassword" required>
             </div>
-
             <div class="update-field">
                 <span class="label">Address</span>
                 <input type="text" id="address" name="address">
             </div>
-            
             <button class="btn" type="submit">Update</button>
             <button class="btn" type="button" onclick="location.href='profile_form.php'">Back</button>
         </form>
