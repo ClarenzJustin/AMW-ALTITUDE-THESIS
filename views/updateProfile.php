@@ -28,12 +28,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $conn->begin_transaction();
 
     try {
-        // First, set the user's status to 'Offline'
-        $statusSql = "UPDATE accounts SET Status = 'Offline' WHERE Acc_ID = ?";
-        $statusStmt = $conn->prepare($statusSql);
-        $statusStmt->bind_param("i", $userId);
-        $statusStmt->execute();
-        $statusStmt->close();
+        // Retrieve the current username from the database
+        $query = "SELECT a.Username FROM accounts AS a WHERE a.Acc_ID = ?";
+        $stmt = $conn->prepare($query);
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $currentUsername = $result->fetch_assoc()['Username'];
+        $stmt->close();
+
+        // If the username has changed, set the status to 'Offline'
+        if ($username !== $currentUsername) {
+            $statusSql = "UPDATE accounts SET Status = 'Offline' WHERE Acc_ID = ?";
+            $statusStmt = $conn->prepare($statusSql);
+            $statusStmt->bind_param("i", $userId);
+            $statusStmt->execute();
+            $statusStmt->close();
+        }
 
         // Update user details
         $updateSql = "UPDATE car_owner_credentials AS c
@@ -47,11 +58,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Commit the transaction
             $conn->commit();
 
+            // If the username was not changed, keep the status 'Online'
+            if ($username === $currentUsername) {
+                $statusSql = "UPDATE accounts SET Status = 'Online' WHERE Acc_ID = ?";
+                $statusStmt = $conn->prepare($statusSql);
+                $statusStmt->bind_param("i", $userId);
+                $statusStmt->execute();
+                $statusStmt->close();
+            }
+
             // Update the session with the new username
             $_SESSION['username'] = $username;
 
             // Respond with success
-            echo json_encode(["success" => true, "message" => "Profile updated successfully. We will Log you out."]);
+            echo json_encode(["success" => true, "message" => "Profile updated successfully."]);
         } else {
             // Rollback the transaction if the update fails
             $conn->rollback();
@@ -99,7 +119,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Change content-type to text/html for serving the HTML form
 header('Content-Type: text/html');
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
