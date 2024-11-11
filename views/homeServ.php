@@ -136,12 +136,7 @@ try {
 
         <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
     </div>
-    <script>
-        window.addEventListener("beforeunload", function(event) {
-            // Create an AJAX request to call the logout script
-            navigator.sendBeacon("../core/logout.php");
-        });
-    </script>
+
     <script src="../assets/js/service.js"></script>
 </body>
 </html>

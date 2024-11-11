@@ -208,11 +208,6 @@ try {
             event.currentTarget.classList.add('active');
             document.getElementById(tabId).classList.add('active');
         }
-
-        window.addEventListener("beforeunload", function(event) {
-            // Create an AJAX request to call the logout script
-            navigator.sendBeacon("../core/logout.php");
-        });
     </script>
 </body>
 </html>
