@@ -6,21 +6,6 @@ error_reporting(E_ALL);
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
-// Set inactivity timeout duration (600 seconds = 10 minutes)
-$inactivityLimit = 600;
-
-// Check if last activity is set and if the timeout period has passed
-if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $inactivityLimit)) {
-    // Destroy session and log out user if inactive for too long
-    session_unset();
-    session_destroy();
-    header("Location: ../core/logout.php"); // Redirect to logout page
-    exit();
-}
-
-// Update last activity timestamp
-$_SESSION['last_activity'] = time();
-
 try {
     $loggedInAccID = $_SESSION['Acc_ID'];
 
@@ -165,44 +150,26 @@ try {
 
         <input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
 
-      <!-- Custom time dropdown for 30-minute intervals -->
-        <select class="popup-input" id="timeSelect">
-            <?php
-            // Loop from 8:00 AM to 5:00 PM
-            for ($hour = 8; $hour < 17; $hour++) { // Stop before 5:00 PM
-                foreach ([0, 30] as $minute) {
-                    $timeValue = sprintf("%02d:%02d", $hour, $minute);
-                    $displayTime = date("g:i A", strtotime($timeValue));
-                    echo "<option value='$timeValue'>$displayTime</option>";
-                }
-            }
-            // Add 5:00 PM as the last option
-            echo "<option value='17:00'>5:00 PM</option>";
-            ?>
-        </select>
+       <!-- Custom time dropdown for 30-minute intervals -->
+<select class="popup-input" id="timeSelect">
+    <?php
+    // Loop from 8:00 AM to 5:00 PM
+    for ($hour = 8; $hour < 17; $hour++) { // Stop before 5:00 PM
+        foreach ([0, 30] as $minute) {
+            $timeValue = sprintf("%02d:%02d", $hour, $minute);
+            $displayTime = date("g:i A", strtotime($timeValue));
+            echo "<option value='$timeValue'>$displayTime</option>";
+        }
+    }
+    // Add 5:00 PM as the last option
+    echo "<option value='17:00'>5:00 PM</option>";
+    ?>
+</select>
+
+
         <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
     </div>
-    <script>
-        // Set inactivity limit in milliseconds (600000ms = 10 minutes)
-        const inactivityLimit = 600000;
-        let inactivityTimer;
 
-        // Function to reset the inactivity timer
-        function resetInactivityTimer() {
-            // Clear existing timer
-            clearTimeout(inactivityTimer);
-
-            // Set a new timer that redirects after inactivity
-            inactivityTimer = setTimeout(() => {
-                window.location.href = '../core/logout.php';
-            }, inactivityLimit);
-        }
-
-        // Event listeners for resetting the timer on user activity
-        window.onload = resetInactivityTimer;
-        document.onmousemove = resetInactivityTimer;
-        document.onkeypress = resetInactivityTimer;
-        document.onscroll = resetInactivityTimer;
-    </script>
+    <script src="../assets/js/service.js"></script>
 </body>
 </html>
