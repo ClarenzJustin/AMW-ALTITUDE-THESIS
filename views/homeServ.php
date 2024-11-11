@@ -6,21 +6,6 @@ error_reporting(E_ALL);
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
-// Set inactivity timeout duration (600 seconds = 10 minutes)
-$inactivityLimit = 600;
-
-// Check if last activity is set and if the timeout period has passed
-if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $inactivityLimit)) {
-    // Destroy session and log out user if inactive for too long
-    session_unset();
-    session_destroy();
-    header("Location: ../core/logout.php"); // Redirect to logout page
-    exit();
-}
-
-// Update last activity timestamp
-$_SESSION['last_activity'] = time();
-
 try {
     $loggedInAccID = $_SESSION['Acc_ID'];
 

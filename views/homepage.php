@@ -131,7 +131,7 @@ if ($carOwnerResult->num_rows > 0) {
         <span>Profile</span>
     </button>
 </div>
-
+    <script src="../assets/js/homepage.js"></script>
     <script>
         // Set inactivity limit in milliseconds (600000ms = 10 minutes)
         const inactivityLimit = 600000;
@@ -154,6 +154,5 @@ if ($carOwnerResult->num_rows > 0) {
         document.onkeypress = resetInactivityTimer;
         document.onscroll = resetInactivityTimer;
     </script>
-    <script src="../assets/js/homepage.js"></script>
 </body>
 </html>
