@@ -24,22 +24,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Hash the password
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-    // Update user details
-    $updateSql = "UPDATE car_owner_credentials AS c
-                  INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
-                  SET c.F_Name = ?, c.L_Name = ?, c.Phone_Number = ?, c.Address = ?, a.Username = ?, a.Password = ?
-                  WHERE c.Acc_ID = ?";
-    $updateStmt = $conn->prepare($updateSql);
-    $updateStmt->bind_param("ssssssi", $fname, $lname, $mobile, $address, $username, $hashedPassword, $userId);
+    // Start a transaction to ensure both updates occur together
+    $conn->begin_transaction();
 
-    if ($updateStmt->execute()) {
-        echo json_encode(["success" => true, "message" => "Profile updated successfully"]);
-    } else {
-        echo json_encode(["success" => false, "message" => "Failed to update profile"]);
+    try {
+        // First, set the user's status to 'Offline'
+        $statusSql = "UPDATE accounts SET Status = 'Offline' WHERE Acc_ID = ?";
+        $statusStmt = $conn->prepare($statusSql);
+        $statusStmt->bind_param("i", $userId);
+        $statusStmt->execute();
+        $statusStmt->close();
+
+        // Update user details
+        $updateSql = "UPDATE car_owner_credentials AS c
+                      INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
+                      SET c.F_Name = ?, c.L_Name = ?, c.Phone_Number = ?, c.Address = ?, a.Username = ?, a.Password = ?
+                      WHERE c.Acc_ID = ?";
+        $updateStmt = $conn->prepare($updateSql);
+        $updateStmt->bind_param("ssssssi", $fname, $lname, $mobile, $address, $username, $hashedPassword, $userId);
+
+        if ($updateStmt->execute()) {
+            // Commit the transaction
+            $conn->commit();
+
+            // Update the session with the new username
+            $_SESSION['username'] = $username;
+
+            // Respond with success
+            echo json_encode(["success" => true, "message" => "Profile updated successfully. We will Log you out."]);
+        } else {
+            // Rollback the transaction if the update fails
+            $conn->rollback();
+            echo json_encode(["success" => false, "message" => "Failed to update profile"]);
+        }
+
+        $updateStmt->close();
+        $conn->close();
+    } catch (Exception $e) {
+        // Rollback the transaction if any error occurs
+        $conn->rollback();
+        echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
+        $conn->close();
     }
 
-    $updateStmt->close();
-    $conn->close();
     exit();
 } elseif (isset($_GET['getUserData']) && $_GET['getUserData'] === 'true') {
     // Serve current user data
@@ -72,6 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Change content-type to text/html for serving the HTML form
 header('Content-Type: text/html');
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
