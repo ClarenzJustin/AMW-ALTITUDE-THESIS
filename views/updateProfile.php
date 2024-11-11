@@ -5,129 +5,105 @@ require('../core/db.php');
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['oldPassword'])) { // If updating the password
-        // Handle only password update
-        $userId = $_SESSION['Acc_ID'];
-        $oldPassword = $_POST['oldPassword'] ?? '';
-        $newPassword = $_POST['newPassword'] ?? '';
-        $confirmPassword = $_POST['confirmPassword'] ?? '';
+    if (!isset($_SESSION['Acc_ID'])) {
+        echo json_encode(["success" => false, "message" => "You are not logged in."]);
+        exit();
+    }
 
-        // Validate password length and matching
-        if (strlen($newPassword) < 8 || strlen($newPassword) > 16) {
-            echo json_encode(["success" => false, "message" => "Password must be between 8 and 16 characters."]);
-            exit();
-        }
+    $userId = $_SESSION['Acc_ID'];
+    $fname = $_POST['fname'] ?? '';
+    $lname = $_POST['lname'] ?? '';
+    $mobile = $_POST['mobile'] ?? '';
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $address = $_POST['address'] ?? '';
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+    $conn->begin_transaction();
 
-        if ($newPassword !== $confirmPassword) {
-            echo json_encode(["success" => false, "message" => "Passwords do not match."]);
-            exit();
-        }
-
-        // Verify old password
-        $checkPasswordSql = "SELECT Password FROM accounts WHERE Acc_ID = ?";
-        $stmt = $conn->prepare($checkPasswordSql);
+    try {
+        $query = "SELECT a.Username, c.Phone_Number FROM accounts AS a
+                  INNER JOIN car_owner_credentials AS c ON a.Acc_ID = c.Acc_ID
+                  WHERE a.Acc_ID = ?";
+        $stmt = $conn->prepare($query);
         $stmt->bind_param("i", $userId);
         $stmt->execute();
         $result = $stmt->get_result();
-
-        if ($result->num_rows > 0) {
-            $user = $result->fetch_assoc();
-            if (!password_verify($oldPassword, $user['Password'])) {
-                echo json_encode(["success" => false, "message" => "Old password is incorrect."]);
-                exit();
-            }
-        } else {
-            echo json_encode(["success" => false, "message" => "User not found."]);
-            exit();
-        }
+        $userData = $result->fetch_assoc();
+        $currentUsername = $userData['Username'];
+        $currentPhoneNumber = $userData['Phone_Number'];
         $stmt->close();
 
-        // Start a transaction to update the password
-        $conn->begin_transaction();
+        if ($username !== $currentUsername) {
+            $checkUsernameQuery = "SELECT 1 FROM accounts WHERE Username = ?";
+            $stmt = $conn->prepare($checkUsernameQuery);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $stmt->store_result();
 
-        try {
-            // Hash the new password
-            $hashedPassword = password_hash($newPassword, PASSWORD_BCRYPT);
-
-            // Update password in the database and set status to 'Offline'
-            $updatePasswordSql = "UPDATE accounts SET Password = ?, Status = 'Offline' WHERE Acc_ID = ?";
-            $stmt = $conn->prepare($updatePasswordSql);
-            $stmt->bind_param("si", $hashedPassword, $userId);
-
-            if ($stmt->execute()) {
-                $conn->commit();
-                echo json_encode(["success" => true, "message" => "Password updated successfully. Please log in again."]);
-                session_destroy(); // Log the user out
-            } else {
-                $conn->rollback();
-                echo json_encode(["success" => false, "message" => "Failed to update password."]);
+            if ($stmt->num_rows > 0) {
+                echo json_encode(["success" => false, "message" => "Username is not available."]);
+                exit();
             }
-
             $stmt->close();
-            $conn->close();
-        } catch (Exception $e) {
-            $conn->rollback();
-            echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
-            $conn->close();
         }
-        exit();
 
-    } else { // If updating profile information only
-        $userId = $_SESSION['Acc_ID'];
-        $fname = $_POST['fname'] ?? '';
-        $lname = $_POST['lname'] ?? '';
-        $mobile = $_POST['mobile'] ?? '';
-        $username = $_POST['username'] ?? '';
-        $address = $_POST['address'] ?? '';
+        if ($mobile !== $currentPhoneNumber) {
+            $checkPhoneQuery = "SELECT 1 FROM car_owner_credentials WHERE Phone_Number = ?";
+            $stmt = $conn->prepare($checkPhoneQuery);
+            $stmt->bind_param("s", $mobile);
+            $stmt->execute();
+            $stmt->store_result();
 
-        // Start a transaction for updating profile
-        $conn->begin_transaction();
+            if ($stmt->num_rows > 0) {
+                echo json_encode(["success" => false, "message" => "Phone number is already in use."]);
+                exit();
+            }
+            $stmt->close();
+        }
 
-        try {
-            // Check if username has changed
-            $currentUsername = $_SESSION['username'];
-            if ($username !== $currentUsername) {
-                $statusSql = "UPDATE accounts SET Status = 'Offline' WHERE Acc_ID = ?";
+        if ($username !== $currentUsername) {
+            $statusSql = "UPDATE accounts SET Status = 'Offline' WHERE Acc_ID = ?";
+            $statusStmt = $conn->prepare($statusSql);
+            $statusStmt->bind_param("i", $userId);
+            $statusStmt->execute();
+            $statusStmt->close();
+        }
+
+        $updateSql = "UPDATE car_owner_credentials AS c
+                      INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
+                      SET c.F_Name = ?, c.L_Name = ?, c.Phone_Number = ?, c.Address = ?, a.Username = ?, a.Password = ?
+                      WHERE c.Acc_ID = ?";
+        $updateStmt = $conn->prepare($updateSql);
+        $updateStmt->bind_param("ssssssi", $fname, $lname, $mobile, $address, $username, $hashedPassword, $userId);
+
+        if ($updateStmt->execute()) {
+            $conn->commit();
+            if ($username === $currentUsername) {
+                $statusSql = "UPDATE accounts SET Status = 'Online' WHERE Acc_ID = ?";
                 $statusStmt = $conn->prepare($statusSql);
                 $statusStmt->bind_param("i", $userId);
                 $statusStmt->execute();
                 $statusStmt->close();
             }
 
-            // Update user details
-            $updateProfileSql = "UPDATE car_owner_credentials AS c
-                                 INNER JOIN accounts AS a ON c.Acc_ID = a.Acc_ID
-                                 SET c.F_Name = ?, c.L_Name = ?, c.Phone_Number = ?, c.Address = ?, a.Username = ?
-                                 WHERE c.Acc_ID = ?";
-            $stmt = $conn->prepare($updateProfileSql);
-            $stmt->bind_param("sssssi", $fname, $lname, $mobile, $address, $username, $userId);
+            $_SESSION['username'] = $username;
 
-            if ($stmt->execute()) {
-                $conn->commit();
-                $_SESSION['username'] = $username;
-
-                if ($username !== $currentUsername) {
-                    echo json_encode(["success" => true, "message" => "Profile updated successfully. Please log in with your new username."]);
-                    session_destroy();
-                } else {
-                    echo json_encode(["success" => true, "message" => "Profile updated successfully."]);
-                }
-            } else {
-                $conn->rollback();
-                echo json_encode(["success" => false, "message" => "Failed to update profile."]);
-            }
-
-            $stmt->close();
-            $conn->close();
-        } catch (Exception $e) {
+            echo json_encode(["success" => true, "message" => "Profile updated successfully."]);
+        } else {
             $conn->rollback();
-            echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
-            $conn->close();
+            echo json_encode(["success" => false, "message" => "Failed to update profile"]);
         }
-        exit();
+
+        $updateStmt->close();
+        $conn->close();
+    } catch (Exception $e) {
+        $conn->rollback();
+        echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
+        $conn->close();
     }
+
+    exit();
 } elseif (isset($_GET['getUserData']) && $_GET['getUserData'] === 'true') {
-    // Serve current user data
     if (!isset($_SESSION['Acc_ID'])) {
         echo json_encode(["success" => false, "message" => "You are not logged in."]);
         exit();
@@ -158,6 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 header('Content-Type: text/html');
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -173,8 +150,7 @@ header('Content-Type: text/html');
     </div>
 
     <div class="update-container">
-        <!-- Profile Update Form -->
-        <form id="updateProfileForm" method="POST">
+        <form id="updateProfileForm" method="POST" enctype="multipart/form-data">
             <div class="update-field">
                 <span class="label">First Name</span>
                 <input type="text" id="fname" name="fname" required>
@@ -192,30 +168,19 @@ header('Content-Type: text/html');
                 <input type="text" id="username" name="username" required>
             </div>
             <div class="update-field">
-                <span class="label">Address</span>
-                <input type="text" id="address" name="address">
-            </div>
-            <button class="btn" type="submit">Update</button>
-        </form>
-
-        <!-- Button to Show Password Update Form -->
-        <button class="btn" id="showPasswordFields">Update Password</button>
-
-        <!-- Password Update Form (Hidden Initially) -->
-        <form id="updatePasswordForm" method="POST" style="display: none;">
-            <div class="update-field">
-                <span class="label">Old Password</span>
-                <input type="password" id="oldPassword" name="oldPassword" required>
-            </div>
-            <div class="update-field">
-                <span class="label">New Password</span>
-                <input type="password" id="newPassword" name="newPassword" required>
+                <span class="label">Password</span>
+                <input type="password" id="password" name="password" required>
             </div>
             <div class="update-field">
                 <span class="label">Confirm New Password</span>
                 <input type="password" id="confirmPassword" name="confirmPassword" required>
             </div>
-            <button class="btn" type="submit">Update Password</button>
+            <div class="update-field">
+                <span class="label">Address</span>
+                <input type="text" id="address" name="address">
+            </div>
+            <button class="btn" type="submit">Update</button>
+            <button class="btn" type="button" onclick="location.href='profile_form.php'">Back</button>
         </form>
     </div>
 
@@ -238,4 +203,5 @@ header('Content-Type: text/html');
         </button>
     </div>
 </body>
+
 </html>

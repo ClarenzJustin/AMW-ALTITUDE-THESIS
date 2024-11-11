@@ -2,6 +2,21 @@
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
+// Set inactivity timeout duration (600 seconds = 10 minutes)
+$inactivityLimit = 600;
+
+// Check if last activity is set and if the timeout period has passed
+if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $inactivityLimit)) {
+    // Destroy session and log out user if inactive for too long
+    session_unset();
+    session_destroy();
+    header("Location: ../core/logout.php"); // Redirect to logout page
+    exit();
+}
+
+// Update last activity timestamp
+$_SESSION['last_activity'] = time();
+
 $loggedInAccID = $_SESSION['Acc_ID']; 
 
 $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
@@ -44,7 +59,9 @@ if ($carOwnerResult->num_rows > 0) {
 <body class="homepage-body">
     <div class="header-home">
         <img src="../assets/images/Logo2.png" alt="Logo2">
-        <h1>Goodmorning, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
+        <h1>Goodmorning, <?php
+
+            echo htmlspecialchars($_SESSION['username']); ?>!</h1>
     </div>
 
     <div class="service-main-content">
@@ -110,7 +127,28 @@ if ($carOwnerResult->num_rows > 0) {
             <span>Profile</span>
         </button>
     </div>
+    <script>
+        // Set inactivity limit in milliseconds (600000ms = 10 minutes)
+        const inactivityLimit = 600000;
+        let inactivityTimer;
 
+        // Function to reset the inactivity timer
+        function resetInactivityTimer() {
+            // Clear existing timer
+            clearTimeout(inactivityTimer);
+
+            // Set a new timer that redirects after inactivity
+            inactivityTimer = setTimeout(() => {
+                window.location.href = '../core/logout.php';
+            }, inactivityLimit);
+        }
+
+        // Event listeners for resetting the timer on user activity
+        window.onload = resetInactivityTimer;
+        document.onmousemove = resetInactivityTimer;
+        document.onkeypress = resetInactivityTimer;
+        document.onscroll = resetInactivityTimer;
+    </script>
     <script src="../assets/js/homepage.js"></script>
 </body>
 </html>
