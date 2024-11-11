@@ -79,16 +79,19 @@ try {
         exit;
     }
 
-    $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
+    $carOwnerQuery = "SELECT CarOwner_ID, Address FROM car_owner_credentials WHERE Acc_ID = ?";
     $carOwnerStmt = $conn->prepare($carOwnerQuery);
     $carOwnerStmt->bind_param("i", $loggedInAccID);
     $carOwnerStmt->execute();
     $carOwnerResult = $carOwnerStmt->get_result();
+    $address = '';
+
 
     $plateNumbers = [];
     if ($carOwnerResult->num_rows > 0) {
         $carOwnerRow = $carOwnerResult->fetch_assoc();
         $carOwnerID = $carOwnerRow['CarOwner_ID'];
+        $address = $carOwnerRow['Address'];
 
         $carQuery = "SELECT Car_ID, Plate_Num FROM car_information WHERE CarOwner_ID = ?";
         $carStmt = $conn->prepare($carQuery);
@@ -130,7 +133,9 @@ try {
 
         <input type="hidden" id="serviceID" value="<?php echo htmlspecialchars($serviceID); ?>">
 
-        <input type="text" class="popup-input" placeholder="Location" id="location">
+        <p>Location:</p>
+        <input type="text" class="popup-input" placeholder="Location" id="location"
+               value="<?php echo htmlspecialchars($address)?>">
 
         <select class="popup-input" id="carSelect">
             <option value="">Select a Car</option>
