@@ -1,4 +1,3 @@
-// Ensure JavaScript executes only after the DOM has fully loaded
 document.addEventListener("DOMContentLoaded", function() {
     // Function to fetch and populate user data
     fetch("updateProfile.php?getUserData=true")

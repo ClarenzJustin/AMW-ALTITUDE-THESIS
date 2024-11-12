@@ -153,8 +153,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $conn->close();
     exit();
 }
-
-// Change content-type to text/html for serving the HTML form
 header('Content-Type: text/html');
 ?>
 
@@ -166,6 +164,111 @@ header('Content-Type: text/html');
     <title>Update Profile</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script src="../assets/js/updateProfile.js"></script>
+
+    <style>
+        /* Container styling for improved layout */
+        .update-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.696);
+            border-radius: 8px;
+        }
+
+        /* Styling for each update field */
+        .update-field {
+            margin-bottom: 25px;
+        }
+
+        /* Label styling */
+        .label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        /* Input styling */
+        input[type="text"],
+        input[type="tel"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* Button styling */
+        .btn {
+            background-color: #1360B6;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #ffcc00;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #aaa;
+        }
+        .close:hover {
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .update-container, .modal-content {
+                width: 95%;
+            }
+
+            input[type="text"],
+            input[type="tel"],
+            input[type="password"] {
+                font-size: 14px;
+            }
+
+            .btn {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 <body class="update-profile">
     <div class="update-header">
@@ -195,52 +298,71 @@ header('Content-Type: text/html');
                 <span class="label">Address</span>
                 <input type="text" id="address" name="address">
             </div>
-            <button class="btn" type="submit">Update</button>
+            <button class="btn" type="submit">Update</button>   
         </form>
 
-        <!-- Button to Show Password Update Form -->
-        <button class="btn" id="showPasswordFields">Update Password</button>
-
-        <!-- Password Update Form (Hidden Initially) -->
-        <form id="updatePasswordForm" method="POST" style="display: none;">
-            <div class="update-field">
-                <span class="label">Old Password</span>
-                <input type="password" id="oldPassword" name="oldPassword" required>
+        <button class="btn" id="showPasswordModal">Update Password</button>
+        <div id="passwordModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Update Password</h2>
+                <form id="updatePasswordForm" method="POST">
+                    <div class="update-field">
+                        <span class="label">Old Password</span>
+                        <input type="password" id="oldPassword" name="oldPassword" required>
+                    </div>
+                    <div class="update-field">
+                        <span class="label">New Password</span>
+                        <input type="password" id="newPassword" name="newPassword" required>
+                    </div>
+                    <div class="update-field">
+                        <span class="label">Confirm New Password</span>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <button class="btn" type="submit">Update Password</button>
+                </form>
             </div>
-            <div class="update-field">
-                <span class="label">New Password</span>
-                <input type="password" id="newPassword" name="newPassword" required>
-            </div>
-            <div class="update-field">
-                <span class="label">Confirm New Password</span>
-                <input type="password" id="confirmPassword" name="confirmPassword" required>
-            </div>
-            <button class="btn" type="submit">Update Password</button>
-        </form>
+        </div>
     </div>
 
+    <script>
+        document.getElementById("showPasswordModal").onclick = function() {
+            document.getElementById("passwordModal").style.display = "flex";
+        }
+
+        document.querySelector(".close").onclick = function() {
+            document.getElementById("passwordModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("passwordModal")) {
+                document.getElementById("passwordModal").style.display = "none";
+            }
+        }
+    </script>
+
+    <!-- Footer Navigation -->
     <div class="home-footer">
-    <button class="home-footer-button" onclick="location.href='homepage.php'">
-        <img src="../assets/images/home.png" alt="Home">
-        <span>Home</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-        <img src="../assets/images/user-appoint.png" alt="Appointments">
-        <span>Appointments</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='estimates.php'">
-        <img src="../assets/images/calculator.png" alt="Estimation">
-        <span>Estimation</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='carRegister.php'">
-        <img src="../assets/images/car-register.png" alt="Car Register">
-        <span>Vehicle</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='profile_form.php'">
-        <img src="../assets/images/user-profile.png" alt="Profile">
-        <span>Profile</span>
-    </button>
-</div>
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='estimates.php'">
+            <img src="../assets/images/calculator.png" alt="Estimation">
+            <span>Estimation</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carRegister.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Vehicle</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
     </div>
 </body>
 </html>
