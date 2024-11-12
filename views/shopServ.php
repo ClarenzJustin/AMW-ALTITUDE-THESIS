@@ -22,12 +22,17 @@ try {
             $currentDateTime = new DateTime();
             $appointmentDateTime = new DateTime($selectedDate . ' ' . $selectedTime);
     
-         /***    if ($appointmentDateTime < $currentDateTime) {
-              echo json_encode(["success" => false, "message" => "Cannot select a past time."]);
-               exit;
-                
-           } 
-        */
+            // Check if datetime slot selected is available (min 3 per datetime where status = Accepted or Ongoing/Pending
+            $checkSlotSql = "SELECT COUNT(*) FROM appointments WHERE Date = ? AND Time = ? AND (Status != 'Requested' AND Status != 'Done')";
+            $checkSlotstmt = $conn->prepare($checkSlotSql);
+            $checkSlotstmt->bind_param("ss", $selectedDate, $selectedTime);
+
+            if ($checkSlotstmt->execute()){
+                $slot = $checkSlotstmt->fetch();
+                if ($slot > 3){
+                    echo json_encode(["success" => false, "message" => "Sorry, but your selected date and time slot is full."]);
+                }
+            }
     
             // Proceed with inserting into database if validation passes
             $location = "Shop";
