@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
             console.log("Response data:", data); // Log response data for debugging
 
             if (data.success) {
-                alert('Appointment successfully submitted!');
+                alert('Appointment Request submitted, Kindly wait for Approval');
                 closePopup();
                 window.location.href = 'http://localhost:8012/AMW-ALTITUDE-BETA/views/homepage.php';
             } else {
