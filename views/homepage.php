@@ -68,7 +68,7 @@ if ($carOwnerResult->num_rows > 0) {
         <h2>List of Services by Autobarts</h2>
         <div class="service-container">
             <?php
-                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services";
+                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services WHERE Status = 1";
                 $result = mysqli_query($conn, $query);
 
                 if ($result && mysqli_num_rows($result) > 0) {
