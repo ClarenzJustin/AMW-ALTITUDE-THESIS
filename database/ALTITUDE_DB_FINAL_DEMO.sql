@@ -185,8 +185,7 @@ CREATE TABLE IF NOT EXISTS `estimates` (
   `Description` varchar(250) DEFAULT NULL,
   `Status` varchar(10) NOT NULL,
   `Image` mediumblob NOT NULL,
-  PRIMARY KEY (`Estimate_ID`),
-  KEY `fk_car_owner` (`CarOwner_ID`)
+  PRIMARY KEY (`Estimate_ID`)
 ) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
@@ -248,6 +247,12 @@ ALTER TABLE `car_information`
 --
 ALTER TABLE `car_owner_credentials`
   ADD CONSTRAINT `owner_acc` FOREIGN KEY (`Acc_ID`) REFERENCES `accounts` (`Acc_ID`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+--
+-- Constraints for table `car_owner_credentials`
+--
+ALTER TABLE `estimates`
+    ADD CONSTRAINT `estimate_owner` FOREIGN KEY (`CarOwner_ID`) REFERENCES `car_owner_credentials` (`CarOwner_ID`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `mechanic_credentials`
