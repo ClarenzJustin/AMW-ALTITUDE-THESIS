@@ -166,7 +166,6 @@ header('Content-Type: text/html');
     <script src="../assets/js/updateProfile.js"></script>
 
     <style>
-        /* Container styling for improved layout */
         .update-container {
             max-width: 600px;
             margin: 0 auto;
@@ -176,12 +175,9 @@ header('Content-Type: text/html');
             border-radius: 8px;
         }
 
-        /* Styling for each update field */
         .update-field {
             margin-bottom: 25px;
         }
-
-        /* Label styling */
         .label {
             display: block;
             font-weight: bold;
@@ -189,7 +185,6 @@ header('Content-Type: text/html');
             color: #333;
         }
 
-        /* Input styling */
         input[type="text"],
         input[type="tel"],
         input[type="password"] {
@@ -201,7 +196,6 @@ header('Content-Type: text/html');
             margin-bottom: 15px;
         }
 
-        /* Button styling */
         .btn {
             background-color: #1360B6;
             color: #fff;
@@ -217,7 +211,6 @@ header('Content-Type: text/html');
             background-color: #ffcc00;
         }
 
-        /* Modal styling */
         .modal {
             display: none;
             position: fixed;
