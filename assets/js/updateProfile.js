@@ -31,19 +31,42 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    function validateName(name) {
+        return /^[A-Za-z-]+$/.test(name);
+    }
+
+    function validateMobile(mobile) {
+        return /^[\d+-]+$/.test(mobile);
+    }
+
     // Profile form submission handler
     const updateProfileForm = document.getElementById("updateProfileForm");
     if (updateProfileForm) {
         updateProfileForm.addEventListener("submit", function(event) {
             event.preventDefault();
 
+            const fname = document.getElementById("fname").value;
+            const lname = document.getElementById("lname").value;
+            const mobile = document.getElementById("mobile").value;
+            const username = document.getElementById("username").value;
+            const address = document.getElementById("address").value;
+
+            if (!validateName(fname) || !validateName(lname)) {
+                alert("First and Last Name can only contain letters and '-' characters.");
+                return;
+            }
+            if (!validateMobile(mobile)) {
+                alert("Mobile number can only contain numbers, '+' and '-' characters.");
+                return;
+            }
+
             // Prepare form data to send
             const formData = new FormData();
-            formData.append("fname", document.getElementById("fname").value);
-            formData.append("lname", document.getElementById("lname").value);
-            formData.append("mobile", document.getElementById("mobile").value);
-            formData.append("username", document.getElementById("username").value);
-            formData.append("address", document.getElementById("address").value);
+            formData.append("fname", fname);
+            formData.append("lname", lname);
+            formData.append("mobile", mobile);
+            formData.append("username", username);
+            formData.append("address", address);
 
             // Send the request to update the profile
             fetch("updateProfile.php", {
