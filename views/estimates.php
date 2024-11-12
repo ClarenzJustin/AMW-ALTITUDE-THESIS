@@ -156,13 +156,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
             <?php
             // Fetch and display the user's estimations
             $username = $_SESSION['username'];
-            $carOwnerSQL = "SELECT CarOwner_ID FROM car_owner_credentials WHERE F_Name = ? OR L_Name = ?";
+            $carOwnerSQL = "SELECT Acc_ID FROM accounts WHERE Username = ?";
             $carOwnerStmt = $conn->prepare($carOwnerSQL);
-            $carOwnerStmt->bind_param("ss", $username, $username);
+            $carOwnerStmt->bind_param("s", $username);
             $carOwnerStmt->execute();
-            $carOwnerStmt->bind_result($carOwnerID);
+            $carOwnerStmt->bind_result($acc_id);
             $carOwnerStmt->fetch();
             $carOwnerStmt->close();
+
+            $getCarOwnerIdSQL = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
+            $getCarOwnerIdStmt = $conn->prepare($getCarOwnerIdSQL);
+            $getCarOwnerIdStmt->bind_param("i", $acc_id);
+            $getCarOwnerIdStmt->execute();
+            $getCarOwnerIdStmt->bind_result($carOwnerID);
+            $getCarOwnerIdStmt->fetch();
+            $getCarOwnerIdStmt->close();
 
             $fetchEstimatesSQL = "SELECT Brand_Model, Pdf FROM estimates WHERE CarOwner_ID = ?";
             $fetchEstimatesStmt = $conn->prepare($fetchEstimatesSQL);
