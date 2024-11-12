@@ -22,20 +22,28 @@
         </div>
     </div>
 
-    <div class="service-footer">
-        <button class="service-footer-button" onclick="location.href='homepage.php'">
-            <img src="../assets/images/home.png" alt="Home">
-            <span>Home</span>
-        </button>
-        <button class="service-footer-button" onclick="location.href='views/servRequest.php'">
-            <img src="../assets/images/request.png" alt="Request">
-            <span>Request</span>
-        </button>
-        <button class="service-footer-button" onclick="location.href='../core/logout.php'">
-            <img src="../assets/images/logout.png" alt="Logout">
-            <span>Logout</span>
-        </button>
-    </div>
+    <div class="home-footer">
+    <button class="home-footer-button" onclick="location.href='homepage.php'">
+        <img src="../assets/images/home.png" alt="Home">
+        <span>Home</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+        <img src="../assets/images/user-appoint.png" alt="Appointments">
+        <span>Appointments</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='estimates.php'">
+        <img src="../assets/images/calculator.png" alt="Estimation">
+        <span>Estimation</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='carRegister.php'">
+        <img src="../assets/images/car-register.png" alt="Car Register">
+        <span>Vehicle</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='profile_form.php'">
+        <img src="../assets/images/user-profile.png" alt="Profile">
+        <span>Profile</span>
+    </button>
+</div>
 
 </body>
 </html>

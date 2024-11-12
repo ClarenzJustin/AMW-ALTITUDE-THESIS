@@ -863,6 +863,7 @@ body {
     min-height: auto;
     background-color: #fff;
     font-family: Arial, sans-serif;
+
 }
 
 .carRegistration-header {
@@ -882,8 +883,8 @@ body {
 }
 
 .carRegister_container {
-    max-width: 700px;
-    margin: 100px auto;
+    max-width: 420px;
+    margin: 20px auto;
     padding: 20px;
     background-color: #ffc107;
     border-radius: 10px;
@@ -950,9 +951,27 @@ body.profile-page {
     text-align: center;
     background-color: #fff;
     padding: 20px;
-    border-radius: 5px;
-    max-width: 400px;
-    margin: auto;
+    border-radius: 10px;
+    max-width: 90%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.692);
+    margin: 20px auto;
+}
+
+@media (min-width: 768px) {
+    .profile-container {
+        max-width: 600px;
+        padding: 30px;
+        margin: 40px auto;
+        margin-bottom: 80px;
+    } 
+}
+@media (min-width: 1024px) {
+    .profile-container {
+        max-width: 500px;
+        padding: 40px;
+        box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.692);
+    }
+    
 }
 
 .profile-container img {
@@ -1439,6 +1458,9 @@ body.my-appoints {
 @media (max-width: 768px) {
     .carRegister_container {
         padding: 20px;
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 90px;
     }
 
     #carRegisterForm input,

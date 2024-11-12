@@ -30,7 +30,6 @@ while ($carRow = $carResult->fetch_assoc()) {
     </div>
 
     <div class="profile-container">
-        <img src="../assets/images/Logo3.png" alt="Logo2">
 
         <div class="profile-field">
             <span class="label">First Name</span>
@@ -60,23 +59,27 @@ while ($carRow = $carResult->fetch_assoc()) {
     </div>
 
     <div class="home-footer">
-        <button class="home-footer-button" onclick="location.href='homepage.php'">
-            <img src="../assets/images/home.png" alt="Home">
-            <span>Home</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-            <img src="../assets/images/user-appoint.png" alt="Appointments">
-            <span>Appointments</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='carRegister.php'">
-            <img src="../assets/images/car-register.png" alt="Car Register">
-            <span>Vehicle</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='profile_form.php'">
-            <img src="../assets/images/user-profile.png" alt="Profile">
-            <span>Profile</span>
-        </button>
-    </div>
+    <button class="home-footer-button" onclick="location.href='homepage.php'">
+        <img src="../assets/images/home.png" alt="Home">
+        <span>Home</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+        <img src="../assets/images/user-appoint.png" alt="Appointments">
+        <span>Appointments</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='estimates.php'">
+        <img src="../assets/images/calculator.png" alt="Estimation">
+        <span>Estimation</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='carRegister.php'">
+        <img src="../assets/images/car-register.png" alt="Car Register">
+        <span>Vehicle</span>
+    </button>
+    <button class="home-footer-button" onclick="location.href='profile_form.php'">
+        <img src="../assets/images/user-profile.png" alt="Profile">
+        <span>Profile</span>
+    </button>
+</div>
     <script src="../assets/js/profileForm.js"></script>
 </body>
 </html>
