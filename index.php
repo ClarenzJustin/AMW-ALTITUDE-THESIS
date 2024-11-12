@@ -190,12 +190,6 @@ if (isset($_SESSION['username'])) {
                     </div>
                   </div>
                   <div class="col-12">
-                    <div class="form-check">
-                      <input class="form-check-input" type="checkbox" name="remember_me" id="remember_me">
-                      <label class="form-check-label text-secondary" for="remember_me">
-                        Keep me logged in
-                      </label>
-                    </div>
                   </div>
                   <div class="col-12">
                     <div class="d-grid">
@@ -204,13 +198,6 @@ if (isset($_SESSION['username'])) {
                   </div>
                 </div>
               </form>
-              <div class="row">
-                <div class="col-12">
-                  <div class="d-flex gap-2 gap-md-4 flex-column flex-md-row justify-content-md-end mt-4">
-                    <a href="#!">Forgot password</a>
-                  </div>
-                </div>
-              </div>
           </div>
         </div>
       </div>

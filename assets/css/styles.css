@@ -616,15 +616,15 @@ body {
     background-color: white;
 }
 
+
 .header-home {
     background-color: #1360B6;
     color: white;
     text-align: center;
     padding: 20px 0;
 }
-
 .header-home img {
-    height: 80px;
+    height: 70px;
 }
 
 .home-footer {
@@ -664,9 +664,53 @@ body {
     display: none;
 }
 
+.service-search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px auto 20px auto; 
+    width: 100%;
+    max-width: 700px; 
+    padding: 0 15px;
+    box-sizing: border-box; 
+    background-color: #f9f9f9;
+    border-radius: 50px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.342);
+}
+
+.service-search-container input {
+    width: 100%; 
+    padding: 10px 20px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.service-search-container input::placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+
+
+@media (max-width: 480px) {
+    .header-home h1 {
+        text-align: center; 
+        font-size: x-large;
+        margin-left: 10px;
+        font-weight: lighter;
+        margin-top: 10px;
+    }
+    
+}
+
 /* homepage.php - services */
 .service-main-content h2 {
     text-align: center;
+    font-weight: lighter;
     padding-top: 20px;
 }
 
@@ -695,7 +739,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #ffcc00;
+    background-color: #e0e0e0;
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);

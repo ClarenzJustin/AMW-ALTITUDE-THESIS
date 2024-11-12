@@ -56,9 +56,7 @@ if ($carOwnerResult->num_rows > 0) {
 } else {
     $plateNumbers = [];
 }
-
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -72,14 +70,17 @@ if ($carOwnerResult->num_rows > 0) {
 <body class="homepage-body">
     <div class="header-home">
         <img src="../assets/images/Logo2.png" alt="Logo2">
-        <h1>Goodmorning, <?php
-
-            echo htmlspecialchars($_SESSION['username']); ?>!</h1>
+        <h1>Good day, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
     </div>
 
     <div class="service-main-content">
-        <h2>List of Services by Autobarts</h2>
-        <div class="service-container">
+        <h2>Services by Autobarts</h2>
+        <!-- Search bar -->
+        <div class="service-search-container">
+            <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for services...">
+        </div>
+        
+        <div class="service-container" id="serviceList">
             <?php
                 $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services WHERE Status = 1";
                 $result = mysqli_query($conn, $query);
@@ -95,7 +96,7 @@ if ($carOwnerResult->num_rows > 0) {
                         $image_mime_type = $finfo->buffer($serviceIcon);
                         $base64_image = base64_encode($serviceIcon);
                         ?>
-                    <div class="service-card" onclick="openPopup('<?php echo $serviceID; ?>', <?php echo $isHomeServ; ?>)">
+                    <div class="service-card" data-description="<?php echo strtolower($serviceDesc); ?>" onclick="openPopup('<?php echo $serviceID; ?>', <?php echo $isHomeServ; ?>)">
                         <img id="service_icon_<?php echo $serviceID; ?>"
                              src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
                              alt="<?php echo $serviceDesc; ?>"
@@ -144,8 +145,24 @@ if ($carOwnerResult->num_rows > 0) {
         <span>Profile</span>
     </button>
 </div>
+
     <script src="../assets/js/homepage.js"></script>
     <script>
+        // Function to filter services based on user input in the search bar
+        function filterServices() {
+            const searchInput = document.getElementById('serviceSearch').value.toLowerCase();
+            const serviceCards = document.getElementsByClassName('service-card');
+
+            for (let card of serviceCards) {
+                const description = card.getAttribute('data-description');
+                if (description.indexOf(searchInput) > -1) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        }
+
         // Set inactivity limit in milliseconds (600000ms = 10 minutes)
         const inactivityLimit = 600000;
         let inactivityTimer;
