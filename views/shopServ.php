@@ -33,6 +33,8 @@ try {
                     echo json_encode(["success" => false, "message" => "Sorry, but your selected date and time slot is full."]);
                 }
             }
+
+            $checkSlotstmt->close();
     
             // Proceed with inserting into database if validation passes
             $location = "Shop";
@@ -42,7 +44,7 @@ try {
             $appointmentQuery = "
                 INSERT INTO appointments 
                 (Date, Time, Car_ID, Type, Service_ID, Location, Status) 
-                VALUES (?, ?, ?, 'Shop Service', ?, ?, ?)";
+                VALUES (?, ?, ?, 'ShopService', ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
             $stmt->bind_param("ssisss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status);
     

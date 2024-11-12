@@ -33,12 +33,15 @@ try {
             } else {
                 echo json_encode(["success" => false, "message" => "Failed to submit appointment."]);
             }
+
             $stmt->close();
         } else {
             echo json_encode(["success" => false, "message" => "Invalid input data or missing Service ID."]);
         }
         exit;
     }
+
+
 
     if (isset($_GET['serviceID'])) {
         $serviceID = intval($_GET['serviceID']);
@@ -119,7 +122,7 @@ try {
 
         <p>Location:</p>
         <input type="text" class="popup-input" placeholder="Location" id="location"
-               value="<?php echo htmlspecialchars($address)?>">
+               value="<?php echo htmlspecialchars($address)?>" required>
 
         <select class="popup-input" id="carSelect">
             <option value="">Select a Car</option>
@@ -140,28 +143,6 @@ try {
 
         <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
     </div>
-    <script>
-        // Set inactivity limit in milliseconds (600000ms = 10 minutes)
-        const inactivityLimit = 600000;
-        let inactivityTimer;
-
-        // Function to reset the inactivity timer
-        function resetInactivityTimer() {
-            // Clear existing timer
-            clearTimeout(inactivityTimer);
-
-            // Set a new timer that redirects after inactivity
-            inactivityTimer = setTimeout(() => {
-                window.location.href = '../core/logout.php';
-            }, inactivityLimit);
-        }
-
-        // Event listeners for resetting the timer on user activity
-        window.onload = resetInactivityTimer;
-        document.onmousemove = resetInactivityTimer;
-        document.onkeypress = resetInactivityTimer;
-        document.onscroll = resetInactivityTimer;
-    </script>
     <script src="../assets/js/service.js"></script>
 </body>
 </html>
