@@ -8,6 +8,19 @@ $inactivityLimit = 600;
 // Check if last activity is set and if the timeout period has passed
 if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $inactivityLimit)) {
     // Destroy session and log out user if inactive for too long
+    if (isset($_SESSION['username'])) {
+        $username = $_SESSION['username'];
+      
+        $updateStatusSQL = "UPDATE accounts SET Status = 'Offline' Where Username = ?";
+        $updateStatusStmt = $conn->prepare($updateStatusSQL);
+        $updateStatusStmt->bind_param("s", $username);
+        $updateStatusStmt->execute();
+        $updateStatusStmt->close();
+      
+        session_unset();
+        session_destroy();
+      }
+
     session_unset();
     session_destroy();
     header("Location: ../core/logout.php"); // Redirect to logout page
