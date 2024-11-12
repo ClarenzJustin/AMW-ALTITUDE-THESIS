@@ -53,6 +53,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
         } else {
             $imageData = file_get_contents($imageTmpName);
 
+            // Fetch and display the user's estimations
+            $username = $_SESSION['username'];
+            $carOwnerSQL = "SELECT Acc_ID FROM accounts WHERE Username = ?";
+            $carOwnerStmt = $conn->prepare($carOwnerSQL);
+            $carOwnerStmt->bind_param("s", $username);
+            $carOwnerStmt->execute();
+            $carOwnerStmt->bind_result($acc_id);
+            $carOwnerStmt->fetch();
+            $carOwnerStmt->close();
+
+            $getCarOwnerIdSQL = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
+            $getCarOwnerIdStmt = $conn->prepare($getCarOwnerIdSQL);
+            $getCarOwnerIdStmt->bind_param("i", $acc_id);
+            $getCarOwnerIdStmt->execute();
+            $getCarOwnerIdStmt->bind_result($carOwnerID);
+            $getCarOwnerIdStmt->fetch();
+            $getCarOwnerIdStmt->close();
+
             // Prepare SQL to insert the data into the estimates table
             $insertSQL = "INSERT INTO estimates (CarOwner_ID, Brand_Model, Description, Image, Status) VALUES (?, ?, ?, ?, ?)";
             $stmt = $conn->prepare($insertSQL);

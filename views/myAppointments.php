@@ -18,7 +18,6 @@ function getMechanicName($Mech_ID)
     return $mechanicName['F_Name'] . " " . $mechanicName['L_Name'];
 }
 
-// Update last activity timestamp
 $_SESSION['last_activity'] = time();
 
 try {
@@ -38,7 +37,7 @@ try {
                           FROM appointments a
                           JOIN car_services s ON a.Service_ID = s.Service_ID
                           WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
-                          AND a.Status != 'Done'
+                          AND a.Status != 'Done' AND a.Status != 'Complete'
                           ORDER BY a.Date DESC, a.Time DESC";
     $stmt = $conn->prepare($appointmentsQuery);
     $stmt->bind_param("i", $carOwnerID);
@@ -51,14 +50,19 @@ try {
     }
     $stmt->close();
 
-    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID, 
-                                     a.Location, a.Status, a.Estimated_Date, a.Feedback, 
-                                     s.Service_Fee
-                               FROM appointments a
-                               JOIN car_services s ON a.Service_ID = s.Service_ID
-                               WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
-                               AND a.Status = 'Done'
-                               ORDER BY a.Date DESC, a.Time DESC";
+    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID,
+                                    a.Location, a.Status, a.Estimated_Date, a.Feedback, s.Service_Fee
+                             FROM appointments a
+                             JOIN car_services s ON a.Service_ID = s.Service_ID
+                             WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+                             AND a.Status IN ('Done', 'Complete')
+                             ORDER BY
+                                 CASE WHEN a.Status = 'Done' THEN 1
+                                      WHEN a.Status = 'Complete' THEN 2
+                                 END,
+                                 a.Date DESC,
+                                 a.Time DESC";
+
     $stmt = $conn->prepare($doneAppointmentsQuery);
     $stmt->bind_param("i", $carOwnerID);
     $stmt->execute();
@@ -195,7 +199,7 @@ try {
                         <div>
                             <form class='feedback-form' id='feedback-form' action='../core/submitFeedback.php' method='POST'>
                                 <input type='hidden' name='appointment_id' value='<?php echo $appointment['Appointment_ID']; ?>'>
-                                <input type='text' id='feedback' name='feedback' placeholder='Add a feedback for your experience' required>
+                                <input type='text' id='feedback' name='feedback' placeholder='Add a feedback for your experience'>
                                 <button type='submit'>Submit Feedback</button>
                             </form>
                         </div>
@@ -232,11 +236,9 @@ try {
 </div>
     <script>
         function openTab(event, tabId) {
-            // Remove active class from all tabs and content
             document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-            // Add active class to clicked tab and corresponding content
             event.currentTarget.classList.add('active');
             document.getElementById(tabId).classList.add('active');
         }

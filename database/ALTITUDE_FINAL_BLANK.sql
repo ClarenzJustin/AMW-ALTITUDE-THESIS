@@ -79,12 +79,13 @@ CREATE TABLE IF NOT EXISTS `appointments` (
 DROP TABLE IF EXISTS `appointment_logs`;
 CREATE TABLE IF NOT EXISTS `appointment_logs` (
   `Log_ID` int NOT NULL,
-  `Date` date NOT NULL,
-  `Service` varchar(255) NOT NULL,
+  `Plate_Num` varchar(255) NOT NULL,
+  `Car_Info` varchar(255) NOT NULL,
   `Vehicle_Owner` varchar(255) NOT NULL,
+  `Service` varchar(255) NOT NULL,
   `Mechanic` varchar(255) NOT NULL,
-  `Plate_Number` varchar(255) NOT NULL,
-  `Car_Information` varchar(255) NOT NULL,
+  `Date` varchar(255) NOT NULL,
+  `Feedback` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`Log_ID`)
 ) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
