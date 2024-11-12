@@ -164,7 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
             $carOwnerStmt->fetch();
             $carOwnerStmt->close();
 
-            $fetchEstimatesSQL = "SELECT Brand_Model, PDF FROM estimates WHERE CarOwner_ID = ?";
+            $fetchEstimatesSQL = "SELECT Brand_Model, Pdf FROM estimates WHERE CarOwner_ID = ?";
             $fetchEstimatesStmt = $conn->prepare($fetchEstimatesSQL);
             $fetchEstimatesStmt->bind_param("i", $carOwnerID);
             $fetchEstimatesStmt->execute();
