@@ -20,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pNum = isset($_POST['pNum']) ? $_POST['pNum'] : ''; // This should be treated as a string (which it already is)
 
     // Set default values
-    $forgot_pass = 0;
     $status = 'Offline';
     $acc_type = 'CarOwner';
     $pfp = 'sample';  // Default profile picture
@@ -63,9 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
         // Insert into accounts table
-        $sqlAcc = "INSERT INTO accounts (Username, Password, Forgot_Pass, Status, Acc_Type) VALUES (?, ?, ?, ?, ?)";
+        $sqlAcc = "INSERT INTO accounts (Username, Password, Status, Acc_Type) VALUES (?, ?, ?, ?)";
         $stmtAcc = $conn->prepare($sqlAcc);
-        $stmtAcc->bind_param("sssss", $username, $hashedPassword, $forgot_pass, $status, $acc_type);
+        $stmtAcc->bind_param("ssss", $username, $hashedPassword, $status, $acc_type);
 
         if ($stmtAcc->execute()) {
             $acc_id = $stmtAcc->insert_id;  // Get the last inserted ID
