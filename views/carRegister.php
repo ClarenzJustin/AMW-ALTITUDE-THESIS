@@ -27,7 +27,15 @@
         </select>
 
         <label for="fuelType">Fuel Type</label>
-        <input type="text" id="fuelType" name="fuelType" placeholder="Enter Fuel Type" required>
+            <select id="fuelType" name="fuelType" required>
+                <option value="" disabled selected>Select Fuel Type</option>
+                <option value="Unleaded">Unleaded</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Regular">Regular</option>
+                <option value="Premium">Premium</optio>
+                <option value="Premium+">Premium+</option>
+            </select>
+
 
         <label for="yearModel">Year Model</label>
         <input type="number" id="yearModel" name="yearModel" min="1990" max="2025" placeholder="Year Model" required>
