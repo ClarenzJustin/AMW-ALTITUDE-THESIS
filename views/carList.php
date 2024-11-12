@@ -1,4 +1,5 @@
 <?php
+require('../core/sessionValidation.php');
 require('../core/db.php');
 
 $loggedInAccID = $_SESSION['Acc_ID'];
