@@ -16,12 +16,18 @@ document.addEventListener('DOMContentLoaded', function () {
         const selectedDate = document.getElementById('dateSelect').value;
         const selectedTime = document.getElementById('timeSelect').value;
         const serviceID = document.getElementById('serviceID').value;
+        const locationInput = document.getElementById('location'); // Only available for Home Service
+        const location = locationInput ? locationInput.value : 'Shop'; // Default to 'Shop' if locationInput doesn't exist
 
         // Check for missing fields
         if (!selectedCar || !selectedDate || !selectedTime) {
             alert('Please fill out all the required fields.');
             return;
         }
+
+        // Determine if this is a Home or Shop Service
+        const isHomeService = locationInput !== null;
+        const url = isHomeService ? 'homeServ.php' : 'shopServ.php';
 
         // Get the current date and time
         const now = new Date();
@@ -45,10 +51,12 @@ document.addEventListener('DOMContentLoaded', function () {
             date: selectedDate,
             time: selectedTime,
             serviceID: serviceID,
+            location: location, // Send the location for Home Service
+            type: isHomeService ? 'Home Service' : 'ShopService' // Set the correct service type
         };
 
         // Submit the data to the server
-        fetch('shopServ.php', {
+        fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(appointmentData)
