@@ -114,7 +114,7 @@ try {
                         <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Mechanic ID:</label>
+                        <label>Mechanic:</label>
                         <span><?php
                             if ($appointment['Mech_ID'] === null){
                                 echo htmlspecialchars("No mechanic assigned at the moment");
@@ -167,7 +167,7 @@ try {
                         <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Mechanic ID:</label>
+                        <label>Mechanic</label>
                         <span><?php echo htmlspecialchars(getMechanicName($appointment['Mech_ID'])); ?></span>
                     </div>
                     <div class="appointment-detail">
