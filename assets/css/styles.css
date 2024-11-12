@@ -1243,8 +1243,10 @@ body.my-appoints {
     border: 2px solid #ccc;
     border-radius: 10px;
     box-sizing: border-box;
-    font-size: 18px;
+    font-size: medium;
     background-color: #fff;
+    
+    
 }
 
 .tab-content h4 {
@@ -1254,8 +1256,12 @@ body.my-appoints {
 }
 
 .tab-content.active {
+    text-align: center;
+    font-size: medium;
     display: block;
+    border: none;
 }
+
 
 .appointment-list {
     max-height: 500px;
@@ -1279,7 +1285,7 @@ body.my-appoints {
 }
 
 .appointment-detail label {
-    font-weight: lighter;
+    font-weight: bolders;
     font-size: 18px;
     margin-right: 10px;
     text-align: right;
