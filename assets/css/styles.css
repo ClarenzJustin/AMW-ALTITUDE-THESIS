@@ -215,31 +215,25 @@ body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    min-height: 100vh;
-    /* Ensure the container takes full height */
-    padding-top: 150px;
-    /* Increased space to ensure form doesn't overlap logo */
+    min-height: 110vh;
+    padding-top: 200px; 
+    box-sizing: border-box; 
 }
 
-/* Adjust registration form to prevent overlap */
 .registration-form {
     padding: 2rem;
     width: 100%;
     max-width: 400px;
     text-align: center;
     background-color: rgba(9, 15, 63, 0.543);
-    /* Semi-transparent background to improve contrast */
     border-radius: 15px;
-    /* Optional: rounded corners */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    /* Add some shadow for better visibility */
 }
 
 .registration-form h1 {
     margin-bottom: 1.5rem;
     color: white;
     font-size: 30px;
-    /* Adjust font size for h1 */
     font-weight: bold;
 }
 
@@ -248,7 +242,6 @@ body {
     margin-bottom: 1.5rem;
     color: white;
     font-size: 1rem;
-    /* Adjust font size for h3 */
     font-weight: bold;
 }
 
@@ -261,22 +254,17 @@ body {
     margin-bottom: 1rem;
     border: 1px solid #ccc;
     border-radius: 30px;
-    /* Rounded borders */
     font-size: 1rem;
     font-weight: bold;
     background-color: #f9f9f9;
-    /* Light background */
     text-align: center;
-    /* Center text inside input fields */
 }
 
 .registration-form input[type="text"]:focus,
 .registration-form input[type="password"]:focus,
 .registration-form input[type="tel"]:focus {
     border: 1px solid #3498db;
-    /* Blue border on focus */
     background-color: #fff;
-    /* White background on focus */
 }
 
 .registration-form h6 {
@@ -284,7 +272,6 @@ body {
     margin-bottom: 0.4rem;
     font-size: 0.8rem;
     text-align: left;
-
 }
 
 .registration-form button {
@@ -305,171 +292,86 @@ body {
     background-color: #f0f0f0;
 }
 
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    display: none;
-    z-index: 1000;
-}
-
-.popup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #0099ff;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    display: none;
-    z-index: 10001;
-    text-align: center;
-}
-
-.popup-content img.check-logo {
-    width: 80px;
-    margin-bottom: 20px;
-}
-
-.popup-content h1 {
-    color: white;
-    margin-bottom: 10px;
-}
-
-.popup-content h2 {
-    color: white;
-    margin-bottom: 10px;
-}
-
-.popup-content .message {
-    color: white;
-    margin-bottom: 30px;
-}
-
-.popup-content button {
-    background: white;
-    color: #0099ff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.error-message {
-    width: 100%;
-    margin-bottom: 1%;
-    margin-top: -3%;
-    padding-top: 1%;
-    background-color: red;
-    height: 30px;
-    color: white;
-    display: none;
-}
-
-
-
 /* For Tablets and Small Screens (up to 768px) */
 @media (max-width: 768px) {
     .logo-container {
-        top: 60px;
-        /* Reduce top margin for smaller screens */
+        top: 50px; /* Adjust top margin for smaller screens */
         left: 50%;
         transform: translateX(-50%);
         width: 100%;
     }
 
     .logo {
-        width: 120px;
-        /* Adjust logo size for smaller screens */
+        width: 120px; /* Adjust logo size */
     }
 
     .container {
-        padding-top: 100px;
-        /* Reduce top padding to allow more space for smaller screens */
+        padding-top: 120px; /* Reduce padding on smaller screens */
     }
 
     .registration-form {
         max-width: 90%;
-        /* Make form wider on smaller screens */
-        padding: 1.5rem;
-        /* Adjust padding */
+        padding: 1.5rem; /* Adjust padding */
     }
 
     .registration-form h1 {
         font-size: 30px;
-        /* Adjust font size */
     }
 
     .registration-form h3 {
         font-size: 0.9rem;
-        /* Adjust font size */
     }
 
     .registration-form input[type="text"],
     .registration-form input[type="password"],
     .registration-form input[type="tel"] {
         font-size: 0.9rem;
-        /* Adjust font size for smaller inputs */
     }
 
     .registration-form button {
-        width: 50%;
-        /* Make button slightly wider */
-        border-radius: 30px;
-
+        width: 60%; /* Slightly wider button */
     }
 }
 
 /* For Mobile Screens (up to 480px) */
 @media (max-width: 480px) {
     .logo-container {
-        top: 60px;
-        /* Further reduce top margin */
+        top: 40px; /* Reduce top margin even more */
     }
 
     .logo {
-        width: 100px;
-        /* Adjust logo size for mobile screens */
+        width: 100px; /* Adjust logo size for mobile screens */
     }
 
     .container {
-        padding-top: 80px;
-        /* Reduce padding further for mobile */
+        padding-top: 80px; /* Reduce padding for mobile */
     }
 
     .registration-form {
-        max-width: 95%;
-        /* Make the form take up more space */
-        padding: 1rem;
-        /* Reduce padding */
+        max-width: 95%; /* Make form take up more space */
+        padding: 1rem; /* Reduce padding */
     }
 
     .registration-form h1 {
-        font-size: 30px;
-        /* Adjust font size */
+        font-size: 28px; /* Adjust font size */
     }
 
     .registration-form h3 {
         font-size: 0.8rem;
-        /* Adjust font size */
     }
 
     .registration-form input[type="text"],
     .registration-form input[type="password"],
     .registration-form input[type="tel"] {
-        font-size: 0.85rem;
-        /* Adjust font size for mobile inputs */
+        font-size: 0.85rem; /* Adjust font size for smaller inputs */
     }
 
     .registration-form button {
-        width: 50%;
-        /* Make button fill the screen width */
+        width: 100%; /* Full width button */
         border-radius: 30px;
     }
 }
+
 
 /* login.php */
 /* Main Background */
@@ -693,8 +595,6 @@ body {
     color: #888;
     font-style: italic;
 }
-
-
 
 @media (max-width: 480px) {
     .header-home h1 {

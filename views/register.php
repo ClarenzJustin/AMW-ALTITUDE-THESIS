@@ -124,6 +124,9 @@
 
         .terms-container {
             margin-bottom: 20px;
+            font-weight: lighter;
+            color: white;
+            font-size: small;
         }
 
         .register-btn-container {
@@ -188,7 +191,7 @@
             <div class="terms-container">
                 <input type="checkbox" id="agree-terms" name="agree-terms">
                 <label for="agree-terms">I have read and agree to the <span class="terms-btn" id="open-terms-btn">Terms
-                        and Privacy Policy</span></label>
+                        and Privacy Policy.</span></label>
             </div>
 
             <div class="register-btn-container">
