@@ -1,3 +1,82 @@
+<?php
+require('../core/sessionValidation.php');
+require('../core/db.php');
+
+// Set inactivity timeout duration (600 seconds = 10 minutes)
+$inactivityLimit = 600;
+
+// Check if last activity is set and if the timeout period has passed
+if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $inactivityLimit)) {
+    // Destroy session and log out user if inactive for too long
+    if (isset($_SESSION['username'])) {
+        $username = $_SESSION['username'];
+      
+        $updateStatusSQL = "UPDATE accounts SET Status = 'Offline' Where Username = ?";
+        $updateStatusStmt = $conn->prepare($updateStatusSQL);
+        $updateStatusStmt->bind_param("s", $username);
+        $updateStatusStmt->execute();
+        $updateStatusStmt->close();
+    }
+
+    session_unset();
+    session_destroy();
+    header("Location: ../core/logout.php"); // Redirect to logout page
+    exit();
+}
+
+// Check if form is submitted
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
+    $carBrandModel = $_POST['carBrandModel'];
+    $description = $_POST['description'];
+    $status = 'Requested';
+
+    // Fetch CarOwner_ID from the session or database
+    $username = $_SESSION['username'];
+    $carOwnerSQL = "SELECT CarOwner_ID FROM car_owner_credentials WHERE F_Name = ? OR L_Name = ?";
+    $carOwnerStmt = $conn->prepare($carOwnerSQL);
+    $carOwnerStmt->bind_param("ss", $username, $username);
+    $carOwnerStmt->execute();
+    $carOwnerStmt->bind_result($carOwnerID);
+    $carOwnerStmt->fetch();
+    $carOwnerStmt->close();
+
+    // Handle uploaded image
+    if (isset($_FILES['uploadImage']) && $_FILES['uploadImage']['error'] == UPLOAD_ERR_OK) {
+        $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+        $imageTmpName = $_FILES['uploadImage']['tmp_name'];
+        $imageName = $_FILES['uploadImage']['name'];
+        $imageSize = $_FILES['uploadImage']['size'];
+        $imageType = $_FILES['uploadImage']['type'];
+
+        if (!in_array($imageType, $allowedTypes)) {
+            echo "<script>alert('Error: Only JPEG, JPG, and PNG files are allowed.');</script>";
+        } else {
+            $imageData = file_get_contents($imageTmpName);
+
+            // Prepare SQL to insert the data into the estimates table
+            $insertSQL = "INSERT INTO estimates (CarOwner_ID, Brand_Model, Description, Image, Status) VALUES (?, ?, ?, ?, ?)";
+            $stmt = $conn->prepare($insertSQL);
+            $stmt->bind_param("isssb", $carOwnerID, $carBrandModel, $description, $imageData, $status);
+            $stmt->send_long_data(3, $imageData);
+
+            // Execute the query
+            if ($stmt->execute()) {
+                echo "<script>alert('Estimation request submitted successfully.');</script>";
+                header("Location: estimates.php"); // Redirect to reload page and display header/footer again
+                exit();
+            } else {
+                echo "<script>alert('Error: " . $stmt->error . "');</script>";
+            }
+
+            // Close the statement
+            $stmt->close();
+        }
+    } else {
+        echo "<script>alert('Error uploading the image.');</script>";
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,64 +85,38 @@
     <title>Car Estimation</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/estimates.css">
-    <style>
-        /* Adjust CSS styles to center the photo preview like the video camera */
-        #photoPreview {
-            display: none;
-            width: 320px;
-            height: 240px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        #capturedImage {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #video {
-            display: block;
-            width: 320px;
-            height: 240px;
-            margin: 0 auto;
-        }
-
-        #captureOptions {
-            display: none;
-            text-align: center;
-        }
-
-        /* Modal for previewing the captured image */
-        .modal-dialog {
-            max-width: 80%;
-        }
-    </style>
 </head>
 <body>
 <div class="header-home">
-        <img src="../assets/images/Logo2.png" alt="Logo2">
-    </div>
+    <img src="../assets/images/Logo2.png" alt="Logo2">
+</div>
 <div class="container">
     <h2 class="form-heading">Car Estimation</h2>
     <p class="form-subheading">Estimation covers repair costs, parts, and labor.</p>
-    
-    <form action="submit_estimation.php" method="POST" enctype="multipart/form-data" id="estimationForm">
+
+    <!-- Initial Buttons -->
+    <div id="initialButtons" class="text-center">
+        <button class="btn btn-primary" onclick="showRequestForm()">Request Estimations</button>
+        <button class="btn btn-secondary" onclick="showMyEstimations()">My Estimations</button>
+    </div>
+
+    <!-- Request Estimation Form -->
+    <form action="" method="POST" enctype="multipart/form-data" id="estimationForm" style="display: none;">
         <div class="mb-3">
             <label for="carBrandModel" class="form-label">Car Brand and Model:</label>
             <input type="text" class="form-control" id="carBrandModel" name="carBrandModel" required>
         </div>
-        
+
         <div class="mb-3">
             <label for="description" class="form-label">Description:</label>
             <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
         </div>
-        
+
         <div class="mb-3 text-center">
-            <input type="file" class="form-control btn btn-outline-secondary btn-custom" name="uploadImage" id="uploadImage" accept="image/*">
+            <input type="file" class="form-control btn btn-outline-secondary btn-custom" name="uploadImage" id="uploadImage" accept=".jpeg, .jpg, .png">
             <button type="button" class="btn btn-outline-secondary btn-custom" data-bs-toggle="modal" data-bs-target="#cameraModal">Take a Photo</button>
         </div>
-        
+
         <!-- Modal for Camera -->
         <div class="modal fade" id="cameraModal" tabindex="-1" aria-labelledby="cameraModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
@@ -91,26 +144,47 @@
             </div>
         </div>
 
-        <div id="captureOptions" style="display: none;">
-            <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+        <div class="text-center">
+            <button type="submit" name="submitEstimation" class="btn btn-primary submit-btn">Submit</button>
         </div>
     </form>
-</div>
 
-<!-- Modal for Previewing Image -->
-<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="imagePreviewModalLabel">Preview Captured Image</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center">
-                <img id="imagePreview" src="" alt="Captured Image" class="img-fluid">
-            </div>
+    <!-- My Estimations Form -->
+    <div id="myEstimations" style="display: none;">
+        <h3>Your Estimations</h3>
+        <div id="estimationList">
+            <?php
+            // Fetch and display the user's estimations
+            $username = $_SESSION['username'];
+            $carOwnerSQL = "SELECT CarOwner_ID FROM car_owner_credentials WHERE F_Name = ? OR L_Name = ?";
+            $carOwnerStmt = $conn->prepare($carOwnerSQL);
+            $carOwnerStmt->bind_param("ss", $username, $username);
+            $carOwnerStmt->execute();
+            $carOwnerStmt->bind_result($carOwnerID);
+            $carOwnerStmt->fetch();
+            $carOwnerStmt->close();
+
+            $fetchEstimatesSQL = "SELECT Brand_Model, PDF FROM estimates WHERE CarOwner_ID = ?";
+            $fetchEstimatesStmt = $conn->prepare($fetchEstimatesSQL);
+            $fetchEstimatesStmt->bind_param("i", $carOwnerID);
+            $fetchEstimatesStmt->execute();
+            $fetchEstimatesStmt->bind_result($brandModel, $pdf);
+
+            while ($fetchEstimatesStmt->fetch()) {
+                echo '<div class="estimation-item">';
+                echo '<p><strong>Brand Model:</strong> ' . htmlspecialchars($brandModel) . '</p>';
+                if ($pdf) {
+                    echo '<a href="data:application/pdf;base64,' . base64_encode($pdf) . '" download="estimation.pdf" class="btn btn-primary">Download PDF</a>';
+                }
+                echo '</div><hr>';
+            }
+
+            $fetchEstimatesStmt->close();
+            ?>
         </div>
     </div>
 </div>
+
 <div class="home-footer">
     <button class="home-footer-button" onclick="location.href='homepage.php'">
         <img src="../assets/images/home.png" alt="Home">
@@ -135,6 +209,16 @@
 </div>
 
 <script>
+    function showRequestForm() {
+        document.getElementById('initialButtons').style.display = 'none';
+        document.getElementById('estimationForm').style.display = 'block';
+    }
+
+    function showMyEstimations() {
+        document.getElementById('initialButtons').style.display = 'none';
+        document.getElementById('myEstimations').style.display = 'block';
+    }
+
     let cameraStream;
     let photoTaken = false;
 
@@ -236,12 +320,6 @@
         return new File(byteArrays, filename, { type: 'image/png' });
     }
 
-    // Open the modal for image preview
-    $('#imagePreviewModal').on('show.bs.modal', function () {
-        const capturedImageSrc = document.getElementById('capturedImage').src;
-        document.getElementById('imagePreview').src = capturedImageSrc;
-    });
-
     // Take another photo
     function takeAnotherPhoto() {
         const photoPreview = document.getElementById('photoPreview');
@@ -265,16 +343,6 @@
 
         // Enable the capture button
         photoTaken = false;
-
-        function openTab(event, tabId) {
-            // Remove active class from all tabs and content
-            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-
-            // Add active class to clicked tab and corresponding content
-            event.currentTarget.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
-        }
     }
 </script>
 
