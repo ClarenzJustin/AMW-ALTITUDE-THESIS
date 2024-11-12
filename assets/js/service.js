@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (data.success) {
                 alert('Appointment Request submitted, Kindly wait for Approval');
                 closePopup();
-                window.location.href = 'http://localhost:8012/AMW-ALTITUDE-BETA/views/homepage.php';
+                window.location.href = '../views/homepage.php';
             } else {
                 alert('Error: ' + data.message);
             }

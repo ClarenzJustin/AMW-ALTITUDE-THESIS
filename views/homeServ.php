@@ -17,6 +17,25 @@ try {
             $selectedCar = $inputData['car'];
             $selectedDate = $inputData['date'];
             $selectedTime = $inputData['time'];
+            // Validate that selected date and time are not in the past
+            $currentDateTime = new DateTime();
+            $appointmentDateTime = new DateTime($selectedDate . ' ' . $selectedTime);
+    
+            // Check if datetime slot selected is available (min 3 per datetime where status = Accepted or Ongoing/Pending
+            $checkSlotSql = "SELECT COUNT(*) FROM appointments WHERE Date = ? AND Time = ? AND (Status != 'Requested' AND Status != 'Done')";
+            $checkSlotstmt = $conn->prepare($checkSlotSql);
+            $checkSlotstmt->bind_param("ss", $selectedDate, $selectedTime);
+
+            if ($checkSlotstmt->execute()){
+                $slot = $checkSlotstmt->fetch();
+                if ($slot > 3){
+                    echo json_encode(["success" => false, "message" => "Sorry, but your selected date and time slot is full."]);
+                }
+            }
+
+            $checkSlotstmt->close();
+    
+            // Proceed with inserting into database if validation passes
             $location = $inputData['location'];
             $serviceID = $inputData['serviceID'];
             $status = "Requested";
@@ -138,11 +157,28 @@ try {
         $maxDate = date('Y-m-d', strtotime('+7 days'));
         ?>
 
-        <input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
-        <input type="time" class="popup-input" id="timeSelect" min="08:00" max="17:00">
+<input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
 
-        <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
-    </div>
-    <script src="../assets/js/service.js"></script>
+<!-- Custom time dropdown for 30-minute intervals -->
+<select class="popup-input" id="timeSelect">
+<?php
+// Loop from 8:00 AM to 5:00 PM
+for ($hour = 8; $hour < 17; $hour++) { // Stop before 5:00 PM
+ foreach ([0, 30] as $minute) {
+     $timeValue = sprintf("%02d:%02d", $hour, $minute);
+     $displayTime = date("g:i A", strtotime($timeValue));
+     echo "<option value='$timeValue'>$displayTime</option>";
+ }
+}
+// Add 5:00 PM as the last option
+echo "<option value='17:00'>5:00 PM</option>";
+?>
+</select>
+
+
+ <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
+</div>
+
+<script src="../assets/js/service.js"></script>
 </body>
 </html>
