@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const location = locationInput ? locationInput.value : 'Shop'; // Default to 'Shop' if locationInput doesn't exist
 
         // Check for missing fields
-        if (!selectedCar || !selectedDate || !selectedTime) {
+        if (!selectedCar || !selectedDate || !selectedTime || !location) {
             alert('Please fill out all the required fields.');
             return;
         }
