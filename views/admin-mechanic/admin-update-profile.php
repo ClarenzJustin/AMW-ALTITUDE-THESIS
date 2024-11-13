@@ -3,8 +3,6 @@ session_start();
 include('vendor/inc/config.php');
 include('vendor/inc/checklogin.php');
 check_login();
-
-// Retrieve the admin's account ID from the session
 $aid = $_SESSION['a_id'];
 
 // Fetch the current username from the database
@@ -23,10 +21,8 @@ if (isset($_POST['update_profile'])) {
     $old_password = $_POST['old_password'];
     $error = false;
 
-    // Trim spaces and remove extra spaces between words
     $new_username = trim(preg_replace('/\s+/', ' ', $new_username));
 
-    // Check if username is valid (any character allowed, as per your preference)
     if (empty($new_username)) {
         $err = "Username is required.";
         $error = true;
@@ -193,13 +189,11 @@ if (isset($_POST['update_profile'])) {
          <script src="vendor/js/sb-admin.min.js"></script>
          <script src="vendor/js/swal.js"></script>
          <script>
-             // Show/Hide Passwords
              document.getElementById('showPassword').addEventListener('click', function() {
                  const newPassword = document.getElementById('new_password');
                  newPassword.type = newPassword.type === 'password' ? 'text' : 'password';
              });
 
-            // Show/Hide Passwords
              document.getElementById('oldShowPwd').addEventListener('click', function() {
                  const newPassword = document.getElementById('old_password');
                  newPassword.type = newPassword.type === 'password' ? 'text' : 'password';

@@ -1,40 +1,56 @@
 <?php
-  session_start();
-  include('vendor/inc/config.php');
-  include('vendor/inc/checklogin.php');
-  check_login();
-  $aid = $_SESSION['a_id'];
+session_start();
+include('vendor/inc/config.php');
+include('vendor/inc/checklogin.php');
+check_login();
+$aid = $_SESSION['a_id'];
 
-  $err = "";  // Initialize error message
+if (isset($_GET['del'])) {
+    $car_owner_id = $_GET['del'];
+    $checkAppointmentsQuery = "SELECT a.Car_ID, a.Status
+                               FROM appointments a
+                               JOIN car_information c ON a.Car_ID = c.Car_ID
+                               WHERE c.CarOwner_ID = ?";
+    $stmt = $mysqli->prepare($checkAppointmentsQuery);
+    $stmt->bind_param("i", $car_owner_id);
+    $stmt->execute();
+    $appointmentsResult = $stmt->get_result();
 
-  // Delete logic
-  if (isset($_GET['del'])) {
-      $carOwnerID = $_GET['del'];
+    $hasIncompleteAppointments = false;
+    while ($appointment = $appointmentsResult->fetch_object()) {
+        if ($appointment->Status !== 'Complete') {
+            $hasIncompleteAppointments = true;
+            break;
+        }
+    }
 
-      // Check if the car has an appointment before deleting
-      $query_check_appointment = "SELECT * FROM appointments WHERE Car_ID = (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)";
-      $stmt_check_appointment = $mysqli->prepare($query_check_appointment);
-      $stmt_check_appointment->bind_param('i', $carOwnerID);
-      $stmt_check_appointment->execute();
-      $result = $stmt_check_appointment->get_result();
+    if ($hasIncompleteAppointments) {
+        $_SESSION['error_message'] = "This user has pending appointments and cannot be deleted.";
+        header("Location: admin-manage-user.php");
+        exit();
+    } else {
+        $deleteAppointmentsQuery = "DELETE a FROM appointments a
+                                    JOIN car_information c ON a.Car_ID = c.Car_ID
+                                    WHERE c.CarOwner_ID = ? AND a.Status = 'Complete'";
+        $stmt = $mysqli->prepare($deleteAppointmentsQuery);
+        $stmt->bind_param("i", $car_owner_id);
+        $stmt->execute();
 
-      // If the user has an appointment, show the error message using swal
-      if ($result->num_rows > 0) {
-          $err = "Cannot delete user, they have an active appointment.";
-      } else {
-          // Proceed with deletion if no appointments found
-          $query_delete = "DELETE FROM car_owner_credentials WHERE CarOwner_ID = ?";
-          $stmt_delete = $mysqli->prepare($query_delete);
-          $stmt_delete->bind_param('i', $carOwnerID);
+        $deleteCarInfoQuery = "DELETE FROM car_information WHERE CarOwner_ID = ?";
+        $stmt = $mysqli->prepare($deleteCarInfoQuery);
+        $stmt->bind_param("i", $car_owner_id);
+        $stmt->execute();
 
-          if ($stmt_delete->execute()) {
-              header("Location: admin-dashboard.php"); // Redirect after successful delete
-              exit();
-          } else {
-              $err = "Error deleting user. Please try again later.";
-          }
-      }
-  }
+        $deleteUserQuery = "DELETE FROM car_owner_credentials WHERE CarOwner_ID = ?";
+        $stmt = $mysqli->prepare($deleteUserQuery);
+        $stmt->bind_param("i", $car_owner_id);
+        $stmt->execute();
+
+        $_SESSION['success_message'] = "User and their car information have been successfully deleted.";
+        header("Location: admin-manage-user.php");
+        exit();
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -49,17 +65,6 @@
 
     <div id="content-wrapper">
       <div class="container-fluid">
-
-        <?php if (!empty($err)) { ?>
-          <!-- Error Alert -->
-          <script>
-            setTimeout(function () {
-                swal("Failed!", "<?php echo $err; ?>", "error").then(function() {
-                    window.location.href = 'admin-dashboard.php'; // Redirect after closing swal
-                });
-            }, 100);
-          </script>
-        <?php } ?>
 
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
@@ -83,11 +88,11 @@
                   </tr>
                 </thead>
                 <?php
+                    // Fetch the user data
                     $ret = "SELECT * FROM car_owner_credentials ORDER BY RAND() LIMIT 1000";
                     $stmt = $mysqli->prepare($ret);
                     $stmt->execute();
                     $res = $stmt->get_result();
-                    $cnt = 1;
                     while ($row = $res->fetch_object()) {
                 ?>
                 <tbody>
@@ -96,12 +101,17 @@
                     <td><?php echo '(+63) ' . substr($row->Phone_Number, 0, 3) . ' ' . substr($row->Phone_Number, 3, 3) . ' ' . substr($row->Phone_Number, 6, 4); ?></td>
                     <td><?php echo $row->Address; ?></td>
                     <td>
-                      <a href="admin-update-user.php?u_id=<?php echo $row->CarOwner_ID; ?>" class="badge badge-success"><i class="fa fa-user-edit"></i> Update</a>
-                      <a href="?del=<?php echo $row->CarOwner_ID; ?>" class="badge badge-danger"><i class="fa fa-trash"></i> Delete</a>
+                      <a href="admin-update-user.php?u_id=<?php echo $row->CarOwner_ID; ?>" class="badge badge-success">
+                        <i class="fa fa-user-edit"></i> Update
+                      </a>
+                      <a href="#" onclick="confirmDelete(<?php echo $row->CarOwner_ID; ?>, '<?php echo $row->F_Name . ' ' . $row->L_Name; ?>')" class="badge badge-danger">
+                        <i class="fa fa-trash"></i> Delete
+                      </a>
                     </td>
+
                   </tr>
                 </tbody>
-                <?php $cnt = $cnt + 1; } ?>
+                <?php } ?>
               </table>
             </div>
           </div>
@@ -115,18 +125,58 @@
     <i class="fas fa-angle-up"></i>
   </a>
 
-    <!-- Logout Modal-->
-    <?php include('vendor/inc/logoutModal.php');?>
+  <!-- Logout Modal-->
+  <?php include('vendor/inc/logoutModal.php');?>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-    <script src="vendor/chart.js/Chart.min.js"></script>
-    <script src="vendor/datatables/jquery.dataTables.js"></script>
-    <script src="vendor/datatables/dataTables.bootstrap4.js"></script>
-    <script src="vendor/js/sb-admin.min.js"></script>
-    <script src="vendor/js/demo/datatables-demo.js"></script>
+  <!-- Bootstrap core JavaScript-->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="vendor/chart.js/Chart.min.js"></script>
+  <script src="vendor/datatables/jquery.dataTables.js"></script>
+  <script src="vendor/datatables/dataTables.bootstrap4.js"></script>
+  <script src="vendor/js/sb-admin.min.js"></script>
+  <script src="vendor/js/demo/datatables-demo.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    function confirmDelete(userId, userName) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: `Are you sure you want to delete ${userName}'s account? This cannot be undone.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'No, cancel'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = `?del=${userId}`;
+        }
+      });
+    }
+  </script>
+  <script>
+    <?php if (isset($_SESSION['success_message'])) { ?>
+      Swal.fire({
+        title: 'Success!',
+        text: '<?php echo addslashes($_SESSION['success_message']); ?>',
+        icon: 'success',
+        confirmButtonText: 'Okay'
+      });
+      <?php unset($_SESSION['success_message']); ?>
+    <?php } ?>
+
+    <?php if (isset($_SESSION['error_message'])) { ?>
+      Swal.fire({
+        title: 'Error!',
+        text: '<?php echo addslashes($_SESSION['error_message']); ?>',
+        icon: 'error',
+        confirmButtonText: 'Okay'
+      });
+      <?php unset($_SESSION['error_message']); ?>
+    <?php } ?>
+  </script>
 
 </body>
 </html>

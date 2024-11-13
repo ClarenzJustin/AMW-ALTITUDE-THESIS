@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Nov 12, 2024 at 09:37 PM
+-- Generation Time: Nov 13, 2024 at 07:01 AM
 -- Server version: 8.0.31
 -- PHP Version: 8.0.26
 
@@ -99,7 +99,9 @@ CREATE TABLE IF NOT EXISTS `appointment_logs` (
   `Service` varchar(255) NOT NULL,
   `Mechanic` varchar(255) NOT NULL,
   `Date` varchar(255) NOT NULL,
+  `Location` varchar(255) NOT NULL,
   `Feedback` varchar(255) NOT NULL,
+  `View` tinyint(1) DEFAULT NULL,
   PRIMARY KEY (`Log_ID`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 

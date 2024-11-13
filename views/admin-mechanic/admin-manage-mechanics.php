@@ -3,99 +3,197 @@ session_start();
 include('vendor/inc/config.php');
 include('vendor/inc/checklogin.php');
 check_login();
-$aid=$_SESSION['a_id'];
+$aid = $_SESSION['a_id'];
+
+$success_message = '';
+$error_message = '';
+
+if (isset($_GET['del'])) {
+    $mech_id = $_GET['del'];
+
+    $getAccIdQuery = "SELECT Acc_ID, F_Name, L_Name FROM mechanic_credentials WHERE Mech_ID = ?";
+    $stmt = $mysqli->prepare($getAccIdQuery);
+    $stmt->bind_param("i", $mech_id);
+    $stmt->execute();
+    $stmt->bind_result($acc_id, $f_name, $l_name);
+    $stmt->fetch();
+    $stmt->close();
+
+    $checkAppointmentsQuery = "SELECT * FROM appointments WHERE Mech_ID = ?";
+    $stmt = $mysqli->prepare($checkAppointmentsQuery);
+    $stmt->bind_param("i", $mech_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        $appointmentToDelete = false;
+        while ($row = $result->fetch_assoc()) {
+            if ($row['Status'] !== 'Complete') {
+                $appointmentToDelete = true;
+                break;
+            }
+        }
+
+        if ($appointmentToDelete) {
+            $_SESSION['error_message'] = "This mechanic has pending appointments and cannot be deleted.";
+            header("Location: admin-manage-mechanics.php");
+            exit();
+        } else {
+            $deleteAppointmentsQuery = "DELETE FROM appointments WHERE Mech_ID = ?";
+            $stmt = $mysqli->prepare($deleteAppointmentsQuery);
+            $stmt->bind_param("i", $mech_id);
+            $stmt->execute();
+
+            $deleteAccountQuery = "DELETE FROM accounts WHERE Acc_ID = ?";
+            $stmt = $mysqli->prepare($deleteAccountQuery);
+            $stmt->bind_param("i", $acc_id);
+            $stmt->execute();
+
+            $deleteMechanicQuery = "DELETE FROM mechanic_credentials WHERE Mech_ID = ?";
+            $stmt = $mysqli->prepare($deleteMechanicQuery);
+            $stmt->bind_param("i", $mech_id);
+            $stmt->execute();
+
+            $_SESSION['success_message'] = "Mechanic successfully deleted.";
+            header("Location: admin-manage-mechanics.php");
+            exit();
+        }
+    } else {
+        $deleteAccountQuery = "DELETE FROM accounts WHERE Acc_ID = ?";
+        $stmt = $mysqli->prepare($deleteAccountQuery);
+        $stmt->bind_param("i", $acc_id);
+        $stmt->execute();
+
+        $deleteMechanicQuery = "DELETE FROM mechanic_credentials WHERE Mech_ID = ?";
+        $stmt = $mysqli->prepare($deleteMechanicQuery);
+        $stmt->bind_param("i", $mech_id);
+        $stmt->execute();
+        $_SESSION['success_message'] = "Mechanic successfully deleted.";
+        header("Location: admin-manage-mechanics.php");
+        exit();
+    }
+}
+
+if (isset($_SESSION['success_message'])) {
+    $success_message = $_SESSION['success_message'];
+    unset($_SESSION['success_message']);
+}
+
+if (isset($_SESSION['error_message'])) {
+    $error_message = $_SESSION['error_message'];
+    unset($_SESSION['error_message']);
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <?php include('vendor/inc/head.php');?>
 
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDelete(mechId, mechName) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You are about to delete " + mechName + "'s account. This action cannot be undone.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'No, cancel!',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "admin-manage-mechanics.php?del=" + mechId;
+                }
+            });
+        }
+    </script>
+</head>
+
 <body id="page-top">
+    <?php include("vendor/inc/nav.php");?>
 
- <?php include("vendor/inc/nav.php");?>
+    <div id="wrapper">
 
-  <div id="wrapper">
+        <!-- Sidebar -->
+        <?php include('vendor/inc/sidebar.php');?>
 
-    <!-- Sidebar -->
-    <?php include('vendor/inc/sidebar.php');?>
+        <div id="content-wrapper">
 
-    <div id="content-wrapper">
+            <div class="container-fluid">
 
-      <div class="container-fluid">
+                <!-- Breadcrumbs-->
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="#">Mechanics</a>
+                    </li>
+                    <li class="breadcrumb-item active">Manage Mechanics</li>
+                </ol>
 
-        <!-- Breadcrumbs-->
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="#">Mechanics</a>
-          </li>
-          <li class="breadcrumb-item active">Manage Mechanics</li>
-        </ol>
-
-        <div class="card mb-3">
-          <div class="card-header">
-            <i class="fas fa-users"></i>
-            Mechanics</div>
-          <div class="card-body">
-            <div class="table-responsive">
-              <table class="table table-bordered table-striped table-hover" id="dataTable" width="100%" cellspacing="0">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Contact</th>
-                    <th>Address</th>
-                    <th>Specialty</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <?php
-                    $ret="SELECT * FROM mechanic_credentials ORDER BY RAND() LIMIT 1000";
-                    $stmt= $mysqli->prepare($ret);
-                    $stmt->execute();
-                    $res=$stmt->get_result();
-                    $cnt=1;
-                    while($row=$res->fetch_object())
-                {
-                ?>
-                <tbody>
-                  <tr>
-                    <td><?php echo htmlspecialchars ($row->F_Name);?> <?php echo htmlspecialchars ($row->L_Name);?></td>
-                    <td><?php
-                            $phone = htmlspecialchars($row->Phone_Number);
-                            echo '(+63) ' . htmlspecialchars(substr($phone, 0, 3)) . ' ' . htmlspecialchars(substr($phone, 3, 3)) . ' ' . htmlspecialchars(substr($phone, 6, 4));
-                        ?>
-                    </td>
-                    <td><?php echo htmlspecialchars ($row->Address);?></td>
-                    <td><?php echo htmlspecialchars ($row->Specialty);?></td>
-                    <td>
-                      <a href="admin-update-mechanic.php?u_id=<?php echo $row->Mech_ID;?>" class="badge badge-success"><i class="fa fa-user-edit"></i> Update</a>
-                      <a href="admin-manage-mechanics.php?del=<?php echo $row->Mech_ID;?>" class="badge badge-danger"><i class="fa fa-trash"></i> Delete</a>
-                    </td>
-                  </tr>
-                </tbody>
-                <?php $cnt = $cnt+1; }?>
-              </table>
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <i class="fas fa-users"></i> Mechanics
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped table-hover" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Contact</th>
+                                        <th>Address</th>
+                                        <th>Specialty</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <?php
+                                $ret = "SELECT * FROM mechanic_credentials ORDER BY RAND() LIMIT 1000";
+                                $stmt = $mysqli->prepare($ret);
+                                $stmt->execute();
+                                $res = $stmt->get_result();
+                                $cnt = 1;
+                                while ($row = $res->fetch_object()) {
+                                ?>
+                                <tbody>
+                                    <tr>
+                                        <td><?php echo htmlspecialchars($row->F_Name); ?> <?php echo htmlspecialchars($row->L_Name); ?></td>
+                                        <td><?php
+                                            $phone = htmlspecialchars($row->Phone_Number);
+                                            echo '(+63) ' . htmlspecialchars(substr($phone, 0, 3)) . ' ' . htmlspecialchars(substr($phone, 3, 3)) . ' ' . htmlspecialchars(substr($phone, 6, 4));
+                                            ?>
+                                        </td>
+                                        <td><?php echo htmlspecialchars($row->Address); ?></td>
+                                        <td><?php echo htmlspecialchars($row->Specialty); ?></td>
+                                        <td>
+                                            <a href="admin-update-mechanic.php?u_id=<?php echo $row->Mech_ID; ?>" class="badge badge-success"><i class="fa fa-user-edit"></i> Update</a>
+                                            <a href="#" class="badge badge-danger" onclick="confirmDelete(<?php echo $row->Mech_ID; ?>, '<?php echo $row->F_Name . " " . $row->L_Name; ?>')"><i class="fa fa-trash"></i> Delete</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <?php $cnt = $cnt + 1; } ?>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer small text-muted"></div>
+                </div>
             </div>
-          </div>
-          <div class="card-footer small text-muted"></div>
+            <!-- /.container-fluid -->
+
+            <!-- Sticky Footer -->
+            <?php include("vendor/inc/footer.php");?>
         </div>
-      </div>
-      <!-- /.container-fluid -->
+        <!-- /.content-wrapper -->
 
-      <!-- Sticky Footer -->
-      <?php include("vendor/inc/footer.php");?>
     </div>
-    <!-- /.content-wrapper -->
+    <!-- /#wrapper -->
 
-  </div>
-  <!-- /#wrapper -->
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
 
-  <!-- Scroll to Top Button-->
-  <a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-  </a>
-
-  <!-- Logout Modal-->
-  <?php include('vendor/inc/logoutModal.php');?>
+    <!-- Logout Modal-->
+    <?php include('vendor/inc/logoutModal.php');?>
 
     <!-- Bootstrap core JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>
@@ -107,5 +205,25 @@ $aid=$_SESSION['a_id'];
     <script src="vendor/js/sb-admin.min.js"></script>
     <script src="vendor/js/demo/datatables-demo.js"></script>
 
+    <script>
+    <?php
+    if ($success_message) {
+        echo "Swal.fire({
+                    title: 'Success!',
+                    text: '$success_message',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });";
+    }
+    if ($error_message) {
+        echo "Swal.fire({
+                    title: 'Error!',
+                    text: '$error_message',
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });";
+    }
+    ?>
+    </script>
 </body>
 </html>

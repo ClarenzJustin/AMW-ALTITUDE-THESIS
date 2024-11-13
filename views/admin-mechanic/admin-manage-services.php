@@ -1,11 +1,50 @@
 <?php
-  session_start();
-  include('vendor/inc/config.php');
-  if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+session_start();
+include('vendor/inc/config.php');
+include('vendor/inc/checklogin.php');
+check_login();
+$aid = $_SESSION['a_id'];
+
+if (isset($_GET['del'])) {
+    $service_id = $_GET['del'];
+
+    $checkAppointmentsQuery = "SELECT Appointment_ID, Status FROM appointments WHERE Service_ID = ?";
+    $stmt = $mysqli->prepare($checkAppointmentsQuery);
+    $stmt->bind_param("i", $service_id);
+    $stmt->execute();
+    $appointmentsResult = $stmt->get_result();
+
+    $hasIncompleteAppointments = false;
+    while ($appointment = $appointmentsResult->fetch_object()) {
+        if ($appointment->Status !== 'Complete') {
+            $hasIncompleteAppointments = true;
+            break;
+        }
+    }
+
+    if ($hasIncompleteAppointments) {
+        $_SESSION['error_message'] = "This service has pending appointments and cannot be deleted.";
+    } else {
+        $deleteAppointmentsQuery = "DELETE FROM appointments WHERE Service_ID = ? AND Status = 'Complete'";
+        $stmt = $mysqli->prepare($deleteAppointmentsQuery);
+        $stmt->bind_param("i", $service_id);
+        $stmt->execute();
+
+        $deleteServiceQuery = "DELETE FROM car_services WHERE Service_ID = ?";
+        $stmt = $mysqli->prepare($deleteServiceQuery);
+        $stmt->bind_param("i", $service_id);
+        $stmt->execute();
+
+        $_SESSION['success_message'] = "Service has been successfully deleted.";
+    }
+    header("Location: admin-manage-services.php");
+    exit();
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $service_id = $_POST['service_id'];
     $availability = isset($_POST['availability']) ? 1 : 0;
 
-    // Update the service status in the database
     $query = "UPDATE car_services SET Status = ? WHERE Service_ID = ?";
     $stmt = $mysqli->prepare($query);
     $stmt->bind_param('ii', $availability, $service_id);
@@ -13,7 +52,7 @@
 
     header("Location: admin-manage-services.php");
     exit();
-  }
+}
 ?>
 
 <!DOCTYPE html>
@@ -76,7 +115,7 @@
 
                   <div class="card-footer">
                     <a href="admin-update-services.php?u_id=<?php echo $serviceID; ?>" class="btn btn-success btn-sm"><i class="fa fa-user-edit"></i> Update</a>
-                    <a href="admin-manage-mechanics.php?del=<?php echo $serviceID; ?>" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Delete</a>
+                    <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="confirmDelete('<?php echo $serviceID; ?>', '<?php echo $serviceDesc; ?>');"><i class="fa fa-trash"></i> Delete</a>
 
                     <form method="POST" action="admin-manage-services.php" style="display:inline-block;">
                       <input type="hidden" name="service_id" value="<?php echo $serviceID; ?>">
@@ -126,7 +165,44 @@
   <script src="vendor/js/sb-admin.min.js"></script>
   <script src="vendor/js/demo/datatables-demo.js"></script>
   <script src="vendor/js/demo/chart-area-demo.js"></script>
-  <script src="vendor/js/swal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <script>
+  function confirmDelete(serviceID, serviceDesc) {
+      Swal.fire({
+          title: 'Are you sure?',
+          text: `Are you sure you want to delete ${serviceDesc} service? This cannot be undone.`,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, delete it!',
+          cancelButtonText: 'No, cancel'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              window.location.href = `admin-manage-services.php?del=${serviceID}`;
+          }
+      });
+  }
+  </script>
+  <script>
+  <?php if (isset($_SESSION['success_message'])) { ?>
+      Swal.fire({
+          title: 'Success!',
+          text: '<?php echo addslashes($_SESSION['success_message']); ?>',
+          icon: 'success',
+          confirmButtonText: 'Okay'
+      });
+      <?php unset($_SESSION['success_message']); ?>
+  <?php } ?>
+
+  <?php if (isset($_SESSION['error_message'])) { ?>
+      Swal.fire({
+          title: 'Error!',
+          text: '<?php echo addslashes($_SESSION['error_message']); ?>',
+          icon: 'error',
+          confirmButtonText: 'Okay'
+      });
+      <?php unset($_SESSION['error_message']); ?>
+  <?php } ?>
+  </script>
 </body>
 </html>
