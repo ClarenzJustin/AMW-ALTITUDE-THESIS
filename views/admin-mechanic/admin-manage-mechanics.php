@@ -19,6 +19,12 @@ if (isset($_GET['del'])) {
     $stmt->fetch();
     $stmt->close();
 
+    if (!$acc_id) {
+        $_SESSION['error_message'] = "Mechanic does not exist.";
+        header("Location: admin-manage-mechanics.php");
+        exit();
+    }
+
     $checkAppointmentsQuery = "SELECT * FROM appointments WHERE Mech_ID = ?";
     $stmt = $mysqli->prepare($checkAppointmentsQuery);
     $stmt->bind_param("i", $mech_id);
@@ -39,6 +45,11 @@ if (isset($_GET['del'])) {
             header("Location: admin-manage-mechanics.php");
             exit();
         } else {
+            $deleteMechanicQuery = "DELETE FROM mechanic_credentials WHERE Mech_ID = ?";
+            $stmt = $mysqli->prepare($deleteMechanicQuery);
+            $stmt->bind_param("i", $mech_id);
+            $stmt->execute();
+
             $deleteAppointmentsQuery = "DELETE FROM appointments WHERE Mech_ID = ?";
             $stmt = $mysqli->prepare($deleteAppointmentsQuery);
             $stmt->bind_param("i", $mech_id);
@@ -49,31 +60,26 @@ if (isset($_GET['del'])) {
             $stmt->bind_param("i", $acc_id);
             $stmt->execute();
 
-            $deleteMechanicQuery = "DELETE FROM mechanic_credentials WHERE Mech_ID = ?";
-            $stmt = $mysqli->prepare($deleteMechanicQuery);
-            $stmt->bind_param("i", $mech_id);
-            $stmt->execute();
-
             $_SESSION['success_message'] = "Mechanic successfully deleted.";
             header("Location: admin-manage-mechanics.php");
             exit();
         }
     } else {
+        $deleteMechanicQuery = "DELETE FROM mechanic_credentials WHERE Mech_ID = ?";
+        $stmt = $mysqli->prepare($deleteMechanicQuery);
+        $stmt->bind_param("i", $mech_id);
+        $stmt->execute();
+
         $deleteAccountQuery = "DELETE FROM accounts WHERE Acc_ID = ?";
         $stmt = $mysqli->prepare($deleteAccountQuery);
         $stmt->bind_param("i", $acc_id);
         $stmt->execute();
 
-        $deleteMechanicQuery = "DELETE FROM mechanic_credentials WHERE Mech_ID = ?";
-        $stmt = $mysqli->prepare($deleteMechanicQuery);
-        $stmt->bind_param("i", $mech_id);
-        $stmt->execute();
         $_SESSION['success_message'] = "Mechanic successfully deleted.";
         header("Location: admin-manage-mechanics.php");
         exit();
     }
 }
-
 if (isset($_SESSION['success_message'])) {
     $success_message = $_SESSION['success_message'];
     unset($_SESSION['success_message']);
@@ -83,8 +89,8 @@ if (isset($_SESSION['error_message'])) {
     $error_message = $_SESSION['error_message'];
     unset($_SESSION['error_message']);
 }
-
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 

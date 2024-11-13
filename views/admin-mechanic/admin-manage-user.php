@@ -7,6 +7,21 @@ $aid = $_SESSION['a_id'];
 
 if (isset($_GET['del'])) {
     $car_owner_id = $_GET['del'];
+
+    $getAccIdQuery = "SELECT Acc_ID FROM car_owner_credentials WHERE CarOwner_ID = ?";
+    $stmt = $mysqli->prepare($getAccIdQuery);
+    $stmt->bind_param("i", $car_owner_id);
+    $stmt->execute();
+    $stmt->bind_result($acc_id);
+    $stmt->fetch();
+    $stmt->close();
+
+    if (!$acc_id) {
+        $_SESSION['error_message'] = "User does not exist.";
+        header("Location: admin-manage-user.php");
+        exit();
+    }
+
     $checkAppointmentsQuery = "SELECT a.Car_ID, a.Status
                                FROM appointments a
                                JOIN car_information c ON a.Car_ID = c.Car_ID
@@ -44,6 +59,11 @@ if (isset($_GET['del'])) {
         $deleteUserQuery = "DELETE FROM car_owner_credentials WHERE CarOwner_ID = ?";
         $stmt = $mysqli->prepare($deleteUserQuery);
         $stmt->bind_param("i", $car_owner_id);
+        $stmt->execute();
+
+        $deleteAccQuery = "DELETE FROM accounts WHERE Acc_ID = ?";
+        $stmt = $mysqli->prepare($deleteAccQuery);
+        $stmt->bind_param("i", $acc_id);
         $stmt->execute();
 
         $_SESSION['success_message'] = "User and their car information have been successfully deleted.";
