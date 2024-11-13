@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7a9af4d2-4c43-48db-991a-994a75e8b1e0" name="Changes" comment="added view appointment logs">
+      <change afterPath="$PROJECT_DIR$/admin-update-profile.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/admin-manage-bookings.php" beforeDir="false" afterPath="$PROJECT_DIR$/admin-manage-bookings.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/inc/nav.php" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/inc/nav.php" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2nkXmIoRd92vIcGwxA96Jv0RZSO" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "last_opened_file_path": "C:/wamp64/www/altitude"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\wamp64\www\altitude-admin\vendor\inc" />
+      <recent name="C:\wamp64\www\altitude-admin\vendor\js" />
+    </key>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7a9af4d2-4c43-48db-991a-994a75e8b1e0" name="Changes" comment="" />
+      <created>1729518206582</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1729518206582</updated>
+    </task>
+    <task id="LOCAL-00001" summary="uploaded vendor files">
+      <option name="closed" value="true" />
+      <created>1729518528786</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1729518528786</updated>
+    </task>
+    <task id="LOCAL-00002" summary="uploaded vendor files">
+      <option name="closed" value="true" />
+      <created>1729518747248</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1729518747248</updated>
+    </task>
+    <task id="LOCAL-00003" summary="fixed connections">
+      <option name="closed" value="true" />
+      <created>1729526407114</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1729526407114</updated>
+    </task>
+    <task id="LOCAL-00004" summary="fixed connections">
+      <option name="closed" value="true" />
+      <created>1729527189219</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1729527189219</updated>
+    </task>
+    <task id="LOCAL-00005" summary="not yet final">
+      <option name="closed" value="true" />
+      <created>1729527376194</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1729527376194</updated>
+    </task>
+    <task id="LOCAL-00006" summary="uploaded test databases">
+      <option name="closed" value="true" />
+      <created>1729572513089</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1729572513089</updated>
+    </task>
+    <task id="LOCAL-00007" summary="fixed connections">
+      <option name="closed" value="true" />
+      <created>1729692119353</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1729692119353</updated>
+    </task>
+    <task id="LOCAL-00008" summary="added validations for add mechanic">
+      <option name="closed" value="true" />
+      <created>1729864765686</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1729864765686</updated>
+    </task>
+    <task id="LOCAL-00009" summary="fixed phone number format">
+      <option name="closed" value="true" />
+      <created>1730212561173</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1730212561173</updated>
+    </task>
+    <task id="LOCAL-00010" summary="fixed validations for mechanic">
+      <option name="closed" value="true" />
+      <created>1730218187927</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1730218187927</updated>
+    </task>
+    <task id="LOCAL-00011" summary="connected admin and mechanic login">
+      <option name="closed" value="true" />
+      <created>1730219526133</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1730219526133</updated>
+    </task>
+    <task id="LOCAL-00012" summary="updated db">
+      <option name="closed" value="true" />
+      <created>1730220239077</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1730220239077</updated>
+    </task>
+    <task id="LOCAL-00013" summary="fixed feedback">
+      <option name="closed" value="true" />
+      <created>1730718106176</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1730718106194</updated>
+    </task>
+    <task id="LOCAL-00014" summary="fixed user online validation and admin logout function">
+      <option name="closed" value="true" />
+      <created>1730718789699</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1730718789699</updated>
+    </task>
+    <task id="LOCAL-00015" summary="delete to replace">
+      <option name="closed" value="true" />
+      <created>1730815220581</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1730815220581</updated>
+    </task>
+    <task id="LOCAL-00016" summary="minor fix">
+      <option name="closed" value="true" />
+      <created>1730825474592</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1730825474592</updated>
+    </task>
+    <task id="LOCAL-00017" summary="populated fields, update not yet working">
+      <option name="closed" value="true" />
+      <created>1730830793839</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1730830793839</updated>
+    </task>
+    <task id="LOCAL-00018" summary="minor edit">
+      <option name="closed" value="true" />
+      <created>1730949365726</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1730949365727</updated>
+    </task>
+    <task id="LOCAL-00019" summary="minor edit">
+      <option name="closed" value="true" />
+      <created>1730956055991</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1730956055991</updated>
+    </task>
+    <task id="LOCAL-00020" summary="fixed contact format">
+      <option name="closed" value="true" />
+      <created>1730959522833</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1730959522833</updated>
+    </task>
+    <task id="LOCAL-00021" summary="minor fix">
+      <option name="closed" value="true" />
+      <created>1731150651022</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1731150651022</updated>
+    </task>
+    <task id="LOCAL-00022" summary="minor fix">
+      <option name="closed" value="true" />
+      <created>1731166984632</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1731166984632</updated>
+    </task>
+    <task id="LOCAL-00023" summary="minor fix">
+      <option name="closed" value="true" />
+      <created>1731167008542</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1731167008542</updated>
+    </task>
+    <task id="LOCAL-00024" summary="fixed manage/add mechanic validations">
+      <option name="closed" value="true" />
+      <created>1731332425154</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1731332425154</updated>
+    </task>
+    <task id="LOCAL-00025" summary="deleted unnecessary files">
+      <option name="closed" value="true" />
+      <created>1731332548244</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1731332548244</updated>
+    </task>
+    <task id="LOCAL-00026" summary="Working add and update services">
+      <option name="closed" value="true" />
+      <created>1731336432537</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1731336432537</updated>
+    </task>
+    <task id="LOCAL-00027" summary="Working user update and deleted add user">
+      <option name="closed" value="true" />
+      <created>1731342919930</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1731342919930</updated>
+    </task>
+    <task id="LOCAL-00028" summary="minor validation change">
+      <option name="closed" value="true" />
+      <created>1731342939034</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1731342939034</updated>
+    </task>
+    <task id="LOCAL-00029" summary="separated the logout modal and removed unnecessary comments and spaces">
+      <option name="closed" value="true" />
+      <created>1731381277040</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1731381277040</updated>
+    </task>
+    <task id="LOCAL-00030" summary="fixed appointment set status">
+      <option name="closed" value="true" />
+      <created>1731421385880</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1731421385881</updated>
+    </task>
+    <task id="LOCAL-00031" summary="fixed services">
+      <option name="closed" value="true" />
+      <created>1731421411252</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1731421411252</updated>
+    </task>
+    <task id="LOCAL-00032" summary="added filter">
+      <option name="closed" value="true" />
+      <created>1731429368527</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1731429368527</updated>
+    </task>
+    <task id="LOCAL-00033" summary="fixed errors">
+      <option name="closed" value="true" />
+      <created>1731434035492</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1731434035492</updated>
+    </task>
+    <task id="LOCAL-00034" summary="added search vehicle repair history">
+      <option name="closed" value="true" />
+      <created>1731443965044</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1731443965044</updated>
+    </task>
+    <task id="LOCAL-00035" summary="fixed some bugs and added filters, search">
+      <option name="closed" value="true" />
+      <created>1731452461370</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1731452461370</updated>
+    </task>
+    <task id="LOCAL-00036" summary="fixed read/unread function">
+      <option name="closed" value="true" />
+      <created>1731452495553</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1731452495553</updated>
+    </task>
+    <task id="LOCAL-00037" summary="added view appointment logs">
+      <option name="closed" value="true" />
+      <created>1731452513801</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1731452513801</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="fixed phone number format" />
+    <MESSAGE value="fixed validations for mechanic" />
+    <MESSAGE value="connected admin and mechanic login" />
+    <MESSAGE value="updated db" />
+    <MESSAGE value="fixed feedback" />
+    <MESSAGE value="fixed user online validation and admin logout function" />
+    <MESSAGE value="delete to replace" />
+    <MESSAGE value="populated fields, update not yet working" />
+    <MESSAGE value="minor edit" />
+    <MESSAGE value="fixed contact format" />
+    <MESSAGE value="minor fix" />
+    <MESSAGE value="fixed manage/add mechanic validations" />
+    <MESSAGE value="deleted unnecessary files" />
+    <MESSAGE value="Working add and update services" />
+    <MESSAGE value="Working user update and deleted add user" />
+    <MESSAGE value="minor validation change" />
+    <MESSAGE value="separated the logout modal and removed unnecessary comments and spaces" />
+    <MESSAGE value="fixed appointment set status" />
+    <MESSAGE value="fixed services" />
+    <MESSAGE value="added filter" />
+    <MESSAGE value="fixed errors" />
+    <MESSAGE value="added search vehicle repair history" />
+    <MESSAGE value="fixed some bugs and added filters, search" />
+    <MESSAGE value="fixed read/unread function" />
+    <MESSAGE value="added view appointment logs" />
+    <option name="LAST_COMMIT_MESSAGE" value="added view appointment logs" />
+  </component>
+</project>

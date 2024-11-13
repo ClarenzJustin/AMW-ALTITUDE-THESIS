@@ -1,0 +1,291 @@
+Index: mechanic/mechUpdate.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?php\r\nsession_start();\r\ninclude('../vendor/inc/config.php');\r\ninclude('../vendor/inc/checklogin.php');\r\ncheck_login();\r\n$aid = $_SESSION['a_id'];\r\n?>\r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n    <title>Mechanic Update Profile</title>\r\n</head>\r\n<body>\r\n    <div class=\"greeting\">\r\n        <h2>Update Profile</h2>\r\n    </div>\r\n    <!-- Query to fetch details-->\r\n    <?php\r\n        $query = \"SELECT CONCAT(m.F_Name, ' ', m.L_Name) AS Mechanic,\r\n        m.Phone_Number, m.Address, m.Specialty, a.Username, a.Password FROM mechanic_credentials m\r\n        JOIN accounts a ON m.Acc_ID = a.Acc_ID\r\n        WHERE a.Acc_ID = ?\";\r\n        $stmt = $mysqli->prepare($query);\r\n        $stmt->bind_param(\"i\", $aid);\r\n        $stmt->execute();\r\n        $stmt->bind_result($mechanic, $phone, $address, $specialty, $username, $password);\r\n        $stmt->fetch();\r\n        $stmt->close();\r\n    ?>\r\n\r\n    <div class=\"mech-update\">\r\n        <form id=\"mech-form\" method=\"POST\">\r\n            <div class=\"update-field\">\r\n                <span class=\"label\">Username</span>\r\n                <input type=\"text\" value=\"<?php echo htmlspecialchars($username);?>\" id=\"username\" name=\"username\">\r\n            </div>\r\n\r\n            <div class=\"update-field\">\r\n                <span class=\"label\">Name</span>\r\n                <input type=\"text\" value=\"<?php echo htmlspecialchars($mechanic);?>\" id=\"mechName\" name=\"name\">\r\n            </div>\r\n            \r\n            <div class=\"update-field contact-field\">\r\n                <span class=\"label\">Mobile Number</span>\r\n                <div class=\"phone-input\">\r\n                    <span class=\"country-code\">+63</span>\r\n                    <input type=\"tel\" class=\"form-control\" value=\"<?php echo $phone; ?>\" id=\"mobile\" name=\"mobile\" pattern=\"[0-9]{10}\" maxlength=\"10\">\r\n                </div>\r\n            </div>\r\n            \r\n            <div class=\"update-field\">\r\n                <span class=\"label\">New Password</span>\r\n                <input type=\"password\" id=\"newPass\" placeholder=\"Enter new password (Optional)\" name=\"password\">\r\n            </div>\r\n\r\n            <div class=\"update-field\">\r\n                <span class=\"label\">Old Password</span>\r\n                <input type=\"password\" id=\"oldPass\" placeholder=\"Enter old password\" name=\"password\">\r\n            </div>     \r\n\r\n            <button class=\"mech-btn\" type=\"submit\">Update</button>\r\n            <a href=\"mechProfile.php\">\r\n                <button class=\"mech-btn\" type=\"button\">Back</button>\r\n            </a>\r\n\r\n        </form>\r\n    </div>\r\n\r\n    <div class=\"mech-footer\">\r\n        <button class=\"mech-footer-button\" onclick=\"location.href='index.php'\">\r\n            <img src=\"mechanic.png\" alt=\"Tasks\">\r\n            <span>Tasks</span>\r\n        </button>\r\n        <button class=\"mech-footer-button\" onclick=\"location.href='vehicleHistory.php'\">\r\n            <img src=\"history.png\" alt=\"Vehicle History\">\r\n            <span>History</span>\r\n        </button>\r\n        <button class=\"mech-footer-button\" onclick=\"location.href='appointmentLogs.php'\">\r\n            <img src=\"appointment.png\" alt=\"Appointments\">\r\n            <span>Appointment</span>\r\n        </button>\r\n        <button class=\"mech-footer-button\" onclick=\"location.href='mechProfile.php'\">\r\n            <img src=\"profile.png\" alt=\"Profile\">\r\n            <span>Profile</span>\r\n        </button>\r\n    </div>\r\n</body>\r\n</html>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/mechanic/mechUpdate.php b/mechanic/mechUpdate.php
+--- a/mechanic/mechUpdate.php	(revision 0a95c1dc76437863f4e6ff03cc23511d083b3945)
++++ b/mechanic/mechUpdate.php	(date 1731163729350)
+@@ -4,30 +4,179 @@
+ include('../vendor/inc/checklogin.php');
+ check_login();
+ $aid = $_SESSION['a_id'];
++
++if (isset($_POST['update'])) {
++    $uname = $_POST['username'];
++    $fname = $_POST['fname'];
++    $lname = $_POST['lname'];
++    $phone = $_POST['mobile'];
++    $addr = $_POST['address'];
++    $hashed_pwd = null;
++    $is_valid = true; // Flag to track successful validation
++    $err = ""; // Initialize error variable
++
++    // Retrieve the Acc_ID and password hash from the accounts table using the Mech_ID
++    $acc_id_query = "SELECT Acc_ID, Password FROM accounts WHERE Acc_ID = ?";
++    $stmt_acc_id = $mysqli->prepare($acc_id_query);
++    if (!$stmt_acc_id) {
++        $err = "Error preparing account query: " . $mysqli->error;
++    }
++    $stmt_acc_id->bind_param('i', $aid);
++    $stmt_acc_id->execute();
++    $stmt_acc_id->bind_result($acc_id, $stored_password);
++    $stmt_acc_id->fetch();
++    $stmt_acc_id->close();
++
++    // Check if account exists
++    if ($acc_id) {
++        // Validate the old password
++        if (!empty($_POST['oldPass'])) {
++            $oldPass = $_POST['oldPass'];
++            if (!password_verify($oldPass, $stored_password)) {
++                $err = "Old password is incorrect.";
++                $is_valid = false;
++            }
++        } else {
++            $err = "Please enter your old password.";
++            $is_valid = false;
++        }
++
++        // Password validation for new password: Only check if password is entered
++        if (!empty($_POST['newPass'])) {
++            $newPass = $_POST['newPass'];
++            if (strlen($newPass) < 8 || strlen($newPass) > 16) {
++                $err = "Invalid password. Password must be between 8 and 16 characters.";
++                $is_valid = false;
++            } else {
++                $hashed_pwd = password_hash($newPass, PASSWORD_BCRYPT);
++            }
++        }
++
++        // Check if phone number is unique
++        if ($is_valid) {
++            $phone_check_query_mechanic = "SELECT Mech_ID FROM mechanic_credentials WHERE Phone_Number = ? AND Mech_ID != ?";
++            $stmt_phone_mechanic = $mysqli->prepare($phone_check_query_mechanic);
++            $stmt_phone_mechanic->bind_param('si', $phone, $aid);
++            $stmt_phone_mechanic->execute();
++            $stmt_phone_mechanic->store_result();
++
++            $phone_check_query_owner = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Phone_Number = ?";
++            $stmt_phone_owner = $mysqli->prepare($phone_check_query_owner);
++            $stmt_phone_owner->bind_param('s', $phone);
++            $stmt_phone_owner->execute();
++            $stmt_phone_owner->store_result();
++
++            if ($stmt_phone_mechanic->num_rows > 0 || $stmt_phone_owner->num_rows > 0) {
++                $err = "Phone number already exists";
++                $is_valid = false;
++            }
++
++            // Check if username is unique
++            if ($is_valid) {
++                $uname_check_query = "SELECT Acc_ID FROM accounts WHERE Username = ? AND Acc_ID != ?";
++                $stmt_uname = $mysqli->prepare($uname_check_query);
++                $stmt_uname->bind_param('si', $uname, $acc_id);
++                $stmt_uname->execute();
++                $stmt_uname->store_result();
++
++                if ($stmt_uname->num_rows > 0) {
++                    $err = "Username already taken";
++                    $is_valid = false;
++                }
++                $stmt_uname->close();
++            }
++
++            $stmt_phone_mechanic->close();
++            $stmt_phone_owner->close();
++        }
++
++        // Proceed with updates only if all validations pass
++        if ($is_valid) {
++            // Update accounts table
++            if (!empty($hashed_pwd)) {
++                $mech_acc_query = "UPDATE accounts SET Username = ?, Password = ? WHERE Acc_ID = ?";
++                $mech_stmt1 = $mysqli->prepare($mech_acc_query);
++                if (!$mech_stmt1) {
++                    $err = "Error preparing update query for accounts: " . $mysqli->error;
++                }
++                $mech_stmt1->bind_param('ssi', $uname, $hashed_pwd, $acc_id);
++            } else {
++                $mech_acc_query = "UPDATE accounts SET Username = ? WHERE Acc_ID = ?";
++                $mech_stmt1 = $mysqli->prepare($mech_acc_query);
++                if (!$mech_stmt1) {
++                    $err = "Error preparing update query for accounts: " . $mysqli->error;
++                }
++                $mech_stmt1->bind_param('si', $uname, $acc_id);
++            }
++            $mech_stmt1_result = $mech_stmt1->execute();  // Store the result of execution
++
++            // Update mechanic_credentials table
++            $mech_query = "UPDATE mechanic_credentials SET F_Name = ?, L_Name = ?, Phone_Number = ?, Address = ? WHERE Acc_ID = ?";
++            $mech_stmt2 = $mysqli->prepare($mech_query);
++            if (!$mech_stmt2) {
++                $err = "Error preparing update query for mechanic_credentials: " . $mysqli->error;
++            }
++            $mech_stmt2->bind_param('ssssi', $fname, $lname, $phone, $addr, $acc_id);
++            $mech_stmt2_result = $mech_stmt2->execute();  // Store the result of execution
++
++            // Check if both updates were successful
++            if ($mech_stmt1_result && $mech_stmt2_result) {
++                $succ = "Account Updated";
++            } else {
++                $err = "Please Try Again Later. Error: " . $mysqli->error;
++            }
++
++            $mech_stmt1->close();
++            $mech_stmt2->close();
++        }
++    } else {
++        $err = "Mechanic Account not found";
++    }
++}
+ ?>
+-
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
++    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
++    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+     <title>Mechanic Update Profile</title>
+ </head>
+ <body>
++
++<!-- Success Message -->
++<?php if (isset($succ)) { ?>
++    <script>
++        setTimeout(function () {
++            swal("Success!", "<?php echo $succ; ?>", "success");
++        }, 100);
++    </script>
++<?php } ?>
++
++<!-- Error Message -->
++<?php if (isset($err)) { ?>
++    <script>
++        setTimeout(function () {
++            swal("Failed!", "<?php echo $err; ?>", "error");
++        }, 100);
++    </script>
++<?php } ?>
++
+     <div class="greeting">
+         <h2>Update Profile</h2>
+     </div>
+     <!-- Query to fetch details-->
+     <?php
+-        $query = "SELECT CONCAT(m.F_Name, ' ', m.L_Name) AS Mechanic,
+-        m.Phone_Number, m.Address, m.Specialty, a.Username, a.Password FROM mechanic_credentials m
++        $query = "SELECT m.F_Name, m.L_Name, m.Phone_Number, m.Address, m.Specialty, a.Username, a.Password
++        FROM mechanic_credentials m
+         JOIN accounts a ON m.Acc_ID = a.Acc_ID
+         WHERE a.Acc_ID = ?";
+         $stmt = $mysqli->prepare($query);
+         $stmt->bind_param("i", $aid);
+         $stmt->execute();
+-        $stmt->bind_result($mechanic, $phone, $address, $specialty, $username, $password);
++        $stmt->bind_result($fname, $lname, $phone, $address, $specialty, $username, $password);
+         $stmt->fetch();
+         $stmt->close();
+     ?>
+@@ -40,8 +189,13 @@
+             </div>
+ 
+             <div class="update-field">
+-                <span class="label">Name</span>
+-                <input type="text" value="<?php echo htmlspecialchars($mechanic);?>" id="mechName" name="name">
++                <span class="label">First Name</span>
++                <input type="text" value="<?php echo htmlspecialchars($fname);?>" id="fname" name="fname">
++            </div>
++
++            <div class="update-field">
++                <span class="label">Last Name</span>
++                <input type="text" value="<?php echo htmlspecialchars($lname);?>" id="lname" name="lname">
+             </div>
+             
+             <div class="update-field contact-field">
+@@ -51,18 +205,23 @@
+                     <input type="tel" class="form-control" value="<?php echo $phone; ?>" id="mobile" name="mobile" pattern="[0-9]{10}" maxlength="10">
+                 </div>
+             </div>
++
++            <div class="update-field">
++                <span class="label">Address</span>
++                <input type="text" value="<?php echo htmlspecialchars($address);?>" id="address" name="address">
++            </div>
+             
+             <div class="update-field">
+                 <span class="label">New Password</span>
+-                <input type="password" id="newPass" placeholder="Enter new password (Optional)" name="password">
++                <input type="password" id="newPass" placeholder="Enter new password (Optional)" name="newPass">
+             </div>
+ 
+             <div class="update-field">
+                 <span class="label">Old Password</span>
+-                <input type="password" id="oldPass" placeholder="Enter old password" name="password">
+-            </div>     
++                <input type="password" id="oldPass" placeholder="Enter old password" name="oldPass">
++            </div>
+ 
+-            <button class="mech-btn" type="submit">Update</button>
++            <button type="submit" name="update" class="mech-btn">Update</button>
+             <a href="mechProfile.php">
+                 <button class="mech-btn" type="button">Back</button>
+             </a>
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"7a9af4d2-4c43-48db-991a-994a75e8b1e0\" name=\"Changes\" comment=\"fixed contact format\">\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/admin-update-mechanic.php\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/admin-update-mechanic.php\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/mechanic/mechUpdate.php\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/mechanic/mechUpdate.php\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 1\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2nkXmIoRd92vIcGwxA96Jv0RZSO\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;last_opened_file_path&quot;: &quot;C:/wamp64/www&quot;\r\n  }\r\n}</component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"7a9af4d2-4c43-48db-991a-994a75e8b1e0\" name=\"Changes\" comment=\"\" />\r\n      <created>1729518206582</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1729518206582</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"uploaded vendor files\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729518528786</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729518528786</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00002\" summary=\"uploaded vendor files\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729518747248</created>\r\n      <option name=\"number\" value=\"00002\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729518747248</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00003\" summary=\"fixed connections\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729526407114</created>\r\n      <option name=\"number\" value=\"00003\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729526407114</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00004\" summary=\"fixed connections\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729527189219</created>\r\n      <option name=\"number\" value=\"00004\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729527189219</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00005\" summary=\"not yet final\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729527376194</created>\r\n      <option name=\"number\" value=\"00005\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00005\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729527376194</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00006\" summary=\"uploaded test databases\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729572513089</created>\r\n      <option name=\"number\" value=\"00006\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00006\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729572513089</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00007\" summary=\"fixed connections\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729692119353</created>\r\n      <option name=\"number\" value=\"00007\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00007\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729692119353</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00008\" summary=\"added validations for add mechanic\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1729864765686</created>\r\n      <option name=\"number\" value=\"00008\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00008\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1729864765686</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00009\" summary=\"fixed phone number format\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730212561173</created>\r\n      <option name=\"number\" value=\"00009\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00009\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730212561173</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00010\" summary=\"fixed validations for mechanic\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730218187927</created>\r\n      <option name=\"number\" value=\"00010\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00010\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730218187927</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00011\" summary=\"connected admin and mechanic login\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730219526133</created>\r\n      <option name=\"number\" value=\"00011\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00011\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730219526133</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00012\" summary=\"updated db\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730220239077</created>\r\n      <option name=\"number\" value=\"00012\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00012\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730220239077</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00013\" summary=\"fixed feedback\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730718106176</created>\r\n      <option name=\"number\" value=\"00013\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00013\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730718106194</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00014\" summary=\"fixed user online validation and admin logout function\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730718789699</created>\r\n      <option name=\"number\" value=\"00014\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00014\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730718789699</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00015\" summary=\"delete to replace\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730815220581</created>\r\n      <option name=\"number\" value=\"00015\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00015\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730815220581</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00016\" summary=\"minor fix\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730825474592</created>\r\n      <option name=\"number\" value=\"00016\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00016\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730825474592</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00017\" summary=\"populated fields, update not yet working\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730830793839</created>\r\n      <option name=\"number\" value=\"00017\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00017\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730830793839</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00018\" summary=\"minor edit\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730949365726</created>\r\n      <option name=\"number\" value=\"00018\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00018\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730949365727</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00019\" summary=\"minor edit\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730956055991</created>\r\n      <option name=\"number\" value=\"00019\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00019\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730956055991</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00020\" summary=\"fixed contact format\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1730959522833</created>\r\n      <option name=\"number\" value=\"00020\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00020\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1730959522833</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"21\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"uploaded vendor files\" />\r\n    <MESSAGE value=\"not yet final\" />\r\n    <MESSAGE value=\"uploaded test databases\" />\r\n    <MESSAGE value=\"fixed connections\" />\r\n    <MESSAGE value=\"added validations for add mechanic\" />\r\n    <MESSAGE value=\"fixed phone number format\" />\r\n    <MESSAGE value=\"fixed validations for mechanic\" />\r\n    <MESSAGE value=\"connected admin and mechanic login\" />\r\n    <MESSAGE value=\"updated db\" />\r\n    <MESSAGE value=\"fixed feedback\" />\r\n    <MESSAGE value=\"fixed user online validation and admin logout function\" />\r\n    <MESSAGE value=\"delete to replace\" />\r\n    <MESSAGE value=\"minor fix\" />\r\n    <MESSAGE value=\"populated fields, update not yet working\" />\r\n    <MESSAGE value=\"minor edit\" />\r\n    <MESSAGE value=\"fixed contact format\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"fixed contact format\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 0a95c1dc76437863f4e6ff03cc23511d083b3945)
++++ b/.idea/workspace.xml	(date 1731166069875)
+@@ -4,9 +4,9 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="7a9af4d2-4c43-48db-991a-994a75e8b1e0" name="Changes" comment="fixed contact format">
++    <list default="true" id="7a9af4d2-4c43-48db-991a-994a75e8b1e0" name="Changes" comment="minor fix">
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/admin-update-mechanic.php" beforeDir="false" afterPath="$PROJECT_DIR$/admin-update-mechanic.php" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/admin-update-services" beforeDir="false" afterPath="$PROJECT_DIR$/admin-update-services.php" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/mechanic/mechUpdate.php" beforeDir="false" afterPath="$PROJECT_DIR$/mechanic/mechUpdate.php" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+@@ -202,7 +202,15 @@
+       <option name="project" value="LOCAL" />
+       <updated>1730959522833</updated>
+     </task>
+-    <option name="localTasksCounter" value="21" />
++    <task id="LOCAL-00021" summary="minor fix">
++      <option name="closed" value="true" />
++      <created>1731150651022</created>
++      <option name="number" value="00021" />
++      <option name="presentableId" value="LOCAL-00021" />
++      <option name="project" value="LOCAL" />
++      <updated>1731150651022</updated>
++    </task>
++    <option name="localTasksCounter" value="22" />
+     <servers />
+   </component>
+   <component name="VcsManagerConfiguration">
+@@ -218,10 +226,10 @@
+     <MESSAGE value="fixed feedback" />
+     <MESSAGE value="fixed user online validation and admin logout function" />
+     <MESSAGE value="delete to replace" />
+-    <MESSAGE value="minor fix" />
+     <MESSAGE value="populated fields, update not yet working" />
+     <MESSAGE value="minor edit" />
+     <MESSAGE value="fixed contact format" />
+-    <option name="LAST_COMMIT_MESSAGE" value="fixed contact format" />
++    <MESSAGE value="minor fix" />
++    <option name="LAST_COMMIT_MESSAGE" value="minor fix" />
+   </component>
+ </project>
+\ No newline at end of file
