@@ -25,7 +25,7 @@ if (isset($_POST['update_mech'])) {
     $m_specialty = trim(preg_replace('/\s+/', ' ', $m_specialty));
     $m_uname = trim(preg_replace('/\s+/', ' ', $m_uname));
 
-    // Validate first/last name, specialty and address (only letters, period, hyphen, and spaces allowed)
+    // Validate first/last name, specialty, and address (only letters, period, hyphen, and spaces allowed)
     if (!preg_match("/^[a-zA-Z]+(?:[ .-][a-zA-Z]+)*$/", $m_fname)) {
         $err = "First name contains invalid characters.";
         $error = true;
@@ -47,12 +47,12 @@ if (isset($_POST['update_mech'])) {
     }
 
     // Get the Acc_ID from Mech_ID
-    $get_acc_id_query = "SELECT Acc_ID FROM mechanic_credentials WHERE Mech_ID = ?";
+    $get_acc_id_query = "SELECT Acc_ID, Pfp FROM mechanic_credentials WHERE Mech_ID = ?";
     $stmt_acc_id = $mysqli->prepare($get_acc_id_query);
     $stmt_acc_id->bind_param('i', $m_id);
     $stmt_acc_id->execute();
     $stmt_acc_id->store_result();
-    $stmt_acc_id->bind_result($acc_id);
+    $stmt_acc_id->bind_result($acc_id, $current_img);
     $stmt_acc_id->fetch();
 
     // Check if username is unique (excluding the current account)
@@ -125,10 +125,22 @@ if (isset($_POST['update_mech'])) {
         }
         $stmt->execute();
 
-        // Update mechanic credentials
-        $update_mechanic_query = "UPDATE mechanic_credentials SET F_Name = ?, L_Name = ?, Phone_Number = ?, Address = ?, Specialty = ? WHERE Mech_ID = ?";
-        $stmt = $mysqli->prepare($update_mechanic_query);
-        $stmt->bind_param('sssssi', $m_fname, $m_lname, $m_phone, $m_addr, $m_specialty, $m_id);
+        // Check if a new image is uploaded
+        if (isset($_FILES['u_photo']) && $_FILES['u_photo']['error'] == 0) {
+            $imgFile = $_FILES['u_photo']['tmp_name'];
+            $imgContent = file_get_contents($imgFile);
+
+            // Update mechanic profile picture if new image is uploaded
+            $update_mechanic_query = "UPDATE mechanic_credentials SET F_Name = ?, L_Name = ?, Phone_Number = ?, Address = ?, Specialty = ?, Pfp = ? WHERE Mech_ID = ?";
+            $stmt = $mysqli->prepare($update_mechanic_query);
+            $stmt->bind_param('ssssssi', $m_fname, $m_lname, $m_phone, $m_addr, $m_specialty, $imgContent, $m_id);
+        } else {
+            // Retain the old profile picture if no new image is uploaded
+            $update_mechanic_query = "UPDATE mechanic_credentials SET F_Name = ?, L_Name = ?, Phone_Number = ?, Address = ?, Specialty = ? WHERE Mech_ID = ?";
+            $stmt = $mysqli->prepare($update_mechanic_query);
+            $stmt->bind_param('sssssi', $m_fname, $m_lname, $m_phone, $m_addr, $m_specialty, $m_id);
+        }
+
         $stmt->execute();
         $succ = 'Mechanic information updated successfully!';
     }
@@ -188,7 +200,7 @@ if (isset($_POST['update_mech'])) {
                     $res = $stmt->get_result();
                     while ($row = $res->fetch_object()) {
                     ?>
-                    <form method="POST">
+                    <form method="POST" enctype="multipart/form-data">
                         <div class="form-group">
                             <label for="m_fname">First Name</label>
                             <input type="text" value="<?php echo $row->F_Name; ?>" required class="form-control" id="m_fname" name="m_fname">
@@ -229,6 +241,11 @@ if (isset($_POST['update_mech'])) {
                         <div class="form-group form-check">
                             <input type="checkbox" class="form-check-input" id="showPassword">
                             <label class="form-check-label" for="showPassword">Show Password</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="u_photo">Profile Picture</label>
+                            <input type="file" class="form-control" name="u_photo">
                         </div>
 
                         <div class="form-group">

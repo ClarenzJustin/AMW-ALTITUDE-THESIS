@@ -31,7 +31,7 @@ if (isset($_POST['add_mechanic'])) {
     $m_uname = trim(preg_replace('/\s+/', ' ', $m_uname));
 
     // Validate first/last name, specialty, and address (only letters, period, hyphen, and spaces allowed)
-    if (!preg_match("/^[a-zA-Z]+(?:[ .-][a-zA-Z]+)*$/", $m_fname)) {
+    if (!preg_match("/^[a-zA-Z]+(?:[ .-][a-zAZ]+)*$/", $m_fname)) {
         $err = "First name contains invalid characters";
         $error = true;
     }
@@ -103,8 +103,18 @@ if (isset($_POST['add_mechanic'])) {
         }
     }
 
-    // Hash password only if no errors
+    // Process file upload
     if (!$error) {
+        $imgContent = null;
+        if (isset($_FILES['pfp']) && $_FILES['pfp']['error'] == 0) {
+            $imgFile = $_FILES['pfp']['tmp_name'];
+            $imgContent = file_get_contents($imgFile);
+        } else {
+            // Use a default image if none is uploaded
+            $imgContent = file_get_contents('database/default-profile.png');
+        }
+
+        // Hash password only if no errors
         $m_pwd = password_hash($m_pwd, PASSWORD_DEFAULT);
 
         // Insert into accounts table
@@ -114,9 +124,9 @@ if (isset($_POST['add_mechanic'])) {
             $acc_id = $stmt->insert_id;
             $stmt->close();
 
-            // Insert into mechanic credentials table
-            $stmt = $mysqli->prepare("INSERT INTO mechanic_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Status, Address, Specialty) VALUES (?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param('issssss', $acc_id, $m_fname, $m_lname, $m_phone, $mechstatus, $m_addr, $m_specialty);
+            // Insert into mechanic credentials table with profile picture
+            $stmt = $mysqli->prepare("INSERT INTO mechanic_credentials (Acc_ID, F_Name, L_Name, Phone_Number, Status, Address, Specialty, Pfp) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param('isssssss', $acc_id, $m_fname, $m_lname, $m_phone, $mechstatus, $m_addr, $m_specialty, $imgContent);
 
             if ($stmt->execute()) {
                 $succ = "Mechanic added successfully";
@@ -158,7 +168,6 @@ if (isset($_POST['add_mechanic'])) {
                     </script>
                 <?php } ?>
 
-                <!-- Breadcrumbs-->
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="#">Mechanics</a></li>
                     <li class="breadcrumb-item active">Add Mechanic</li>
@@ -167,20 +176,17 @@ if (isset($_POST['add_mechanic'])) {
                 <div class="card">
                     <div class="card-header">Add Mechanic</div>
                     <div class="card-body">
-                        <!-- Add Mechanic Form -->
-                        <form method="POST">
+                        <form method="POST" enctype="multipart/form-data">
                             <div class="form-group">
                                 <label for="m_fname">First Name</label>
                                 <input type="text" required class="form-control" id="m_fname" name="m_fname"
-                                       value="<?php echo htmlspecialchars($m_fname ?? ''); ?>">
+                                       value="<?php echo htmlspecialchars($m_fname ?? ''); ?>" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="m_lname">Last Name</label>
                                 <input type="text" class="form-control" id="m_lname" name="m_lname"
-                                       value="<?php echo htmlspecialchars($m_lname ?? ''); ?>">
+                                             value="<?php echo htmlspecialchars($m_lname ?? ''); ?>" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="m_phone">Contact</label>
                                 <div class="input-group">
@@ -194,68 +200,62 @@ if (isset($_POST['add_mechanic'])) {
                                            required>
                                 </div>
                             </div>
-
                             <div class="form-group">
                                 <label for="m_addr">Address</label>
                                 <input type="text" class="form-control" id="m_addr" name="m_addr"
-                                       value="<?php echo htmlspecialchars($m_addr ?? ''); ?>">
+                                       value="<?php echo htmlspecialchars($m_addr ?? ''); ?>" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="m_specialty">Specialty</label>
                                 <input type="text" class="form-control" id="m_specialty" name="m_specialty"
-                                       value="<?php echo htmlspecialchars($m_specialty ?? ''); ?>">
+                                       value="<?php echo htmlspecialchars($m_specialty ?? ''); ?>" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="m_uname">Username</label>
                                 <input type="text" class="form-control" id="m_uname" name="m_uname"
                                        value="<?php echo htmlspecialchars($m_uname ?? ''); ?>" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="m_pwd">Password</label>
                                 <input type="password" class="form-control" name="m_pwd" id="m_pwd"
                                        value="<?php echo htmlspecialchars($m_pwd ?? ''); ?>" required>
                             </div>
-
                             <div class="form-group form-check">
                                 <input type="checkbox" class="form-check-input" id="showPassword">
                                 <label class="form-check-label" for="showPassword">Show Password</label>
                             </div>
-
-                        <div class="form-group">
-                            <label for="a_pwd">Admin Password</label>
-                            <input type="password" class="form-control" placeholder="Enter admin password to create mechanic account" name="a_pwd" id="a_pwd">
-                        </div>
-
-                        <div class="form-group form-check">
-                            <input type="checkbox" class="form-check-input" id="ashowPassword">
-                            <label class="form-check-label" for="ashowPassword">Show Password</label>
-                        </div>
-
-                            <button type="submit" name="add_mechanic" class="btn btn-success">Add Mechanic</button>
+                            <div class="form-group">
+                                <label for="pfp">Profile Picture</label>
+                                <input type="file" class="form-control" name="pfp">
+                            </div>
+                            <div class="form-group">
+                                <label for="a_pwd">Admin Password</label>
+                                <input type="password" class="form-control" placeholder="Enter admin password to create mechanic account" name="a_pwd" id="a_pwd">
+                            </div>
+                            <div class="form-group form-check">
+                                <input type="checkbox" class="form-check-input" id="ashowPassword">
+                                <label class="form-check-label" for="ashowPassword">Show Password</label>
+                            </div>
+                            <button type="submit" name="add_mechanic" class="btn btn-primary">Add Mechanic</button>
                         </form>
-                        <!-- End Form-->
+                         <!-- End Form-->
                     </div>
                 </div>
-              <hr>
-
-              <!-- Footer -->
-              <?php include("vendor/inc/footer.php");?>
-
-            </div>
-            <!-- /.content-wrapper -->
+            <hr>
+            <!-- Footer -->
+            <?php include("vendor/inc/footer.php");?>
         </div>
-        <!-- /#wrapper -->
+        <!-- /.content-wrapper -->
+    </div>
+    <!-- /#wrapper -->
 
-        <!-- Scroll to Top Button-->
-        <a class="scroll-to-top rounded" href="#page-top">
-          <i class="fas fa-angle-up"></i>
-        </a>
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
 
-        <!-- Logout Modal-->
-        <?php include('vendor/inc/logoutModal.php');?>
+    <!-- Logout Modal-->
+    <?php include('vendor/inc/logoutModal.php');?>
 
     <!-- JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>

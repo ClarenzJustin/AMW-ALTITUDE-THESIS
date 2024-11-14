@@ -80,6 +80,7 @@ if (isset($_GET['del'])) {
         exit();
     }
 }
+
 if (isset($_SESSION['success_message'])) {
     $success_message = $_SESSION['success_message'];
     unset($_SESSION['success_message']);
@@ -125,7 +126,6 @@ if (isset($_SESSION['error_message'])) {
         <?php include('vendor/inc/sidebar.php');?>
 
         <div id="content-wrapper">
-
             <div class="container-fluid">
 
                 <!-- Breadcrumbs-->
@@ -141,49 +141,45 @@ if (isset($_SESSION['error_message'])) {
                         <i class="fas fa-users"></i> Mechanics
                     </div>
                     <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-hover" id="dataTable" width="100%" cellspacing="0">
-                                <thead>
-                                    <tr>
-                                        <th>Name</th>
-                                        <th>Contact</th>
-                                        <th>Address</th>
-                                        <th>Specialty</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <?php
-                                $ret = "SELECT * FROM mechanic_credentials ORDER BY RAND() LIMIT 1000";
-                                $stmt = $mysqli->prepare($ret);
-                                $stmt->execute();
-                                $res = $stmt->get_result();
-                                $cnt = 1;
-                                while ($row = $res->fetch_object()) {
-                                ?>
-                                <tbody>
-                                    <tr>
-                                        <td><?php echo htmlspecialchars($row->F_Name); ?> <?php echo htmlspecialchars($row->L_Name); ?></td>
-                                        <td><?php
-                                            $phone = htmlspecialchars($row->Phone_Number);
-                                            echo '(+63) ' . htmlspecialchars(substr($phone, 0, 3)) . ' ' . htmlspecialchars(substr($phone, 3, 3)) . ' ' . htmlspecialchars(substr($phone, 6, 4));
-                                            ?>
-                                        </td>
-                                        <td><?php echo htmlspecialchars($row->Address); ?></td>
-                                        <td><?php echo htmlspecialchars($row->Specialty); ?></td>
-                                        <td>
-                                            <a href="admin-update-mechanic.php?u_id=<?php echo $row->Mech_ID; ?>" class="badge badge-success"><i class="fa fa-user-edit"></i> Update</a>
-                                            <a href="#" class="badge badge-danger" onclick="confirmDelete(<?php echo $row->Mech_ID; ?>, '<?php echo $row->F_Name . " " . $row->L_Name; ?>')"><i class="fa fa-trash"></i> Delete</a>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                                <?php $cnt = $cnt + 1; } ?>
-                            </table>
+                        <div class="row">
+                            <?php
+                            $ret = "SELECT *, CONCAT(F_Name, ' ', L_Name) AS mechName FROM mechanic_credentials";
+                            $stmt = $mysqli->prepare($ret);
+                            $stmt->execute();
+                            $res = $stmt->get_result();
+                            while ($row = $res->fetch_object()) {
+                                $mechID = $row->Mech_ID;
+                                $mechName = htmlspecialchars($row->mechName);
+                                $specialty = htmlspecialchars($row->Specialty);
+                                $phone = htmlspecialchars($row->Phone_Number);
+                                $address = htmlspecialchars($row->Address);
+                                $image_mime_type = 'image/jpeg';
+                                $base64_image = base64_encode($row->Pfp);
+                            ?>
+                            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100 text-center service-card">
+                                    <img id="Pfp_<?php echo $mechID; ?>"
+                                    src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
+                                    alt="<?php echo $mechName; ?>"
+                                    class="service-image card-img-top img-fluid" style="height: 150px; object-fit: cover;">
+                                     <div class="card-body">
+                                        <h5 class="card-title"><?php echo htmlspecialchars($row->F_Name . " " . $row->L_Name); ?></h5>
+                                        <p class="card-text"><?php echo htmlspecialchars($row->Specialty); ?></p>
+                                        <p class="card-text">(+63) <?php echo htmlspecialchars(substr($row->Phone_Number, 0, 3)) . ' ' . htmlspecialchars(substr($row->Phone_Number, 3, 3)) . ' ' . htmlspecialchars(substr($row->Phone_Number, 6, 4)); ?></p>
+                                        <p class="card-text"><?php echo htmlspecialchars($row->Address); ?></p>
+                                    </div>
+
+                                     <div class="card-footer">
+                                        <a href="admin-update-mechanic.php?u_id=<?php echo $row->Mech_ID; ?>" class="btn btn-success"><i class="fa fa-user-edit"></i> Update</a>
+                                        <a href="#" class="btn btn-danger" onclick="confirmDelete(<?php echo $row->Mech_ID; ?>, '<?php echo $row->F_Name . " " . $row->L_Name; ?>')"><i class="fa fa-trash"></i> Delete</a>
+                                     </div>
+                                </div>
+                            </div>
+                            <?php } ?>
                         </div>
                     </div>
-                    <div class="card-footer small text-muted"></div>
                 </div>
             </div>
-            <!-- /.container-fluid -->
 
             <!-- Sticky Footer -->
             <?php include("vendor/inc/footer.php");?>
