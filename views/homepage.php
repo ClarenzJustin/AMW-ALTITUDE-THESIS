@@ -139,45 +139,6 @@ if ($carOwnerResult->num_rows > 0) {
             </button>
         </div>
     </div>
-    <style>
-        .service-main-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .service-container {
-            flex: 1 1 calc(33% - 40px);
-            max-width: 30%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background-color: #f8f8f8;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-
-        .service-container:hover {
-            transform: scale(1.05);
-        }
-
-        .service-container img {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 10px;
-        }
-
-        .service-container span {
-            font-size: 1.2em;
-            font-weight: bold;
-        }
-    </style>
 
     
     <div id="allServ" class="tab-content">
