@@ -10,6 +10,7 @@ if (isset($_POST['update_service'])) {
     $service_desc = $_POST['service_desc'];
     $service_fee = $_POST['service_fee'];
     $home_service = isset($_POST['service_type']) && in_array('Home Service', $_POST['service_type']) ? 1 : 0;
+    $maintenance_type = isset($_POST['maintenance_type']) ? $_POST['maintenance_type'] : null;
     $error = false;
 
     // Remove leading/trailing spaces and extra spaces
@@ -29,14 +30,14 @@ if (isset($_POST['update_service'])) {
             $imgContent = file_get_contents($imgFile);
 
             // Update query including the new image data
-            $query = "UPDATE car_services SET Service_Desc = ?, Service_Fee = ?, Home_Service = ?, Service_Icon = ? WHERE Service_ID = ?";
+            $query = "UPDATE car_services SET Service_Desc = ?, Service_Fee = ?, Maintenance_Type = ?, Home_Service = ?, Service_Icon = ? WHERE Service_ID = ?";
             $stmt = $mysqli->prepare($query);
-            $stmt->bind_param('ssisi', $service_desc, $service_fee, $home_service, $imgContent, $s_id);
+            $stmt->bind_param('sssisi', $service_desc, $service_fee, $maintenance_type, $home_service, $imgContent, $s_id);
         } else {
             // Retain existing Service_Icon if no new file is uploaded
-            $query = "UPDATE car_services SET Service_Desc = ?, Service_Fee = ?, Home_Service = ? WHERE Service_ID = ?";
+            $query = "UPDATE car_services SET Service_Desc = ?, Service_Fee = ?, Maintenance_Type = ?, Home_Service = ? WHERE Service_ID = ?";
             $stmt = $mysqli->prepare($query);
-            $stmt->bind_param('ssii', $service_desc, $service_fee, $home_service, $s_id);
+            $stmt->bind_param('sssii', $service_desc, $service_fee, $maintenance_type, $home_service, $s_id);
         }
 
         if ($stmt->execute()) {
@@ -117,6 +118,20 @@ if (isset($_POST['update_service'])) {
                         <label class="form-check-label" for="home_service">Home Service</label>
                     </div>
                 </div>
+
+               <div class="form-group">
+                   <label for="maintenance_type">Select Maintenance Type</label>
+                   <select class="form-control" id="maintenance_type" name="maintenance_type" required>
+                       <option value="" disabled>Select Maintenance Type</option>
+                       <option value="Preventive Maintenance" <?php echo ($row->Maintenance_Type == "Preventive Maintenance") ? 'selected' : ''; ?>>Preventive Maintenance</option>
+                       <option value="Corrective Maintenance" <?php echo ($row->Maintenance_Type == "Corrective Maintenance") ? 'selected' : ''; ?>>Corrective Maintenance</option>
+                       <option value="Condition-Based Maintenance" <?php echo ($row->Maintenance_Type == "Condition-Based Maintenance") ? 'selected' : ''; ?>>Condition-Based Maintenance</option>
+                       <option value="Scheduled Maintenance" <?php echo ($row->Maintenance_Type == "Scheduled Maintenance") ? 'selected' : ''; ?>>Scheduled Maintenance</option>
+                       <option value="Emergency Maintenance" <?php echo ($row->Maintenance_Type == "Emergency Maintenance") ? 'selected' : ''; ?>>Emergency Maintenance</option>
+                       <option value="Predictive Maintenance" <?php echo ($row->Maintenance_Type == "Predictive Maintenance") ? 'selected' : ''; ?>>Predictive Maintenance</option>
+                   </select>
+               </div>
+
 
                 <div class="form-group">
                     <label for="u_photo">Upload Icon</label>
