@@ -109,13 +109,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
     <img src="../assets/images/Logo2.png" alt="Logo2">
 </div>
 <div class="container">
-    <h2 class="form-heading">Car Estimation</h2>
-    <p class="form-subheading">Estimation covers repair costs, parts, and labor.</p>
+    <h2 class="form-heading">Quick Inquiries</h2>
+    <p class="form-subheading">Get a price estimate for your car's issues—ask Autobarts for quick answers and service details.</p>
+    <p class="form-subheading">Please be noted that prices provided by Autobarts may vary based on additional issues identified in your car.</p>
+    
+
 
     <!-- Initial Buttons -->
     <div id="initialButtons" class="text-center">
-        <button class="btn btn-primary" onclick="showRequestForm()">Request Estimations</button>
-        <button class="btn btn-secondary" onclick="showMyEstimations()">My Estimations</button>
+        <button class="btn btn-primary" onclick="showRequestForm()">Ask Inquiries</button>
+        <button class="btn btn-secondary" onclick="showMyEstimations()">My Inquiries</button>
     </div>
 
     <!-- Request Estimation Form -->
@@ -169,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
 
     <!-- My Estimations Form -->
     <div id="myEstimations" style="display: none;">
-        <h3>Your Estimations</h3>
+        <h3>Your Inquiries</h3>
         <div id="estimationList">
             <?php
             // Fetch and display the user's estimations
@@ -224,9 +227,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
         <img src="../assets/images/calculator.png" alt="Estimation">
         <span>Estimation</span>
     </button>
-    <button class="home-footer-button" onclick="location.href='carList.php'">
-            <img src="../assets/images/car-register.png" alt="Car Register">
-            <span>Your Vehicles</span>
+    <button class="home-footer-button" onclick="location.href='carRegister.php'">
+        <img src="../assets/images/car-register.png" alt="Car Register">
+        <span>Vehicle</span>
     </button>
     <button class="home-footer-button" onclick="location.href='profile_form.php'">
         <img src="../assets/images/user-profile.png" alt="Profile">
