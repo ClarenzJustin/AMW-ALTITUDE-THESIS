@@ -127,7 +127,71 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop Appointment Services</title>
     <link rel="stylesheet" href="../assets/css/service.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
 </head>
+<style>
+        .toggle-group .toggle-on {
+            background-color: #28a745 !important;
+            color: white !important;
+        }
+        .toggle-group .toggle-off {
+            background-color: #0d6efd !important;
+            color: white !important;
+        }
+        .slider-toggle {
+            position: relative;
+            display: inline-block;
+            width: 54px;
+            height: 30.6px;
+        }
+        .slider-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: grey;
+            transition: .4s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "NO";
+            height: 23.4px;
+            width: 23.4px;
+            left: 3.6px;
+            bottom: 3.6px;
+            background-color: white;
+            color: black;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 23.4px;
+            transition: .4s;
+        }
+        input:checked + .slider {
+            background-color: #0052cc;
+        }
+        input:checked + .slider:before {
+            transform: translateX(23.4px);
+            content: "YES";
+        }
+        .slider.round {
+            border-radius: 34px;
+        }
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+    </style>
 <body class="service-body">
     <div class="service-popup-container" id="servicePopup">
         <h2 class="popup-title">Shop Appointment</h2>
@@ -171,11 +235,59 @@ try {
     echo "<option value='17:00'>5:00 PM</option>";
     ?>
 </select>
+<div class="d-flex align-items-center mb-3">
+            <label class="me-2 form-label">Do you want to add more services?</label>
+            <label class="slider-toggle">
+                <input type="checkbox" id="addMoreServices" onchange="toggleAdditionalServices()">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <div id="additionalServicesPopup" class="service-popup-container" style="display: none;">
+    <h3 class="popup-title">Additional Services</h3>
+    <table id="servicesTable" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Price</th>
+                <th>Select</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($services as $service): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($service['Service_Desc']); ?></td>
+                    <td>₱<?php echo htmlspecialchars($service['Service_Fee']); ?></td>
+                    <td><input type="checkbox" name="services[]" value="<?php echo htmlspecialchars($service['Service_Desc']); ?>"></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <button class="btn btn-secondary mt-2" onclick="closeAdditionalServicesPopup()">Close</button>
+</div>
 
 
         <button class="popup-submit-button" onclick="submitAppointment()">Submit</button>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <script src="../assets/js/service.js"></script>
+    <script>
+        function toggleAdditionalServices() {
+            const checkbox = document.getElementById('addMoreServices');
+            const additionalServicesPopup = document.getElementById('additionalServicesPopup');
+
+            if (checkbox.checked) {
+                additionalServicesPopup.style.display = 'block';
+            } else {
+                additionalServicesPopup.style.display = 'none';
+            }
+        }
+
+        function closeAdditionalServicesPopup() {
+            document.getElementById('additionalServicesPopup').style.display = 'none';
+            document.getElementById('addMoreServices').checked = false;
+        }
+    </script>
 </body>
 </html>
