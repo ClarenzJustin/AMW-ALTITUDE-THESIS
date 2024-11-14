@@ -78,68 +78,106 @@ if ($carOwnerResult->num_rows > 0) {
     </div>
     
     <div id="home" class="tab-content active">
-    <div class="service-main-content">
-        <h2>Maintenances by Autobarts</h2>
-        <div class="service-container" id="serviceList">
-            <button class="#" onclick="location.href='Preventive.php'">
-                <img src="../assets/images/Preventive.png" alt="Preventive">
-                <span>Preventive Maintenance</span>
-            </button>
-        </div>
-        <div class="service-container" id="serviceList">
-            <button class="#" onclick="location.href='Corrective.php'">
-                <img src="../assets/images/Corrective.png" alt="Corrective">
-                <span>Corrective Maintenance</span>
-            </button>
-        </div>
-        <div class="service-container" id="serviceList">
-            <button class="#" onclick="location.href='conBased.php'">
-                <img src="../assets/images/Condition-Based.png" alt="ConditionBased">
-                <span>Condition-Based Maintenance</span>
-            </button>
-        </div>
-        <div class="service-container" id="serviceList">
-            <button class="#" onclick="location.href='Scheduled.php'">
-                <img src="../assets/images/Scheduled.png" alt="Scheduled">
-                <span>Scheduled Maintenance</span>
-            </button>
-        </div>
-        <div class="service-container" id="serviceList">
-            <button class="#" onclick="location.href='Emergency.php'">
-                <img src="../assets/images/Emergency.png" alt="Emergency">
-                <span>Emergency Maintenance</span>
-            </button>
-        </div>
-        <div class="service-container" id="serviceList">
-            <button class="#" onclick="location.href='Predictive.php'">
-                <img src="../assets/images/Predictive.png" alt="Predictive">
-                <span>Predictive Maintenance</span>
-            </button>
+        <div class="service-main-content">
+            <div class="service-container">
+                <button class="#" onclick="location.href='Preventive.php'">
+                    <img src="../assets/images/Preventive.png" alt="Preventive">
+                    <span>Preventive Maintenance</span>
+                </button>
+            </div>
+            <div class="service-container">
+                <button class="#" onclick="location.href='Corrective.php'">
+                    <img src="../assets/images/Corrective.png" alt="Corrective">
+                    <span>Corrective Maintenance</span>
+                </button>
+            </div>
+            <div class="service-container">
+                <button class="#" onclick="location.href='conBased.php'">
+                    <img src="../assets/images/Condition-Based.png" alt="Condition-Based">
+                    <span>Condition-Based Maintenance</span>
+                </button>
+            </div>
+            <div class="service-container">
+                <button class="#" onclick="location.href='Scheduled.php'">
+                    <img src="../assets/images/Scheduled.png" alt="Scheduled">
+                    <span>Scheduled Maintenance</span>
+                </button>
+            </div>
+            <div class="service-container">
+                <button class="#" onclick="location.href='Emergency.php'">
+                    <img src="../assets/images/Emergency.png" alt="Emergency">
+                    <span>Emergency Maintenance</span>
+                </button>
+            </div>
+            <div class="service-container">
+                <button class="#" onclick="location.href='Predictive.php'">
+                    <img src="../assets/images/Predictive.png" alt="Predictive">
+                    <span>Predictive Maintenance</span>
+                </button>
+            </div>
         </div>
         <div class="home-footer">
-        <button class="home-footer-button" onclick="location.href='homepage.php'">
-            <img src="../assets/images/home.png" alt="Home">
-            <span>Home</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-            <img src="../assets/images/user-appoint.png" alt="Appointments">
-            <span>Appointments</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='estimates.php'">
-            <img src="../assets/images/calculator.png" alt="Estimation">
-            <span>Estimation</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='carList.php'">
-            <img src="../assets/images/car-register.png" alt="Car Register">
-            <span>Your Vehicles</span>
-        </button>
-        <button class="home-footer-button" onclick="location.href='profile_form.php'">
-            <img src="../assets/images/user-profile.png" alt="Profile">
-            <span>Profile</span>
-        </button>
+            <button class="home-footer-button" onclick="location.href='homepage.php'">
+                <img src="../assets/images/home.png" alt="Home">
+                <span>Home</span>
+            </button>
+            <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+                <img src="../assets/images/user-appoint.png" alt="Appointments">
+                <span>Appointments</span>
+            </button>
+            <button class="home-footer-button" onclick="location.href='estimates.php'">
+                <img src="../assets/images/calculator.png" alt="Estimation">
+                <span>Estimation</span>
+            </button>
+            <button class="home-footer-button" onclick="location.href='carList.php'">
+                <img src="../assets/images/car-register.png" alt="Car Register">
+                <span>Your Vehicles</span>
+            </button>
+            <button class="home-footer-button" onclick="location.href='profile_form.php'">
+                <img src="../assets/images/user-profile.png" alt="Profile">
+                <span>Profile</span>
+            </button>
+        </div>
     </div>
-    </div>
-    </div>
+    <style>
+        .service-main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .service-container {
+            flex: 1 1 calc(33% - 40px);
+            max-width: 30%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-container:hover {
+            transform: scale(1.05);
+        }
+
+        .service-container img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .service-container span {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
 
     
     <div id="allServ" class="tab-content">
