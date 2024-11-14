@@ -218,27 +218,27 @@ try {
     </div>
 
     <div class="home-footer">
-    <button class="home-footer-button" onclick="location.href='homepage.php'">
-        <img src="../assets/images/home.png" alt="Home">
-        <span>Home</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-        <img src="../assets/images/user-appoint.png" alt="Appointments">
-        <span>Appointments</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='estimates.php'">
-        <img src="../assets/images/calculator.png" alt="Estimation">
-        <span>Estimation</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='carList.php'">
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='estimates.php'">
+            <img src="../assets/images/calculator.png" alt="Estimation">
+            <span>Estimation</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carList.php'">
             <img src="../assets/images/car-register.png" alt="Car Register">
             <span>Your Vehicles</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='profile_form.php'">
-        <img src="../assets/images/user-profile.png" alt="Profile">
-        <span>Profile</span>
-    </button>
-</div>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
     <script>
         function openTab(event, tabId) {
             document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
@@ -247,7 +247,6 @@ try {
             event.currentTarget.classList.add('active');
             document.getElementById(tabId).classList.add('active');
         }
-    </script>
     </script>
 </body>
 </html>
