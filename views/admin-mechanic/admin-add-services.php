@@ -5,7 +5,6 @@
   check_login();
   $aid = $_SESSION['a_id'];
 
-  // Add Service
   if (isset($_POST['add_service'])) {
       $service_desc = $_POST['service_desc'];
       $service_fee = $_POST['service_fee'];
@@ -21,8 +20,8 @@
           $error = true;
       }
 
-      // Check if Home Service checkbox is checked
-      $home_service = isset($_POST['service_type']) && in_array('Home Service', $_POST['service_type']) ? 1 : 0;
+      $maintenance_type = isset($_POST['maintenance_type']) ? $_POST['maintenance_type'] : null;
+      $home_service = isset($_POST['service_type']) ? 1 : 0;
 
       // Check if Service Description is unique
       if (!$error) {
@@ -49,14 +48,15 @@
               $imgContent = file_get_contents('database/bartsLogo.png');
           }
 
-          // Insert service with icon and home service availability value into the database
-          $query = "INSERT INTO car_services (Service_Desc, Service_Fee, Service_Icon, Home_Service, Status) VALUES(?, ?, ?, ?, ?)";
+          // Insert service with icon, maintenance type, and home service availability value into the database
+          $query = "INSERT INTO car_services (Service_Desc, Service_Fee, Maintenance_Type, Home_Service, Service_Icon, Status)
+                    VALUES(?, ?, ?, ?, ?, ?)";
           $stmt = $mysqli->prepare($query);
-          $stmt->bind_param('sssii', $service_desc, $service_fee, $imgContent, $home_service, $service_status);
+          $stmt->bind_param('sssisi', $service_desc, $service_fee, $maintenance_type, $home_service, $imgContent, $service_status);
 
           if ($stmt->execute()) {
               $succ = "Service Added";
-              $service_desc = $service_fee = $imgContent = $home_service = '';
+              $service_desc = $service_fee = $maintenance_type = $imgContent = $home_service = '';
           } else {
               $err = "Please Try Again Later";
           }
@@ -127,29 +127,24 @@
               </div>
 
               <div class="form-group">
-                <label for="service_type">Check if Service is available for Home Service</label>
-                <div class="form-check form-switch">
-                    <input type="checkbox" class="form-check-input" id="home_service" name="service_type[]" value="Home Service" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="home_service">Home Service</label>
-                </div>
+                  <label for="service_type">Check if Service is available for Home Service</label>
+                  <div class="form-check form-switch">
+                      <input type="checkbox" class="form-check-input" id="home_service" name="service_type[]" value="Home Service" style="transform: scale(1.5);">
+                      <label class="form-check-label" for="home_service">Home Service</label>
+                  </div>
               </div>
 
               <div class="form-group">
-                <label for="service_type">Check the type of Maintenance</label>
-                <div class="form-check form-switch">
-                    <input type="checkbox" class="form-check-input" id="preventive_maintenance" name="maintenance_type[]" value="Preventive Maintenance" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="preventive_maintenance">Preventive Maintenance</label>
-                    <input type="checkbox" class="form-check-input" id="corrective_maintenance" name="maintenance_type[]" value="Corrective Maintenance" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="corrective_maintenance">Corrective Maintenance</label>
-                    <input type="checkbox" class="form-check-input" id="conBased_maintenance" name="maintenance_type[]" value="conBased Maintenance" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="conBased_maintenance">Condition-Based Maintenance</label>
-                    <input type="checkbox" class="form-check-input" id="scheduled_maintenance" name="maintenance_type[]" value="Scheduled Maintenance" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="scheduled_maintenance">Scheduled Maintenance</label>
-                    <input type="checkbox" class="form-check-input" id="emergency_maintenance" name="maintenance_type[]" value="Emergency Maintenance" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="emergency_maintenance">Emergency Maintenance</label>
-                    <input type="checkbox" class="form-check-input" id="predictive_maintenance" name="maintenance_type[]" value="Preventive Maintenance" style="transform: scale(1.5);">
-                    <label class="form-check-label" for="preventive_maintenance">Preventive Maintenance</label>
-                </div>
+                <label for="maintenance_type">Select Maintenance Type</label>
+                <select class="form-control" id="maintenance_type" name="maintenance_type" required>
+                  <option value="" disabled selected>Select Maintenance Type</option>
+                  <option value="Preventive Maintenance">Preventive Maintenance</option>
+                  <option value="Corrective Maintenance">Corrective Maintenance</option>
+                  <option value="Condition-Based Maintenance">Condition-Based Maintenance</option>
+                  <option value="Scheduled Maintenance">Scheduled Maintenance</option>
+                  <option value="Emergency Maintenance">Emergency Maintenance</option>
+                  <option value="Predictive Maintenance">Predictive Maintenance</option>
+                </select>
               </div>
 
               <div class="form-group">
