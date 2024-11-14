@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submitEstimation'])) {
 
     <!-- Initial Buttons -->
     <div id="initialButtons" class="text-center">
-        <button class="btn btn-primary" onclick="showRequestForm()">Ask Inquiries</button>
+        <button class="btn btn-primary" onclick="showRequestForm()">Make an Inquiry</button>
         <button class="btn btn-secondary" onclick="showMyEstimations()">My Inquiries</button>
     </div>
 
