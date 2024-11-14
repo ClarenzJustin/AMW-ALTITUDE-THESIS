@@ -74,42 +74,42 @@ if ($carOwnerResult->num_rows > 0) {
     </div>
 
     <div class="service-main-content">
-        <h2>Services by Autobarts</h2>
-        <!-- Search bar -->
-        <div class="service-search-container">
-            <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for services...">
-        </div>
-        
+        <h2>Maintenances by Autobarts</h2>
         <div class="service-container" id="serviceList">
-            <?php
-                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services WHERE Status = 1";
-                $result = mysqli_query($conn, $query);
-
-                if ($result && mysqli_num_rows($result) > 0) {
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        $serviceID = htmlspecialchars($row['Service_ID']);
-                        $serviceDesc = htmlspecialchars($row['Service_Desc']);
-                        $serviceFee = htmlspecialchars($row['Service_Fee']);
-                        $serviceIcon = ($row['Service_Icon']);
-                        $isHomeServ = ($row['Home_Service']);
-                        $finfo = new finfo(FILEINFO_MIME_TYPE);
-                        $image_mime_type = $finfo->buffer($serviceIcon);
-                        $base64_image = base64_encode($serviceIcon);
-                        ?>
-                    <div class="service-card" data-description="<?php echo strtolower($serviceDesc); ?>" onclick="openPopup('<?php echo $serviceID; ?>', <?php echo $isHomeServ; ?>)">
-                        <img id="service_icon_<?php echo $serviceID; ?>"
-                             src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
-                             alt="<?php echo $serviceDesc; ?>"
-                             class="service-image">
-                        <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
-                        <p class="service-price">₱<?php echo $serviceFee; ?></p>
-                    </div>
-                    <?php
-                }
-            } else {
-                echo "<p>No services available.</p>";
-            }
-            ?>
+            <button class="#" onclick="location.href='Preventive.php'">
+                <img src="../assets/images/Preventive.png" alt="Preventive">
+                <span>Preventive Maintenance</span>
+            </button>
+        </div>
+        <div class="service-container" id="serviceList">
+            <button class="#" onclick="location.href='Corrective.php'">
+                <img src="../assets/images/Corrective.png" alt="Corrective">
+                <span>Corrective Maintenance</span>
+            </button>
+        </div>
+        <div class="service-container" id="serviceList">
+            <button class="#" onclick="location.href='conBased.php'">
+                <img src="../assets/images/Condition-Based.png" alt="ConditionBased">
+                <span>Condition-Based Maintenance</span>
+            </button>
+        </div>
+        <div class="service-container" id="serviceList">
+            <button class="#" onclick="location.href='Scheduled.php'">
+                <img src="../assets/images/Scheduled.png" alt="Scheduled">
+                <span>Scheduled Maintenance</span>
+            </button>
+        </div>
+        <div class="service-container" id="serviceList">
+            <<button class="#" onclick="location.href='Emergency.php'">
+                <img src="../assets/images/Emergency.png" alt="Emergency">
+                <span>Emergency Maintenance</span>
+            </button>
+        </div>
+        <div class="service-container" id="serviceList">
+            <button class="#" onclick="location.href='Predictive.php'">
+                <img src="../assets/images/Predictive.png" alt="Predictive">
+                <span>Predictive Maintenance</span>
+            </button>
         </div>
     </div>
 
@@ -136,9 +136,9 @@ if ($carOwnerResult->num_rows > 0) {
         <img src="../assets/images/calculator.png" alt="Estimation">
         <span>Estimation</span>
     </button>
-    <button class="home-footer-button" onclick="location.href='carList.php'">
-            <img src="../assets/images/car-register.png" alt="Car Register">
-            <span>Your Vehicles</span>
+    <button class="home-footer-button" onclick="location.href='carRegister.php'">
+        <img src="../assets/images/car-register.png" alt="Car Register">
+        <span>Vehicle</span>
     </button>
     <button class="home-footer-button" onclick="location.href='profile_form.php'">
         <img src="../assets/images/user-profile.png" alt="Profile">
