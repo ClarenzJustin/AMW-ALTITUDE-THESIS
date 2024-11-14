@@ -179,8 +179,8 @@
             <div class="error-message" id="userNameError">Invalid username! </div>
 
             <h6> Phone Number </h6>
-            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10"
-                required>
+            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" pattern="[0-9]{11}" maxlength="11" required>
+
 
             <h6> Password </h6>
             <input type="password" id="password" name="password" placeholder="Password" required>

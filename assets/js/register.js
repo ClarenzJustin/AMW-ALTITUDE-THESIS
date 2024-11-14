@@ -13,4 +13,4 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('popup').style.display = 'none';
         window.location.href = '../index.php';
     });
-});
+}); 
