@@ -80,7 +80,7 @@ if ($carOwnerResult->num_rows > 0) {
             <?php
                 $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service 
                           FROM car_services 
-                          WHERE Status = 1 AND maintenance_type = 1";
+                          WHERE Status = 1 AND maintenance_type = 'Preventive Maintenance'";
                 $result = mysqli_query($conn, $query);
 
                 if ($result && mysqli_num_rows($result) > 0) {

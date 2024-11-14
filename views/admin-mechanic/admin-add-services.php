@@ -141,8 +141,6 @@
                   <option value="Preventive Maintenance">Preventive Maintenance</option>
                   <option value="Corrective Maintenance">Corrective Maintenance</option>
                   <option value="Condition-Based Maintenance">Condition-Based Maintenance</option>
-                  <option value="Scheduled Maintenance">Scheduled Maintenance</option>
-                  <option value="Emergency Maintenance">Emergency Maintenance</option>
                   <option value="Predictive Maintenance">Predictive Maintenance</option>
                 </select>
               </div>
