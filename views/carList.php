@@ -26,59 +26,63 @@ $carResult = $carStmt->get_result();
         <h1>My Registered Cars</h1>
     </div>
     <div class="car-list-container">
-        <table class = "car-list-table">
+        <table class="car-list-table">
             <thead>
                 <tr>
-                <th>Brand</th>
-                <th>Model</th>
-                <th>Year</th>
-                <th>Plate Number</th>
-                <th>Fuel Type</th>
-            </tr>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Year</th>
+                    <th>Plate Number</th>
+                    <th>Fuel Type</th>
+                    <th>Actions</th>
+                </tr>
             </thead>
             <tbody>
                <?php
-            if ($carResult->num_rows > 0) {
-                while ($carRow = $carResult->fetch_assoc()) {
-                    echo "<tr>
-                            <td>" . htmlspecialchars($carRow['Brand']) . "</td>
-                            <td>" . htmlspecialchars($carRow['Model']) . "</td>
-                            <td>" . htmlspecialchars($carRow['Year']) . "</td>
-                            <td>" . htmlspecialchars($carRow['Plate_Num']) . "</td>
-                            <td>" . htmlspecialchars($carRow['Fuel_Type']) . "</td>
-                          </tr>";
-                }
-            } else {
-                echo "<tr><td colspan='6'>No registered cars found.</td></tr>";
-            }
-            ?> 
+               if ($carResult->num_rows > 0) {
+                   while ($carRow = $carResult->fetch_assoc()) {
+                       echo "<tr>
+                               <td>" . htmlspecialchars($carRow['Brand']) . "</td>
+                               <td>" . htmlspecialchars($carRow['Model']) . "</td>
+                               <td>" . htmlspecialchars($carRow['Year']) . "</td>
+                               <td>" . htmlspecialchars($carRow['Plate_Num']) . "</td>
+                               <td>" . htmlspecialchars($carRow['Fuel_Type']) . "</td>
+                               <td>
+                                   <button onclick=\"location.href='carHistory.php?Car_ID=" . $carRow['Car_ID'] . "'\">History</button>
+                                   <button onclick=\"location.href='updateVehicle.php?Car_ID=" . $carRow['Car_ID'] . "'\">Update</button>
+                               </td>
+                             </tr>";
+                   }
+               } else {
+                   echo "<tr><td colspan='6'>No registered cars found.</td></tr>";
+               }
+               ?> 
             </tbody>
-            
         </table>
     </div>
 
     <div class="home-footer">
-    <button class="home-footer-button" onclick="location.href='homepage.php'">
-        <img src="../assets/images/home.png" alt="Home">
-        <span>Home</span>
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='estimates.php'">
+            <img src="../assets/images/calculator.png" alt="Estimation">
+            <span>Estimation</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carList.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Your Vehicles</span>
     </button>
-    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-        <img src="../assets/images/user-appoint.png" alt="Appointments">
-        <span>Appointments</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='estimates.php'">
-        <img src="../assets/images/calculator.png" alt="Estimation">
-        <span>Estimation</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='carRegister.php'">
-        <img src="../assets/images/car-register.png" alt="Car Register">
-        <span>Vehicle</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='profile_form.php'">
-        <img src="../assets/images/user-profile.png" alt="Profile">
-        <span>Profile</span>
-    </button>
-</div>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
 </body>
 </html>
 

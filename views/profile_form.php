@@ -53,7 +53,7 @@ while ($carRow = $carResult->fetch_assoc()) {
 
         <button id="updateProfile" class="btn" alt="updateProfile">Update Profile</button>
         <div class="profile-dropdown">
-            <button class="btn" type="button" onclick="location.href='carList.php'">List of Cars</button>
+            <button class="btn" type="button" onclick="location.href='carRegister.php'">Register a Vehicle</button>
         </div>
         <button class="btn" type="button" onclick="location.href='../core/logout.php'">Logout</button>
     </div>
@@ -71,9 +71,9 @@ while ($carRow = $carResult->fetch_assoc()) {
         <img src="../assets/images/calculator.png" alt="Estimation">
         <span>Estimation</span>
     </button>
-    <button class="home-footer-button" onclick="location.href='carRegister.php'">
-        <img src="../assets/images/car-register.png" alt="Car Register">
-        <span>Vehicle</span>
+    <button class="home-footer-button" onclick="location.href='carList.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Your Vehicles</span>
     </button>
     <button class="home-footer-button" onclick="location.href='profile_form.php'">
         <img src="../assets/images/user-profile.png" alt="Profile">

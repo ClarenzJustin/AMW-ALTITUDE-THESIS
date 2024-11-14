@@ -230,9 +230,9 @@ try {
         <img src="../assets/images/calculator.png" alt="Estimation">
         <span>Estimation</span>
     </button>
-    <button class="home-footer-button" onclick="location.href='carRegister.php'">
-        <img src="../assets/images/car-register.png" alt="Car Register">
-        <span>Vehicle</span>
+    <button class="home-footer-button" onclick="location.href='carList.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Your Vehicles</span>
     </button>
     <button class="home-footer-button" onclick="location.href='profile_form.php'">
         <img src="../assets/images/user-profile.png" alt="Profile">
