@@ -132,7 +132,6 @@ if (isset($_POST['update_service'])) {
                    </select>
                </div>
 
-
                 <div class="form-group">
                     <label for="u_photo">Upload Icon</label>
                     <input type="file" class="form-control" name="u_photo" id="u_photo" accept="image/*">

@@ -99,24 +99,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                   $serviceDesc = htmlspecialchars($row->Service_Desc);
                   $serviceFee = htmlspecialchars($row->Service_Fee);
                   $isHomeServ = isset($row->isHomeService) ? $row->isHomeService : 0;
+                  $type = htmlspecialchars($row->Maintenance_Type);
                   $image_mime_type = 'image/jpeg';
                   $base64_image = base64_encode($row->Service_Icon);
               ?>
               <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                <div class="card h-100 text-center service-card" onclick="openPopup('<?php echo $serviceID; ?>', <?php echo $isHomeServ; ?>)">
+                <div class="card h-100 text-center d-flex flex-column">
                   <img id="service_icon_<?php echo $serviceID; ?>"
                        src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
                        alt="<?php echo $serviceDesc; ?>"
-                       class="service-image card-img-top img-fluid" style="height: 150px; object-fit: cover;">
-                  <div class="card-body">
-                    <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
-                    <p class="service-price">₱<?php echo number_format($serviceFee, 2, '.', ','); ?></p>
+                       class="card-img-top img-fluid" style="height: 150px; object-fit: cover;">
+
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="service-title mb-3"><?php echo $serviceDesc; ?></h3>
+                    <p class="service-price mt-auto mb-2 text-center" style="font-size: 1.2em;"><?php echo $type; ?></p>
+                    <p class="service-price mt-auto mb-2 text-center" style="font-size: 1.2em;">₱<?php echo number_format($serviceFee, 2, '.', ','); ?></p>
                   </div>
 
                   <div class="card-footer">
                     <a href="admin-update-services.php?u_id=<?php echo $serviceID; ?>" class="btn btn-success btn-sm"><i class="fa fa-user-edit"></i> Update</a>
                     <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="confirmDelete('<?php echo $serviceID; ?>', '<?php echo $serviceDesc; ?>');"><i class="fa fa-trash"></i> Delete</a>
-
                     <form method="POST" action="admin-manage-services.php" style="display:inline-block;">
                       <input type="hidden" name="service_id" value="<?php echo $serviceID; ?>">
                       <div class="custom-control custom-switch mt-2">
@@ -128,7 +130,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                       </div>
                     </form>
                   </div>
-
                 </div>
               </div>
               <?php } ?>
