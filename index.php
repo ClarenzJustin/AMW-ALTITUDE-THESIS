@@ -1,23 +1,3 @@
-<?php
-session_start();
-
-require('core/db.php');
-
-if (isset($_SESSION['username'])) {
-  $username = $_SESSION['username'];
-
-  $updateStatusSQL = "UPDATE accounts SET Status = 'Offline' Where Username = ?";
-  $updateStatusStmt = $conn->prepare($updateStatusSQL);
-  $updateStatusStmt->bind_param("s", $username);
-  $updateStatusStmt->execute();
-  $updateStatusStmt->close();
-
-  session_unset();
-  session_destroy();
-}
-
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,6 +12,11 @@ if (isset($_SESSION['username'])) {
           background-color: #1360B6 !important; /* Ensures the body background stays consistent */
           opacity: 0;
           transition: opacity 1s ease-in-out;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          margin: 0;
       }
 
       /* Fade-in effect when page loads */
@@ -138,8 +123,7 @@ if (isset($_SESSION['username'])) {
 </head>
 <body>  <!-- Removed the 'loaded' class for now, it'll be added via JS -->
 
-<section class="bg-primary py-3 py-md-5 py-xl-8" style="background-color: #1360B6;">
-
+<section class="bg-primary py-3 py-md-5 py-xl-8" style="background-color: #1360B6; width: 100%; max-width: 1500px;">
     <div class="container">
       <div class="row gy-4 align-items-center">
         <div class="col-12 col-md-6 col-xl-7">
