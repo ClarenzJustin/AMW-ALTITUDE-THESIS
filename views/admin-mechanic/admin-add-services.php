@@ -135,6 +135,24 @@
               </div>
 
               <div class="form-group">
+                <label for="service_type">Check the type of Maintenance</label>
+                <div class="form-check form-switch">
+                    <input type="checkbox" class="form-check-input" id="preventive_maintenance" name="maintenance_type[]" value="Preventive Maintenance" style="transform: scale(1.5);">
+                    <label class="form-check-label" for="preventive_maintenance">Preventive Maintenance</label>
+                    <input type="checkbox" class="form-check-input" id="corrective_maintenance" name="maintenance_type[]" value="Corrective Maintenance" style="transform: scale(1.5);">
+                    <label class="form-check-label" for="corrective_maintenance">Corrective Maintenance</label>
+                    <input type="checkbox" class="form-check-input" id="conBased_maintenance" name="maintenance_type[]" value="conBased Maintenance" style="transform: scale(1.5);">
+                    <label class="form-check-label" for="conBased_maintenance">Condition-Based Maintenance</label>
+                    <input type="checkbox" class="form-check-input" id="scheduled_maintenance" name="maintenance_type[]" value="Scheduled Maintenance" style="transform: scale(1.5);">
+                    <label class="form-check-label" for="scheduled_maintenance">Scheduled Maintenance</label>
+                    <input type="checkbox" class="form-check-input" id="emergency_maintenance" name="maintenance_type[]" value="Emergency Maintenance" style="transform: scale(1.5);">
+                    <label class="form-check-label" for="emergency_maintenance">Emergency Maintenance</label>
+                    <input type="checkbox" class="form-check-input" id="predictive_maintenance" name="maintenance_type[]" value="Preventive Maintenance" style="transform: scale(1.5);">
+                    <label class="form-check-label" for="preventive_maintenance">Preventive Maintenance</label>
+                </div>
+              </div>
+
+              <div class="form-group">
                   <label for="u_photo">Upload Icon</label>
                   <input type="file" class="form-control" name="u_photo" id="u_photo" accept="image/*">
               </div>
