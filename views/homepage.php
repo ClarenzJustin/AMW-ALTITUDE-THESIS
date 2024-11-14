@@ -65,14 +65,19 @@ if ($carOwnerResult->num_rows > 0) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/service.css">
 </head>
-<body class="homepage-body">
-    <div class="header-home">
+<body class="my-appoints">
+    <div class="appoints-header">
         <img src="../assets/images/Logo2.png" alt="Logo2">
         <h1>Good day, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
     </div>
-
+    
+    <div class="tab-container">
+        <div class="tab active" onclick="openTab(event, 'home')">Home</div>
+        <div class="tab" onclick="openTab(event, 'allServ')">All Services</div>
+    </div>
+    
+    <div id="home" class="tab-content active">
     <div class="service-main-content">
         <h2>Maintenances by Autobarts</h2>
         <div class="service-container" id="serviceList">
@@ -100,7 +105,7 @@ if ($carOwnerResult->num_rows > 0) {
             </button>
         </div>
         <div class="service-container" id="serviceList">
-            <<button class="#" onclick="location.href='Emergency.php'">
+            <button class="#" onclick="location.href='Emergency.php'">
                 <img src="../assets/images/Emergency.png" alt="Emergency">
                 <span>Emergency Maintenance</span>
             </button>
@@ -110,6 +115,55 @@ if ($carOwnerResult->num_rows > 0) {
                 <img src="../assets/images/Predictive.png" alt="Predictive">
                 <span>Predictive Maintenance</span>
             </button>
+        </div>
+    </div>
+    </div>
+
+    
+    <div id="allServ" class="tab-content">
+    <div class="service-search-container">
+            <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for services...">
+        </div>
+        
+        <div class="service-container" id="serviceList">
+            <?php
+                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services WHERE Status = 1";
+                $result = mysqli_query($conn, $query);
+
+                if ($result && mysqli_num_rows($result) > 0) {
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        $serviceID = htmlspecialchars($row['Service_ID']);
+                        $serviceDesc = htmlspecialchars($row['Service_Desc']);
+                        $serviceFee = htmlspecialchars($row['Service_Fee']);
+                        $serviceIcon = ($row['Service_Icon']);
+                        $isHomeServ = ($row['Home_Service']);
+                        $finfo = new finfo(FILEINFO_MIME_TYPE);
+                        $image_mime_type = $finfo->buffer($serviceIcon);
+                        $base64_image = base64_encode($serviceIcon);
+                        ?>
+                    <div class="service-card" data-description="<?php echo strtolower($serviceDesc); ?>" onclick="openPopup('<?php echo $serviceID; ?>', <?php echo $isHomeServ; ?>)">
+                        <img id="service_icon_<?php echo $serviceID; ?>"
+                             src="data:<?php echo $image_mime_type; ?>;base64,<?php echo $base64_image; ?>"
+                             alt="<?php echo $serviceDesc; ?>"
+                             class="service-image">
+                        <h3 class="service-title"><?php echo $serviceDesc; ?></h3>
+                        <p class="service-price">₱<?php echo $serviceFee; ?></p>
+                    </div>
+                    <?php
+                }
+            } else {
+                echo "<p>No services available.</p>";
+            }
+            ?>
+
+                <div class="service-dimmed-background" style="display: none;" onclick="closePopup()"></div>
+                <div class="service-popup-container" style="display: none;">
+                <button class="popup-close-button" onclick="closePopup()">×</button>
+                    <h2>Choose Mode of Appointment</h2>
+                <div class="service-button-container">
+                    <button class="service-button" onclick="redirectToServicePage('homeServ.php')">Home Service</button>
+                    <button class="service-button" onclick="redirectToServicePage('shopServ.php')">Shop Appointment</button>
+                </div>
         </div>
     </div>
 
@@ -124,28 +178,36 @@ if ($carOwnerResult->num_rows > 0) {
     </div>
 
     <div class="home-footer">
-    <button class="home-footer-button" onclick="location.href='homepage.php'">
-        <img src="../assets/images/home.png" alt="Home">
-        <span>Home</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-        <img src="../assets/images/user-appoint.png" alt="Appointments">
-        <span>Appointments</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='estimates.php'">
-        <img src="../assets/images/calculator.png" alt="Estimation">
-        <span>Estimation</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='carRegister.php'">
-        <img src="../assets/images/car-register.png" alt="Car Register">
-        <span>Vehicle</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='profile_form.php'">
-        <img src="../assets/images/user-profile.png" alt="Profile">
-        <span>Profile</span>
-    </button>
-</div>
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='estimates.php'">
+            <img src="../assets/images/calculator.png" alt="Estimation">
+            <span>Estimation</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carList.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Your Vehicles</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
+    <script>
+        function openTab(event, tabId) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
     <script src="../assets/js/homepage.js"></script>
     <script>
         // Function to filter services based on user input in the search bar
