@@ -171,8 +171,13 @@ try {
                         <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                     </div>
                     <div class="appointment-detail">
-                        <label>Mechanic</label>
-                        <span><?php echo htmlspecialchars(getMechanicName($appointment['Mech_ID'])); ?></span>
+                        <label>Mechanic:</label>
+                        <span><?php
+                            if ($appointment['Mech_ID'] === null){
+                                echo htmlspecialchars("No mechanic assigned at the moment");
+                            } else {
+                                $name = getMechanicName($appointment['Mech_ID']);
+                                echo htmlspecialchars($name);} ?></span>
                     </div>
                     <div class="appointment-detail">
                         <label>Location:</label>
