@@ -11,7 +11,7 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 
     if (isset($_SESSION['username'])) {
         $username = $_SESSION['username'];
       
-        $updateStatusSQL = "UPDATE accounts SET Status = 'Offline' Where Username = ?";
+        $updateStatusSQL = "UPDATE accounts SET Status = 'Offline' WHERE Username = ?";
         $updateStatusStmt = $conn->prepare($updateStatusSQL);
         $updateStatusStmt->bind_param("s", $username);
         $updateStatusStmt->execute();
@@ -19,15 +19,12 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 
       
         session_unset();
         session_destroy();
-      }
+    }
 
-    session_unset();
-    session_destroy();
-    header("Location: ../core/logout.php"); // Redirect to logout page
+    header("Location: ../core/logout.php");
     exit();
 }
 
-// Update last activity timestamp
 $_SESSION['last_activity'] = time();
 
 $loggedInAccID = $_SESSION['Acc_ID']; 
@@ -75,14 +72,15 @@ if ($carOwnerResult->num_rows > 0) {
 
     <div class="service-main-content">
         <h2>Services by Autobarts</h2>
-        <!-- Search bar -->
         <div class="service-search-container">
             <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for services...">
         </div>
         
         <div class="service-container" id="serviceList">
             <?php
-                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service FROM car_services WHERE Status = 1";
+                $query = "SELECT Service_ID, Service_Desc, Service_Fee, Service_Icon, Home_Service 
+                          FROM car_services 
+                          WHERE Status = 1 AND maintenance_type = 1";
                 $result = mysqli_query($conn, $query);
 
                 if ($result && mysqli_num_rows($result) > 0) {
@@ -119,36 +117,35 @@ if ($carOwnerResult->num_rows > 0) {
         <h2>Choose Mode of Appointment</h2>
         <div class="service-button-container">
             <button class="service-button" onclick="redirectToServicePage('homeServ.php')">Home Service</button>
-        <button class="service-button" onclick="redirectToServicePage('shopServ.php')">Shop Appointment</button>
+            <button class="service-button" onclick="redirectToServicePage('shopServ.php')">Shop Appointment</button>
         </div>
     </div>
 
     <div class="home-footer">
-    <button class="home-footer-button" onclick="location.href='homepage.php'">
-        <img src="../assets/images/home.png" alt="Home">
-        <span>Home</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='myAppointments.php'">
-        <img src="../assets/images/user-appoint.png" alt="Appointments">
-        <span>Appointments</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='estimates.php'">
-        <img src="../assets/images/calculator.png" alt="Estimation">
-        <span>Estimation</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='carRegister.php'">
-        <img src="../assets/images/car-register.png" alt="Car Register">
-        <span>Vehicle</span>
-    </button>
-    <button class="home-footer-button" onclick="location.href='profile_form.php'">
-        <img src="../assets/images/user-profile.png" alt="Profile">
-        <span>Profile</span>
-    </button>
-</div>
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='estimates.php'">
+            <img src="../assets/images/calculator.png" alt="Estimation">
+            <span>Estimation</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carRegister.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Vehicle</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
 
     <script src="../assets/js/homepage.js"></script>
     <script>
-        // Function to filter services based on user input in the search bar
         function filterServices() {
             const searchInput = document.getElementById('serviceSearch').value.toLowerCase();
             const serviceCards = document.getElementsByClassName('service-card');
@@ -163,22 +160,16 @@ if ($carOwnerResult->num_rows > 0) {
             }
         }
 
-        // Set inactivity limit in milliseconds (600000ms = 10 minutes)
         const inactivityLimit = 600000;
         let inactivityTimer;
 
-        // Function to reset the inactivity timer
         function resetInactivityTimer() {
-            // Clear existing timer
             clearTimeout(inactivityTimer);
-
-            // Set a new timer that redirects after inactivity
             inactivityTimer = setTimeout(() => {
                 window.location.href = '../core/logout.php';
             }, inactivityLimit);
         }
 
-        // Event listeners for resetting the timer on user activity
         window.onload = resetInactivityTimer;
         document.onmousemove = resetInactivityTimer;
         document.onkeypress = resetInactivityTimer;
