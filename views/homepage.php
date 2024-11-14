@@ -65,56 +65,42 @@ if ($carOwnerResult->num_rows > 0) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets\css\service.css">
 </head>
 <body class="my-appoints">
-    <div class="appoints-header">
+    <div class="header-home">
         <img src="../assets/images/Logo2.png" alt="Logo2">
         <h1>Good day, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
     </div>
     
     <div class="tab-container">
-        <div class="tab active" onclick="openTab(event, 'home')">Home</div>
+        <div class="tab active" onclick="openTab(event, 'home')">Categories</div>
         <div class="tab" onclick="openTab(event, 'allServ')">All Services</div>
     </div>
     
     <div id="home" class="tab-content active">
         <div class="service-main-content">
-            <div class="service-container">
-                <button class="#" onclick="location.href='Preventive.php'">
-                    <img src="../assets/images/Preventive.png" alt="Preventive">
-                    <span>Preventive Maintenance</span>
-                </button>
-            </div>
-            <div class="service-container">
-                <button class="#" onclick="location.href='Corrective.php'">
-                    <img src="../assets/images/Corrective.png" alt="Corrective">
-                    <span>Corrective Maintenance</span>
-                </button>
-            </div>
-            <div class="service-container">
-                <button class="#" onclick="location.href='conBased.php'">
-                    <img src="../assets/images/Condition-Based.png" alt="Condition-Based">
-                    <span>Condition-Based Maintenance</span>
-                </button>
-            </div>
-            <div class="service-container">
-                <button class="#" onclick="location.href='Scheduled.php'">
-                    <img src="../assets/images/Scheduled.png" alt="Scheduled">
-                    <span>Scheduled Maintenance</span>
-                </button>
-            </div>
-            <div class="service-container">
-                <button class="#" onclick="location.href='Emergency.php'">
-                    <img src="../assets/images/Emergency.png" alt="Emergency">
-                    <span>Emergency Maintenance</span>
-                </button>
-            </div>
-            <div class="service-container">
-                <button class="#" onclick="location.href='Predictive.php'">
-                    <img src="../assets/images/Predictive.png" alt="Predictive">
-                    <span>Predictive Maintenance</span>
-                </button>
-            </div>
+        <div class="service-container">
+
+    <div class="service-card" onclick="location.href='Preventive.php'">
+        <img class="service-image" src="../assets/images/Preventive.png" alt="Preventive">
+        <span class="service-title">Preventive Maintenance</span>
+    </div>
+    <div class="service-card" onclick="location.href='Corrective.php'">
+        <img class="service-image" src="../assets/images/Corrective.png" alt="Corrective">
+        <span class="service-title">Corrective Maintenance</span>
+    </div>
+    <div class="service-card" onclick="location.href='conBased.php'">
+        <img class="service-image" src="../assets/images/Condition-Based.png" alt="Condition-Based">
+        <span class="service-title">Condition-Based Maintenance</span>
+    </div>
+    <div class="service-card" onclick="location.href='Predictive.php'">
+        <img class="service-image" src="../assets/images/Predictive.png" alt="Predictive">
+        <span class="service-title">Predictive Maintenance</span>
+    </div>
+
+</div>
+
         </div>
         <div class="home-footer">
             <button class="home-footer-button" onclick="location.href='homepage.php'">

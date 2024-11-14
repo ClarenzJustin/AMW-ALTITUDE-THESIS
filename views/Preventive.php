@@ -71,7 +71,7 @@ if ($carOwnerResult->num_rows > 0) {
     </div>
 
     <div class="service-main-content">
-        <h2>Services by Autobarts</h2>
+        <h2>Preventive Maintenance</h2>
         <div class="service-search-container">
             <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for services...">
         </div>
