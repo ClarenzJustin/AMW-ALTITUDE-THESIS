@@ -15,6 +15,25 @@ function getMechanicName($Mech_ID)
     return $mechanicName['F_Name'] . " " . $mechanicName['L_Name'];
 }
 
+function getMechanicList($Appointment_ID)
+{
+    global $conn;
+    $sql = "SELECT Mech_ID FROM appointment_mechanic WHERE Appointment_ID = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $Appointment_ID);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $stmt->close();
+
+    $mechanicNames = [];
+
+    while ($row = $result->fetch_assoc()) {
+        $Mech_ID = $row['Mech_ID'];
+        $mechanicNames[] = getMechanicName($Mech_ID);
+    }
+    return $mechanicNames;
+}
+
 $_SESSION['last_activity'] = time();
 
 try {
@@ -29,7 +48,7 @@ try {
     $carOwnerID = $ownerData['CarOwner_ID'];
     $stmt->close();
 
-    $appointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID, 
+    $appointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID, 
     a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
 FROM appointments a
 JOIN car_services s ON a.Service_ID = s.Service_ID
@@ -49,8 +68,8 @@ ORDER BY a.Date DESC, a.Time DESC";
     }
     $stmt->close();
 
-    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID,
-                                    a.Location, a.Status, a.Estimated_Date, a.Feedback, s.Service_Fee, ci.Model AS Car_Model
+    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID,
+                                    a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
                              FROM appointments a
                              JOIN car_services s ON a.Service_ID = s.Service_ID
                              JOIN car_information ci ON a.Car_ID = ci.Car_ID
@@ -138,12 +157,12 @@ ORDER BY a.Date DESC, a.Time DESC";
                 <div class="appointment-detail">
                     <label>Mechanic:</label>
                     <span><?php
-                        if ($appointment['Mech_ID'] === null) {
-                            echo htmlspecialchars("No mechanic assigned at the moment");
+                        if (count(getMechanicList($appointment['Appointment_ID'])) === 0){
+                            echo htmlspecialchars("No mechanics assigned at the moment");
                         } else {
-                            $name = getMechanicName($appointment['Mech_ID']);
-                            echo htmlspecialchars($name);
-                        } ?>
+                            echo htmlspecialchars(implode(", ", getMechanicList($appointment['Appointment_ID'])));;
+                        }
+                        ?>
                     </span>
                 </div>
                 <div class="appointment-detail">
@@ -193,13 +212,7 @@ ORDER BY a.Date DESC, a.Time DESC";
                 </div>
                 <div class="appointment-detail">
                     <label>Mechanic:</label>
-                    <span><?php
-                        if ($appointment['Mech_ID'] === null) {
-                            echo htmlspecialchars("No mechanic assigned at the moment");
-                        } else {
-                            $name = getMechanicName($appointment['Mech_ID']);
-                            echo htmlspecialchars($name);
-                        } ?>
+                    <span><?php echo htmlspecialchars(implode(", ", getMechanicList($appointment['Appointment_ID'])));?>
                     </span>
                 </div>
                 <div class="appointment-detail">
@@ -211,7 +224,7 @@ ORDER BY a.Date DESC, a.Time DESC";
                     <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                 </div>
                 <div class="appointment-detail">
-                    <label>Estimated Date:</label>
+                    <label>Estimated Date:</label> <!-- CHANGE TO RELEASE DATE -->
                     <span><?php
                         if ($appointment['Estimated_Date'] === null) {
                             echo htmlspecialchars("Estimated date is not yet assigned at the moment");
