@@ -76,57 +76,82 @@ if (isset($_POST['login'])) {
     <title>Altitude</title>
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="vendor/css/sb-admin.css" rel="stylesheet">
-
+    <style>
+        body {
+            background-color: white; /* Set background to white */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full screen height */
+            margin: 0; /* Remove default margins */
+        }
+        .card-login {
+            background-color: #f8f9fa; /* Light gray background for the form */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow for depth */
+            border-radius: 10px; /* Rounded corners */
+            width: 100%;
+            max-width: 400px; /* Restrict maximum width */
+        }
+        .card-header {
+            background-color: red; /* Red background for the header */
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.5em;
+            border-top-left-radius: 10px; /* Rounded corners for the top */
+            border-top-right-radius: 10px;
+        }
+        .card-body {
+            padding: 20px; /* Add padding inside the form */
+        }
+        .btn-login {
+            background-color: red; /* Red background for the button */
+            color: white; /* White text for contrast */
+            border: none; /* Remove default border */
+            padding: 10px;
+            font-size: 1em;
+            border-radius: 5px; /* Rounded corners */
+            transition: background-color 0.3s ease; /* Smooth hover effect */
+        }
+        .btn-login:hover {
+            background-color: darkred; /* Darker red on hover */
+        }
+    </style>
 </head>
-<body class="bg-dark">
-    <?php if (isset($error)) { ?>
-        <script>
-            setTimeout(function () {
-                swal("Failed!", "<?php echo $error; ?>", "error");
-            }, 100);
-        </script>
-    <?php } ?>
-
-    <div class="container">
-        <div class="card card-login mx-auto mt-5">
-            <div class="card-header">Login</div>
-            <div class="card-body">
-                <form method="POST">
-                    <div class="form-group">
-                        <div class="form-label-group">
-                            <input type="text" id="uname" name="uname" class="form-control" placeholder="Username" required="required" autofocus="autofocus">
-                            <label for="uname">Username</label>
-                        </div>
+<body>
+    <div class="card card-login">
+        <div class="card-header">AutoBarts Login</div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <div class="form-label-group">
+                        <input type="text" id="uname" name="uname" class="form-control" placeholder="Username" required="required" autofocus="autofocus">
+                        <label for="uname">Username</label>
                     </div>
-                    <div class="form-group">
-                        <div class="form-label-group">
-                            <input type="password" id="inputPassword" name="pwd" class="form-control" placeholder="Password" required="required">
-                            <label for="inputPassword">Password</label>
-                        </div>
-                    </div>
-                    <div class="form-group form-check">
-                            <input type="checkbox" class="form-check-input" id="showPassword">
-                            <label class="form-check-label" for="showPassword">Show Password</label>
-                    </div>
-                    <input type="submit" class="btn btn-success btn-block" name="login" value="Login">
-                </form>
-
-                <div class="text-center">
-                    <a class="d-block small mt-3" href="../index.php">Home</a>
-                    <a class="d-block small" href="admin-reset-pwd.php">Forgot Password?</a>
                 </div>
-            </div>
+                <div class="form-group">
+                    <div class="form-label-group">
+                        <input type="password" id="inputPassword" name="pwd" class="form-control" placeholder="Password" required="required">
+                        <label for="inputPassword">Password</label>
+                    </div>
+                </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" class="form-check-input" id="showPassword">
+                    <label class="form-check-label" for="showPassword">Show Password</label>
+                </div>
+                <input type="submit" class="btn btn-login btn-block" name="login" value="Login">
+            </form>
         </div>
     </div>
 
-    <!-- Bootstrap core JavaScript-->
+    <!-- Bootstrap core JavaScript -->
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script src="vendor/js/swal.js"></script>
     <script>
         // Function to toggle password visibility
-        document.getElementById('showPassword').addEventListener('change', function() {
+        document.getElementById('showPassword').addEventListener('change', function () {
             var passwordField = document.getElementById('inputPassword');
             if (this.checked) {
                 passwordField.type = 'text';
