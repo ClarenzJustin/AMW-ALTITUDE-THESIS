@@ -25,7 +25,7 @@ if (isset($_GET['del'])) {
         exit();
     }
 
-    $checkAppointmentsQuery = "SELECT * FROM appointments WHERE Mech_ID = ?";
+    $checkAppointmentsQuery = "SELECT Appointment_ID FROM appointment_mechanic WHERE Mech_ID = ?";
     $stmt = $mysqli->prepare($checkAppointmentsQuery);
     $stmt->bind_param("i", $mech_id);
     $stmt->execute();
@@ -50,7 +50,7 @@ if (isset($_GET['del'])) {
             $stmt->bind_param("i", $mech_id);
             $stmt->execute();
 
-            $deleteAppointmentsQuery = "DELETE FROM appointments WHERE Mech_ID = ?";
+            $deleteAppointmentsQuery = "DELETE FROM appointment_mechanic WHERE Mech_ID = ?";
             $stmt = $mysqli->prepare($deleteAppointmentsQuery);
             $stmt->bind_param("i", $mech_id);
             $stmt->execute();
