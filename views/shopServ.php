@@ -12,55 +12,93 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Content-Type: application/json');
         $inputData = json_decode(file_get_contents("php://input"), true);
-    
+
         if ($inputData && isset($inputData['serviceID'])) {
             $selectedCar = $inputData['car'];
             $selectedDate = $inputData['date'];
             $selectedTime = $inputData['time'];
-            
-            // Validate that selected date and time are not in the past
-            $currentDateTime = new DateTime();
-            $appointmentDateTime = new DateTime($selectedDate . ' ' . $selectedTime);
-    
-            // Check if datetime slot selected is available (min 3 per datetime where status = Accepted or Ongoing/Pending
-            $checkSlotSql = "SELECT COUNT(*) FROM appointments WHERE Date = ? AND Time = ? AND (Status != 'Requested' AND Status != 'Done')";
-            $checkSlotstmt = $conn->prepare($checkSlotSql);
-            $checkSlotstmt->bind_param("ss", $selectedDate, $selectedTime);
 
-            if ($checkSlotstmt->execute()){
-                $slot = $checkSlotstmt->fetch();
-                if ($slot > 3){
-                    echo json_encode(["success" => false, "message" => "Sorry, but your selected date and time slot is full."]);
+            // Validate car brand for ECU mapping service
+            $allowedBrands = ['Toyota', 'Mitsubishi', 'Honda', 'Ford', 'Isuzu', 'Nissan', 'Hyundai'];
+            $brandQuery = "SELECT Brand FROM car_information WHERE Car_ID = ?";
+            $brandStmt = $conn->prepare($brandQuery);
+            $brandStmt->bind_param("i", $selectedCar);
+            $brandStmt->execute();
+            $brandResult = $brandStmt->get_result();
+
+            if ($brandResult->num_rows > 0) {
+                $brandRow = $brandResult->fetch_assoc();
+                $carBrand = $brandRow['Brand'];
+
+                if (!in_array($carBrand, $allowedBrands)) {
+                    echo json_encode([
+                        "success" => false,
+                        "message" => "ECU mapping service is only available for the following brands: " 
+                                     . implode(", ", $allowedBrands) . "."
+                    ]);
+                    exit;
                 }
+            } else {
+                echo json_encode(["success" => false, "message" => "Invalid car selected."]);
+                exit;
             }
 
-            $checkSlotstmt->close();
-    
-            // Proceed with inserting into database if validation passes
+            $brandStmt->close();
+
+            // Validate date and time are not in the past
+            $currentDateTime = new DateTime();
+            $appointmentDateTime = new DateTime($selectedDate . ' ' . $selectedTime);
+
+            if ($appointmentDateTime < $currentDateTime) {
+                echo json_encode(["success" => false, "message" => "Selected date and time cannot be in the past."]);
+                exit;
+            }
+
+            // Check if the time slot is full
+            $checkSlotSql = "
+                SELECT COUNT(*) as slotCount 
+                FROM appointments 
+                WHERE Date = ? AND Time = ? AND (Status != 'Requested' AND Status != 'Done')";
+            $checkSlotStmt = $conn->prepare($checkSlotSql);
+            $checkSlotStmt->bind_param("ss", $selectedDate, $selectedTime);
+            $checkSlotStmt->execute();
+            $checkSlotResult = $checkSlotStmt->get_result();
+            $slotRow = $checkSlotResult->fetch_assoc();
+            $slotCount = $slotRow['slotCount'] ?? 0;
+
+            if ($slotCount >= 3) {
+                echo json_encode(["success" => false, "message" => "Sorry, your selected date and time slot is full."]);
+                exit;
+            }
+
+            $checkSlotStmt->close();
+
+            // Insert appointment into the database
             $location = "Shop";
             $serviceID = $inputData['serviceID'];
             $status = "Requested";
-    
+
             $appointmentQuery = "
                 INSERT INTO appointments 
                 (Date, Time, Car_ID, Type, Service_ID, Location, Status) 
                 VALUES (?, ?, ?, 'ShopService', ?, ?, ?)";
             $stmt = $conn->prepare($appointmentQuery);
             $stmt->bind_param("ssisss", $selectedDate, $selectedTime, $selectedCar, $serviceID, $location, $status);
-    
+
             if ($stmt->execute()) {
-                echo json_encode(["success" => true]);
+                echo json_encode(["success" => true, "message" => "Appointment successfully booked!"]);
             } else {
                 echo json_encode(["success" => false, "message" => "Failed to submit appointment."]);
             }
+
             $stmt->close();
         } else {
             echo json_encode(["success" => false, "message" => "Invalid input data or missing Service ID."]);
         }
         exit;
     }
-    
 
+    // Fetch service details for display
     if (isset($_GET['serviceID'])) {
         $serviceID = intval($_GET['serviceID']);
 
@@ -84,6 +122,7 @@ try {
         $serviceFee = 0;
     }
 
+    // Fetch user's cars
     $carOwnerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
     $carOwnerStmt = $conn->prepare($carOwnerQuery);
     $carOwnerStmt->bind_param("i", $loggedInAccID);
@@ -110,14 +149,11 @@ try {
         $carStmt->close();
     }
 } catch (Exception $e) {
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
-        exit;
-    } else {
-        echo "Error: " . $e->getMessage();
-    }
+    echo json_encode(["success" => false, "message" => "Error: " . $e->getMessage()]);
+    exit;
 }
 ?>
+
 
 
 <!DOCTYPE html>
