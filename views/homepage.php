@@ -73,12 +73,6 @@ if ($carOwnerResult->num_rows > 0) {
         <h1>Good day, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
     </div>
 
-    <div id="home" class="#">
-        <div class="service-main-content">
-        <div class="service-container">
-
-</div>
-
         </div>
         <div class="home-footer">
             <button class="home-footer-button" onclick="location.href='homepage.php'">

@@ -579,6 +579,7 @@ body {
     background-color: #f9f9f9;
     border-radius: 50px; 
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.342);
+    margin-top: 10px;
 }
 
 .service-search-container input {
@@ -1210,22 +1211,23 @@ body.my-appoints {
 
 .tab-container {
     display: flex;
-    display: flex;
     justify-content: space-around;
     border-bottom: 2px solid #ccc;
-    margin-top: 0; 
+    margin-top: 0;
     margin-bottom: 20px;
-    min-height: 0px;
+    min-height: 0;
 }
 
 .tab {
-    padding: 10px 20px;
+    padding: 12px 24px;
     cursor: pointer;
     color: #333;
     font-weight: bold;
     transition: color 0.3s ease;
     white-space: nowrap;
+    font-size: 18px;
 }
+
 .tab:hover {
     color: #1360B6;
 }
@@ -1239,21 +1241,21 @@ body.my-appoints {
     display: none;
     width: 80%;
     max-width: 900px;
-    height: auto;
     margin: 20px auto;
     padding: 20px;
     border: 2px solid #ccc;
     border-radius: 10px;
     box-sizing: border-box;
-    font-size: medium;
+    font-size: 16px;
     background-color: #fff;
 }
 
 .tab-content h4 {
     padding-bottom: 10px;
-    font-size: 25px;
+    font-size: 24px;
     color: #1360B6;
 }
+
 .tab-content.active {
     display: block;
 }

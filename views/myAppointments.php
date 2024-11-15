@@ -2,45 +2,14 @@
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
-function getMechanicName($Mech_ID)
-{
-    global $conn;
-    $mechanicSql = "SELECT F_Name, L_Name FROM mechanic_credentials WHERE Mech_ID = ?";
-    $stmt = $conn->prepare($mechanicSql);
-    $stmt->bind_param("i", $Mech_ID);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $mechanicName = $result->fetch_assoc();
-    $stmt->close();
-    return $mechanicName['F_Name'] . " " . $mechanicName['L_Name'];
-}
-
-function getMechanicList($Appointment_ID)
-{
-    global $conn;
-    $sql = "SELECT Mech_ID FROM appointment_mechanic WHERE Appointment_ID = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $Appointment_ID);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $stmt->close();
-
-    $mechanicNames = [];
-
-    while ($row = $result->fetch_assoc()) {
-        $Mech_ID = $row['Mech_ID'];
-        $mechanicNames[] = getMechanicName($Mech_ID);
-    }
-    return $mechanicNames;
-}
-
-$_SESSION['last_activity'] = time();
-
 try {
     $loggedInAccID = $_SESSION['Acc_ID'];
 
     $ownerQuery = "SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?";
     $stmt = $conn->prepare($ownerQuery);
+    if ($stmt === false) {
+        die("Error preparing statement: " . $conn->error);
+    }
     $stmt->bind_param("i", $loggedInAccID);
     $stmt->execute();
     $ownerResult = $stmt->get_result();
@@ -49,15 +18,18 @@ try {
     $stmt->close();
 
     $appointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID, 
-    a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
-FROM appointments a
-JOIN car_services s ON a.Service_ID = s.Service_ID
-JOIN car_information ci ON a.Car_ID = ci.Car_ID
-WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
-AND a.Status != 'Done' AND a.Status != 'Complete'
-ORDER BY a.Date DESC, a.Time DESC";
+                          a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
+                          FROM appointments a
+                          JOIN car_services s ON a.Service_ID = s.Service_ID
+                          JOIN car_information ci ON a.Car_ID = ci.Car_ID
+                          WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+                          AND a.Status != 'Done' AND a.Status != 'Complete'
+                          ORDER BY a.Date DESC, a.Time DESC";
 
     $stmt = $conn->prepare($appointmentsQuery);
+    if ($stmt === false) {
+        die("Error preparing statement: " . $conn->error);
+    }
     $stmt->bind_param("i", $carOwnerID);
     $stmt->execute();
     $appointmentsResult = $stmt->get_result();
@@ -69,20 +41,22 @@ ORDER BY a.Date DESC, a.Time DESC";
     $stmt->close();
 
     $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID,
-                                    a.Location, a.Status, a.Release_Date, s.Service_Fee, ci.Model AS Car_Model
-                             FROM appointments a
-                             JOIN car_services s ON a.Service_ID = s.Service_ID
-                             JOIN car_information ci ON a.Car_ID = ci.Car_ID
-                             WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
-                             AND a.Status IN ('Done', 'Complete')
-                             ORDER BY
-                                 CASE WHEN a.Status = 'Done' THEN 1
-                                      WHEN a.Status = 'Complete' THEN 2
-                                 END,
-                                 a.Date DESC,
-                                 a.Time DESC";
+                              a.Location, a.Status, a.Estimated_Date, s.Service_Fee
+                              FROM appointments a
+                              JOIN car_services s ON a.Service_ID = s.Service_ID
+                              WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+                              AND a.Status IN ('Done', 'Complete')
+                              ORDER BY
+                                  CASE WHEN a.Status = 'Done' THEN 1
+                                       WHEN a.Status = 'Complete' THEN 2
+                                  END,
+                                  a.Date DESC,
+                                  a.Time DESC";
 
     $stmt = $conn->prepare($doneAppointmentsQuery);
+    if ($stmt === false) {
+        die("Error preparing statement: " . $conn->error);
+    }
     $stmt->bind_param("i", $carOwnerID);
     $stmt->execute();
     $doneAppointmentsResult = $stmt->get_result();
@@ -96,6 +70,7 @@ ORDER BY a.Date DESC, a.Time DESC";
     echo "Error: " . $e->getMessage();
     exit;
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -154,17 +129,7 @@ ORDER BY a.Date DESC, a.Time DESC";
                     <label>Fee:</label>
                     <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                 </div>
-                <div class="appointment-detail">
-                    <label>Mechanic:</label>
-                    <span><?php
-                        if (count(getMechanicList($appointment['Appointment_ID'])) === 0){
-                            echo htmlspecialchars("No mechanics assigned at the moment");
-                        } else {
-                            echo htmlspecialchars(implode(", ", getMechanicList($appointment['Appointment_ID'])));;
-                        }
-                        ?>
-                    </span>
-                </div>
+                
                 <div class="appointment-detail">
                     <label>Status:</label>
                     <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
@@ -198,7 +163,7 @@ ORDER BY a.Date DESC, a.Time DESC";
                     <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Car_Model']); ?></div>
                     <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Service_Desc']); ?></div>
                     <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Date']); ?></div>
-                </div>
+                </div>s
             </button>
 
             <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
@@ -210,11 +175,7 @@ ORDER BY a.Date DESC, a.Time DESC";
                     <label>Fee:</label>
                     <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                 </div>
-                <div class="appointment-detail">
-                    <label>Mechanic:</label>
-                    <span><?php echo htmlspecialchars(implode(", ", getMechanicList($appointment['Appointment_ID'])));?>
-                    </span>
-                </div>
+                
                 <div class="appointment-detail">
                     <label>Status:</label>
                     <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
@@ -224,28 +185,18 @@ ORDER BY a.Date DESC, a.Time DESC";
                     <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                 </div>
                 <div class="appointment-detail">
-                    <label>Release Date:</label>
+                    <label>Estimated Date:</label>
                     <span><?php
-                        if ($appointment['Release_Date'] === null) {
-                            echo htmlspecialchars("Release date is not yet assigned at the moment");
+                        if ($appointment['Estimated_Date'] === null) {
+                            echo htmlspecialchars("Estimated date is not yet assigned at the moment");
                         } else {
-                            echo htmlspecialchars($appointment['Release_Date']);
+                            echo htmlspecialchars($appointment['Estimated_Date']);
                         } ?>
                     </span>
                 </div>
                 <div class="appointment-detail">
                     <label>Feedback:</label>
-                        <?php if ($appointment['Feedback'] === null): ?>
-                                <div>
-                                    <form class='feedback-form' id='feedback-form' action='../core/submitFeedback.php' method='POST'>
-                                        <input type='hidden' name='appointment_id' value='<?php echo $appointment['Appointment_ID']; ?>'>
-                                        <input type='text' id='feedback' name='feedback' placeholder='Add a feedback for your experience' required>
-                                        <button type='submit'>Submit Feedback</button>
-                                    </form>
-                                </div>
-                        <?php else: ?>
-                            <span><?php echo htmlspecialchars($appointment['Feedback']); ?></span>
-                        <?php endif;?>
+                    <span><?php echo htmlspecialchars($appointment['Feedback']); ?></span>
                 </div>
             </div> <!-- Closing for appointment-details -->
         <?php endforeach; ?>
