@@ -121,6 +121,9 @@ if (isset($_GET['del'])) {
                     <td><?php echo '(+63) ' . substr($row->Phone_Number, 0, 3) . ' ' . substr($row->Phone_Number, 3, 3) . ' ' . substr($row->Phone_Number, 6, 4); ?></td>
                     <td><?php echo $row->Address; ?></td>
                     <td>
+                      <a href="admin-update-user.php?u_id=<?php echo $row->CarOwner_ID; ?>" class="badge badge-success">
+                        <i class="fa fa-user-edit"></i> Update
+                      </a>
                       <a href="#" onclick="confirmDelete(<?php echo $row->CarOwner_ID; ?>, '<?php echo $row->F_Name . ' ' . $row->L_Name; ?>')" class="badge badge-danger">
                         <i class="fa fa-trash"></i> Delete
                       </a>

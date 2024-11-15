@@ -40,3 +40,27 @@ $(document).ready(function () {
         }
     });
 });
+
+$('#approve-form').on('submit', function (e) {
+    e.preventDefault();
+    var appointment_id = $('#appointment_id').val();
+    var mechanic = $('#mechanic').val();
+    var estimated_date = $('#estimated_date').val();
+    var estimated_time = $('#estimated_time').val();  // Get the selected time
+
+    $.ajax({
+        url: 'admin-manage-appointments.php',
+        method: 'POST',
+        data: {
+            approve_booking: true,
+            appointment_id: appointment_id,
+            mechanic: mechanic,
+            estimated_date: estimated_date,
+            estimated_time: estimated_time  // Send the selected time
+        },
+        success: function(response) {
+            alert(response);
+            location.reload();
+        }
+    });
+});
