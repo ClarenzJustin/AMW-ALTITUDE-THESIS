@@ -14,13 +14,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function submitAppointment() {
         const selectedCar = document.getElementById('carSelect').value;
         const selectedDate = document.getElementById('dateSelect').value;
-        const selectedTime = document.getElementById('timeSelect').value;
         const serviceID = document.getElementById('serviceID').value;
         const locationInput = document.getElementById('location'); // Only available for Home Service
         const location = locationInput ? locationInput.value : 'Shop'; // Default to 'Shop' if locationInput doesn't exist
 
         // Check for missing fields
-        if (!selectedCar || !selectedDate || !selectedTime || !location) {
+        if (!selectedCar || !selectedDate || !location) {
             alert('Please fill out all the required fields.');
             return;
         }
@@ -29,19 +28,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const isHomeService = locationInput !== null;
         const url = isHomeService ? 'homeServ.php' : 'shopServ.php';
 
-        // Get the current date and time
+        // Get the current date
         const now = new Date();
-        const currentDateTime = now.getTime(); // Current date and time in milliseconds
+        const currentDate = now.toISOString().split('T')[0]; // Get only the date part
 
-        // Create a Date object for the selected date and time
-        const selectedDateTime = new Date(`${selectedDate}T${selectedTime}:00`).getTime(); // Converts to milliseconds
-
-        console.log("Current DateTime:", now);
-        console.log("Selected DateTime:", new Date(selectedDateTime));
-
-        // Check if the selected date and time are in the past
-        if (selectedDateTime < currentDateTime) {
-            alert('Cannot select a past date and time.');
+        // Check if the selected date is in the past
+        if (selectedDate < currentDate) {
+            alert('Cannot select a past date.');
             return;
         }
 
@@ -49,7 +42,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const appointmentData = {
             car: selectedCar,
             date: selectedDate,
-            time: selectedTime,
             serviceID: serviceID,
             location: location, // Send the location for Home Service
             type: isHomeService ? 'Home Service' : 'ShopService' // Set the correct service type

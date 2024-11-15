@@ -172,6 +172,7 @@ try {
 ?>
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -272,21 +273,7 @@ try {
 
         <input type="date" class="popup-input" id="dateSelect" min="<?= $currentDate ?>" max="<?= $maxDate ?>">
 
-        <!-- Custom time dropdown for 30-minute intervals -->
-        <select class="popup-input" id="timeSelect">
-        <?php
-        // Loop from 8:00 AM to 5:00 PM
-        for ($hour = 8; $hour < 17; $hour++) { // Stop before 5:00 PM
-         foreach ([0, 30] as $minute) {
-             $timeValue = sprintf("%02d:%02d", $hour, $minute);
-             $displayTime = date("g:i A", strtotime($timeValue));
-             echo "<option value='$timeValue'>$displayTime</option>";
-         }
-        }
-        // Add 5:00 PM as the last option
-        echo "<option value='17:00'>5:00 PM</option>";
-        ?>
-        </select>
+    
 
         <div class="d-flex align-items-center mb-3">
             <label class="me-2 form-label">Do you want to add more services?</label>
