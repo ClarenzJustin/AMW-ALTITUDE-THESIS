@@ -50,9 +50,10 @@ ORDER BY a.Date DESC, a.Time DESC";
     $stmt->close();
 
     $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID,
-                                    a.Location, a.Status, a.Estimated_Date, a.Feedback, s.Service_Fee
+                                    a.Location, a.Status, a.Estimated_Date, a.Feedback, s.Service_Fee, ci.Model AS Car_Model
                              FROM appointments a
                              JOIN car_services s ON a.Service_ID = s.Service_ID
+                             JOIN car_information ci ON a.Car_ID = ci.Car_ID
                              WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
                              AND a.Status IN ('Done', 'Complete')
                              ORDER BY
@@ -221,7 +222,17 @@ ORDER BY a.Date DESC, a.Time DESC";
                 </div>
                 <div class="appointment-detail">
                     <label>Feedback:</label>
-                    <span><?php echo htmlspecialchars($appointment['Feedback']); ?></span>
+                        <?php if ($appointment['Feedback'] === null): ?>
+                                <div>
+                                    <form class='feedback-form' id='feedback-form' action='../core/submitFeedback.php' method='POST'>
+                                        <input type='hidden' name='appointment_id' value='<?php echo $appointment['Appointment_ID']; ?>'>
+                                        <input type='text' id='feedback' name='feedback' placeholder='Add a feedback for your experience' required>
+                                        <button type='submit'>Submit Feedback</button>
+                                    </form>
+                                </div>
+                        <?php else: ?>
+                            <span><?php echo htmlspecialchars($appointment['Feedback']); ?></span>
+                        <?php endif;?>
                 </div>
             </div> <!-- Closing for appointment-details -->
         <?php endforeach; ?>
