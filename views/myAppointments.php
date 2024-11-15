@@ -69,7 +69,7 @@ ORDER BY a.Date DESC, a.Time DESC";
     $stmt->close();
 
     $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID,
-                                    a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
+                                    a.Location, a.Status, a.Release_Date, s.Service_Fee, ci.Model AS Car_Model
                              FROM appointments a
                              JOIN car_services s ON a.Service_ID = s.Service_ID
                              JOIN car_information ci ON a.Car_ID = ci.Car_ID
@@ -224,12 +224,12 @@ ORDER BY a.Date DESC, a.Time DESC";
                     <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                 </div>
                 <div class="appointment-detail">
-                    <label>Estimated Date:</label> <!-- CHANGE TO RELEASE DATE -->
+                    <label>Release Date:</label>
                     <span><?php
-                        if ($appointment['Estimated_Date'] === null) {
-                            echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                        if ($appointment['Release_Date'] === null) {
+                            echo htmlspecialchars("Release date is not yet assigned at the moment");
                         } else {
-                            echo htmlspecialchars($appointment['Estimated_Date']);
+                            echo htmlspecialchars($appointment['Release_Date']);
                         } ?>
                     </span>
                 </div>
