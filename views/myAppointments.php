@@ -1,20 +1,17 @@
 <?php
 require('../core/sessionValidation.php');
 require('../core/db.php');
+
 function getMechanicName($Mech_ID)
 {
     global $conn;
-
     $mechanicSql = "SELECT F_Name, L_Name FROM mechanic_credentials WHERE Mech_ID = ?";
     $stmt = $conn->prepare($mechanicSql);
     $stmt->bind_param("i", $Mech_ID);
     $stmt->execute();
     $result = $stmt->get_result();
-
     $mechanicName = $result->fetch_assoc();
-
     $stmt->close();
-
     return $mechanicName['F_Name'] . " " . $mechanicName['L_Name'];
 }
 
@@ -33,12 +30,14 @@ try {
     $stmt->close();
 
     $appointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Mech_ID, a.Car_ID, 
-                                 a.Location, a.Status, a.Estimated_Date, s.Service_Fee
-                          FROM appointments a
-                          JOIN car_services s ON a.Service_ID = s.Service_ID
-                          WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
-                          AND a.Status != 'Done' AND a.Status != 'Complete'
-                          ORDER BY a.Date DESC, a.Time DESC";
+    a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
+FROM appointments a
+JOIN car_services s ON a.Service_ID = s.Service_ID
+JOIN car_information ci ON a.Car_ID = ci.Car_ID
+WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+AND a.Status != 'Done' AND a.Status != 'Complete'
+ORDER BY a.Date DESC, a.Time DESC";
+
     $stmt = $conn->prepare($appointmentsQuery);
     $stmt->bind_param("i", $carOwnerID);
     $stmt->execute();
@@ -81,141 +80,158 @@ try {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Appointments</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <style>
+        .appointment-details {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .appointment-btn {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f2f2f2;
+            text-align: left;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+    </style>
 </head>
+
 <body class="my-appoints">
     <div class="appoints-header">
         <h1>My Appointments</h1>
     </div>
-    
+
     <div class="tab-container">
-        <div class="tab active" onclick="openTab(event, 'current')">Current</div>
-        <div class="tab" onclick="openTab(event, 'done')">Done</div>
-    </div>
-    
-    <div id="current" class="tab-content active">
+    <div class="tab active" onclick="openTab(event, 'current')">Current</div>
+    <div class="tab" onclick="openTab(event, 'done')">Done</div>
+</div>
+
+<div id="current" class="tab-content active">
     <?php if (count($appointments) > 0): ?>
         <?php foreach ($appointments as $appointment): ?>
-            <div class="appointment-box">
+            <button class="appointment-btn" onclick="toggleDetails('<?php echo $appointment['Appointment_ID']; ?>')">
+                <div class="appointment-info">
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Car_Model']); ?></div>
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Service_Desc']); ?></div>
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Date']); ?></div>
+                </div>
+            </button>
+
+            <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
                 <div class="appointment-detail">
-                        <label>Date:</label>
-                        <span><?php echo htmlspecialchars($appointment['Date']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Time:</label>
-                        <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Service:</label>
-                        <span><?php echo htmlspecialchars($appointment['Service_Desc']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Fee:</label>
-                        <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Mechanic:</label>
-                        <span><?php
-                            if ($appointment['Mech_ID'] === null){
-                                echo htmlspecialchars("No mechanic assigned at the moment");
-                            } else {
-                                $name = getMechanicName($appointment['Mech_ID']);
-                                echo htmlspecialchars($name);} ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Status:</label>
-                        <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Location:</label>
-                        <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Estimated Date:</label>
-                            <span><?php
-                                if ($appointment['Estimated_Date'] === null){
-                                    echo htmlspecialchars("Estimated date is not yet assigned at the moment");
-                                } else {
-                                    echo htmlspecialchars($appointment['Estimated_Date']);} ?></span>
-                    </div>
+                    <label>Time:</label>
+                    <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No current appointments available.</p>
-        <?php endif; ?>
-    </div>
-
-    
-    <div id="done" class="tab-content">
-        <?php if (count($doneAppointments) > 0): ?>
-            <?php foreach ($doneAppointments as $appointment): ?>
-                <div class="appointment-box">
-                    <div class="appointment-detail">
-                        <label>Date:</label>
-                        <span><?php echo htmlspecialchars($appointment['Date']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Time:</label>
-                        <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Service:</label>
-                        <span><?php echo htmlspecialchars($appointment['Service_Desc']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Fee:</label>
-                        <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Mechanic:</label>
-                        <span><?php
-                            if ($appointment['Mech_ID'] === null){
-                                echo htmlspecialchars("No mechanic assigned at the moment");
-                            } else {
-                                $name = getMechanicName($appointment['Mech_ID']);
-                                echo htmlspecialchars($name);} ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Location:</label>
-                        <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Estimated Date:</label>
-                        <span><?php
-                            if ($appointment['Estimated_Date'] === null){
-                                echo htmlspecialchars("Estimated date is not yet assigned at the moment");
-                            } else {
-                                echo htmlspecialchars($appointment['Estimated_Date']);} ?></span>
-                    </div>
-                    <div class="appointment-detail">
-                        <label>Feedback:</label>
-                        <span>
-                            <?php
-                                echo $appointment['Feedback'];
-                            ?>
-                        </span>
-                    </div>
-
-                    <?php if ($appointment['Feedback'] === null): ?>
-                        <div>
-                            <form class='feedback-form' id='feedback-form' action='../core/submitFeedback.php' method='POST'>
-                                <input type='hidden' name='appointment_id' value='<?php echo $appointment['Appointment_ID']; ?>'>
-                                <input type='text' id='feedback' name='feedback' placeholder='Add a feedback for your experience'>
-                                <button type='submit'>Submit Feedback</button>
-                            </form>
-                        </div>
-                    <?php endif; ?>
-
+                <div class="appointment-detail">
+                    <label>Fee:</label>
+                    <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No completed appointments available.</p>
-        <?php endif; ?>
-    </div>
+                <div class="appointment-detail">
+                    <label>Mechanic:</label>
+                    <span><?php
+                        if ($appointment['Mech_ID'] === null) {
+                            echo htmlspecialchars("No mechanic assigned at the moment");
+                        } else {
+                            $name = getMechanicName($appointment['Mech_ID']);
+                            echo htmlspecialchars($name);
+                        } ?>
+                    </span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Status:</label>
+                    <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Location:</label>
+                    <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Estimated Date:</label>
+                    <span><?php
+                        if ($appointment['Estimated_Date'] === null) {
+                            echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                        } else {
+                            echo htmlspecialchars($appointment['Estimated_Date']);
+                        } ?>
+                    </span>
+                </div>
+            </div> <!-- Closing for appointment-details -->
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>No current appointments available.</p>
+    <?php endif; ?>
+</div> <!-- Closing for current tab-content -->
+
+<div id="done" class="tab-content">
+    <?php if (count($doneAppointments) > 0): ?>
+        <?php foreach ($doneAppointments as $appointment): ?>
+            <button class="appointment-btn" onclick="toggleDetails('<?php echo $appointment['Appointment_ID']; ?>')">
+                <div class="appointment-info">
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Car_Model']); ?></div>
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Service_Desc']); ?></div>
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Date']); ?></div>
+                </div>
+            </button>
+
+            <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
+                <div class="appointment-detail">
+                    <label>Time:</label>
+                    <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Fee:</label>
+                    <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Mechanic:</label>
+                    <span><?php
+                        if ($appointment['Mech_ID'] === null) {
+                            echo htmlspecialchars("No mechanic assigned at the moment");
+                        } else {
+                            $name = getMechanicName($appointment['Mech_ID']);
+                            echo htmlspecialchars($name);
+                        } ?>
+                    </span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Status:</label>
+                    <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Location:</label>
+                    <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Estimated Date:</label>
+                    <span><?php
+                        if ($appointment['Estimated_Date'] === null) {
+                            echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                        } else {
+                            echo htmlspecialchars($appointment['Estimated_Date']);
+                        } ?>
+                    </span>
+                </div>
+                <div class="appointment-detail">
+                    <label>Feedback:</label>
+                    <span><?php echo htmlspecialchars($appointment['Feedback']); ?></span>
+                </div>
+            </div> <!-- Closing for appointment-details -->
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>No completed appointments available.</p>
+    <?php endif; ?>
+</div>  <!-- Closing for done tab-content -->
+
+
+
 
     <div class="home-footer">
         <button class="home-footer-button" onclick="location.href='homepage.php'">
@@ -239,14 +255,33 @@ try {
             <span>Profile</span>
         </button>
     </div>
-    <script>
-        function openTab(event, tabId) {
-            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
+    <script>
+        function openTab(event, tabName) {
+            var tabContents = document.querySelectorAll('.tab-content');
+            var tabs = document.querySelectorAll('.tab');
+
+            tabContents.forEach(function (content) {
+                content.classList.remove('active');
+            });
+
+            tabs.forEach(function (tab) {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
             event.currentTarget.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
+        }
+
+        function toggleDetails(appointmentID) {
+            var detailsDiv = document.getElementById('details-' + appointmentID);
+            if (detailsDiv.style.display === "block") {
+                detailsDiv.style.display = "none";
+            } else {
+                detailsDiv.style.display = "block";
+            }
         }
     </script>
 </body>
+
 </html>
