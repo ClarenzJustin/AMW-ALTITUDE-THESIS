@@ -93,7 +93,7 @@ if (isset($_POST['login'])) {
             max-width: 400px; /* Restrict maximum width */
         }
         .card-header {
-            background-color: red; /* Red background for the header */
+            background-color: #dc3545; /* Red background for the header */
             color: white;
             font-weight: bold;
             text-align: center;
@@ -105,7 +105,7 @@ if (isset($_POST['login'])) {
             padding: 20px; /* Add padding inside the form */
         }
         .btn-login {
-            background-color: red; /* Red background for the button */
+            background-color: #dc3545; /* Red background for the button */
             color: white; /* White text for contrast */
             border: none; /* Remove default border */
             padding: 10px;
