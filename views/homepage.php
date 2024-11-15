@@ -73,16 +73,16 @@ if ($carOwnerResult->num_rows > 0) {
         <h1>Good day, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
     </div>
     
-    <div class="tab-container">
+    <!-- <div class="tab-container">
         <div class="tab active" onclick="openTab(event, 'home')">Categories</div>
         <div class="tab" onclick="openTab(event, 'allServ')">All Services</div>
-    </div>
+    </div> -->
     
-    <div id="home" class="tab-content active">
+    <div id="home" class="#">
         <div class="service-main-content">
         <div class="service-container">
 
-    <div class="service-card" onclick="location.href='Preventive.php'">
+    <!-- <div class="service-card" onclick="location.href='Preventive.php'">
         <img class="service-image" src="../assets/images/Preventive.png" alt="Preventive">
         <span class="service-title">Preventive Maintenance</span>
     </div>
@@ -97,7 +97,7 @@ if ($carOwnerResult->num_rows > 0) {
     <div class="service-card" onclick="location.href='Predictive.php'">
         <img class="service-image" src="../assets/images/Predictive.png" alt="Predictive">
         <span class="service-title">Predictive Maintenance</span>
-    </div>
+    </div> -->
 
 </div>
 
@@ -127,7 +127,7 @@ if ($carOwnerResult->num_rows > 0) {
     </div>
 
     
-    <div id="allServ" class="tab-content">
+    <div id="allServ" class="#">
     <div class="service-search-container">
             <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for services...">
         </div>
@@ -206,7 +206,7 @@ if ($carOwnerResult->num_rows > 0) {
             <span>Profile</span>
         </button>
     </div>
-    <script>
+    <!-- <script>
         function openTab(event, tabId) {
             document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -214,7 +214,7 @@ if ($carOwnerResult->num_rows > 0) {
             event.currentTarget.classList.add('active');
             document.getElementById(tabId).classList.add('active');
         }
-    </script>
+    </script> -->
     <script src="../assets/js/homepage.js"></script>
     <script>
         // Function to filter services based on user input in the search bar
