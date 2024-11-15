@@ -43,13 +43,14 @@
       <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           <i class="fas fa-fw fa-book"></i>
-          <span>Bookings</span>
+          <span>Appointments</span>
         </a>
         <div class="dropdown-menu" aria-labelledby="pagesDropdown">
-          <h6 class="dropdown-header">Bookings:</h6>
-          <a class="dropdown-item" href="admin-view-bookings.php">Manage</a>
-          <a class="dropdown-item" href="admin-manage-bookings.php">Requests</a>
-          <a class="dropdown-item" href="admin-logs-bookings.php">Logs</a>
+          <h6 class="dropdown-header">Appointments:</h6>
+          <a class="dropdown-item" href="admin-walk-in.php">Add</a>
+          <a class="dropdown-item" href="admin-manage-appointments.php">Manage</a>
+          <a class="dropdown-item" href="admin-request-appointments.php">Requests</a>
+          <a class="dropdown-item" href="admin-logs-appointments.php">Logs</a>
         </div>
       </li>
 

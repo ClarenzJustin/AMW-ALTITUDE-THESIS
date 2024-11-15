@@ -147,7 +147,8 @@
                       <th>Status</th>
                   </tr>
                 </thead>
-                <tbody>
+
+               <!-- <tbody>
                 <?php
                   $ret = "SELECT CONCAT(co.F_Name, ' ', co.L_Name) AS Car_Owner,
                       a.Date, a.Time, CONCAT(m.F_Name, ' ', m.L_Name) AS Mechanic,
@@ -188,7 +189,7 @@
                 ?>
 
                 </tbody>
-                
+                -->
               </table>
             </div>
           </div>
