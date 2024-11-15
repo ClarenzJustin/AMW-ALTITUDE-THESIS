@@ -2,6 +2,50 @@
 require('../core/sessionValidation.php');
 require('../core/db.php');
 
+function getFeedback($Job_Order)
+{
+    global $conn;
+    $fb_sql = "SELECT Feedback FROM appointment_logs WHERE Job_Order = ?";
+    $fb_stmt = $conn->prepare($fb_sql);
+    $fb_stmt->bind_param("i", $Job_Order);
+    $fb_stmt->execute();
+    $fb_stmt->bind_result($feedback);
+    $fb_stmt->fetch();
+    $fb_stmt->close();
+
+    return $feedback ?: null;
+}
+
+function getMechanicName($Mech_ID)
+{
+    global $conn;
+    $mechanicSql = "SELECT F_Name, L_Name FROM mechanic_credentials WHERE Mech_ID = ?";
+    $stmt = $conn->prepare($mechanicSql);
+    $stmt->bind_param("i", $Mech_ID);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $mechanicName = $result->fetch_assoc();
+    $stmt->close();
+    return $mechanicName['F_Name'] . " " . $mechanicName['L_Name'];
+}
+function getMechanicList($Appointment_ID)
+{
+    global $conn;
+    $sql = "SELECT Mech_ID FROM appointment_mechanic WHERE Appointment_ID = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $Appointment_ID);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $stmt->close();
+    $mechanicNames = [];
+    while ($row = $result->fetch_assoc()) {
+        $Mech_ID = $row['Mech_ID'];
+        $mechanicNames[] = getMechanicName($Mech_ID);
+    }
+    return $mechanicNames;
+}
+
+
 try {
     $loggedInAccID = $_SESSION['Acc_ID'];
 
@@ -40,10 +84,11 @@ try {
     }
     $stmt->close();
 
-    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID,
-                              a.Location, a.Status, a.Estimated_Date, s.Service_Fee
+    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Job_Order, a.Date, a.Time, s.Service_Desc, a.Car_ID,
+                              a.Location, a.Status, a.Release_Date, s.Service_Fee, ci.Model AS Car_Model
                               FROM appointments a
                               JOIN car_services s ON a.Service_ID = s.Service_ID
+                              JOIN car_information ci ON a.Car_ID = ci.Car_ID
                               WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
                               AND a.Status IN ('Done', 'Complete')
                               ORDER BY
@@ -129,7 +174,17 @@ try {
                     <label>Fee:</label>
                     <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                 </div>
-                
+                <div class="appointment-detail">
+                    <label>Mechanic:</label>
+                    <span><?php
+                        if (count(getMechanicList($appointment['Appointment_ID'])) === 0){
+                            echo htmlspecialchars("No mechanics assigned at the moment");
+                        } else {
+                            echo htmlspecialchars(implode(", ", getMechanicList($appointment['Appointment_ID'])));;
+                        }
+                        ?>
+                    </span>
+                </div>
                 <div class="appointment-detail">
                     <label>Status:</label>
                     <span><?php echo htmlspecialchars($appointment['Status']); ?></span>
@@ -175,6 +230,17 @@ try {
                     <label>Fee:</label>
                     <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                 </div>
+                <div class="appointment-detail">
+                    <label>Mechanic:</label>
+                    <span><?php
+                        if (count(getMechanicList($appointment['Appointment_ID'])) === 0){
+                            echo htmlspecialchars("No mechanics assigned at the moment");
+                        } else {
+                            echo htmlspecialchars(implode(", ", getMechanicList($appointment['Appointment_ID'])));;
+                        }
+                        ?>
+                    </span>
+                </div>
                 
                 <div class="appointment-detail">
                     <label>Status:</label>
@@ -185,18 +251,26 @@ try {
                     <span><?php echo htmlspecialchars($appointment['Location']); ?></span>
                 </div>
                 <div class="appointment-detail">
-                    <label>Estimated Date:</label>
+                    <label>Release Date:</label>
                     <span><?php
-                        if ($appointment['Estimated_Date'] === null) {
-                            echo htmlspecialchars("Estimated date is not yet assigned at the moment");
+                        if ($appointment['Release_Date'] === null) {
+                            echo htmlspecialchars("Release date is not yet assigned at the moment");
                         } else {
-                            echo htmlspecialchars($appointment['Estimated_Date']);
+                            echo htmlspecialchars($appointment['Release_Date']);
                         } ?>
                     </span>
                 </div>
                 <div class="appointment-detail">
                     <label>Feedback:</label>
-                    <span><?php echo htmlspecialchars($appointment['Feedback']); ?></span>
+                        <?php if (getFeedback($appointment['Job_Order']) === null): ?>
+                        <form class='feedback-form' id='feedback-form' action='../core/submitFeedback.php' method='POST'>
+                            <input type='hidden' name='appointment_id' value='<?php echo $appointment['Appointment_ID']; ?>'>
+                            <input type='text' id='feedback' name='feedback' placeholder='Add a feedback for your experience' required>
+                            <button type='submit'>Submit Feedback</button>
+                        </form>
+                        <?php else: ?>
+                    <span><?php echo htmlspecialchars(getFeedback($appointment['Job_Order'])) ?></span>
+                    <?php endif; ?>
                 </div>
             </div> <!-- Closing for appointment-details -->
         <?php endforeach; ?>
@@ -204,9 +278,6 @@ try {
         <p>No completed appointments available.</p>
     <?php endif; ?>
 </div>  <!-- Closing for done tab-content -->
-
-
-
 
     <div class="home-footer">
         <button class="home-footer-button" onclick="location.href='homepage.php'">
