@@ -5,6 +5,18 @@ include('../vendor/inc/checklogin.php');
 check_login();
 $aid = $_SESSION['a_id'];
 
+// Get the current date and the start of the week
+$currentDate = new DateTime();
+$currentWeekStart = new DateTime();
+$currentWeekStart->modify('monday this week');
+$currentWeekEnd = new DateTime();
+$currentWeekEnd->modify('sunday this week');
+
+$nextWeekStart = new DateTime();
+$nextWeekStart->modify('monday next week');
+$nextWeekEnd = new DateTime();
+$nextWeekEnd->modify('sunday next week');
+
 // Fetch mechanic's username
 $query = "SELECT Username FROM accounts WHERE Acc_ID = ?";
 $stmt = $mysqli->prepare($query);
@@ -25,57 +37,67 @@ $mechStmt->close();
 
 $tasks = [];
 
-// Fetch tasks assigned to the mechanic from appointments
-$taskQuery = "
+$getAppointments = "SELECT Appointment_ID FROM appointment_mechanic WHERE Mech_ID = ?";
+$getAppointmentsStmt = $mysqli->prepare($getAppointments);
+$getAppointmentsStmt->bind_param("i", $mech_id);
+$getAppointmentsStmt->execute();
+$appointmentResult = $getAppointmentsStmt->get_result();
+$getAppointmentsStmt->close();
+$apIDs = [];
+
+while ($row = $appointmentResult->fetch_assoc()){
+    $ap_id = $row['Appointment_ID'];
+    $apIDs[] = $ap_id;
+}
+
+foreach ($apIDs as $apID) {
+    // Fetch tasks assigned to the mechanic from appointments
+    $taskQuery = "
     SELECT ci.Brand, ci.Model, ci.Plate_Num, cs.Service_Desc, ap.Date, ap.Time, ap.Location, ap.Status, ap.Estimated_Date
     FROM appointments ap
     JOIN car_information ci ON ap.Car_ID = ci.Car_ID
     JOIN car_services cs ON ap.Service_ID = cs.Service_ID
-    WHERE ap.Mech_ID = ? AND ap.Status != 'Done'
-";
+    WHERE ap.Appointment_ID = ? AND ap.Status != 'Done'
+    ";
 
-$taskStmt = $mysqli->prepare($taskQuery);
-$taskStmt->bind_param("i", $mech_id);
-$taskStmt->execute();
-$taskResult = $taskStmt->get_result();
+    $taskStmt = $mysqli->prepare($taskQuery);
+    if (!$taskStmt) {
+        die("Failed to prepare statement: " . $mysqli->error);
+    }
 
-// Get the current date and the start of the week
-$currentDate = new DateTime();
-$currentWeekStart = new DateTime();
-$currentWeekStart->modify('monday this week');
-$currentWeekEnd = new DateTime();
-$currentWeekEnd->modify('sunday this week');
+    $taskStmt->bind_param("i", $apID); // Bind the correct Appointment ID
+    $taskStmt->execute();
+    $taskResult = $taskStmt->get_result();
 
-$nextWeekStart = new DateTime();
-$nextWeekStart->modify('monday next week');
-$nextWeekEnd = new DateTime();
-$nextWeekEnd->modify('sunday next week');
+    // Iterate over the fetched results
+    while ($taskRow = $taskResult->fetch_assoc()) {
+        $taskDate = new DateTime($taskRow['Date']);            // Task Date
+        $estimatedDate = new DateTime($taskRow['Estimated_Date']); // Estimated Date
 
-// Check if each task is within the current week
-while ($taskRow = $taskResult->fetch_assoc()) {
-    $taskDate = new DateTime($taskRow['Date']);  // Task Date
-    $estimatedDate = new DateTime($taskRow['Estimated_Date']);  // Estimated Date
+        // Check if the task is in the current week
+        $isThisWeek = $estimatedDate >= $currentWeekStart && $estimatedDate <= $currentWeekEnd;
 
-    // Check if the task is in the current week
-    $isThisWeek = $estimatedDate >= $currentWeekStart && $estimatedDate <= $currentWeekEnd;
-    
-    // Check if the task is in the next week
-    $isNextWeek = $estimatedDate >= $nextWeekStart && $estimatedDate <= $nextWeekEnd;
-    $tasks[] = [
-        'brand' => $taskRow['Brand'],
-        'model' => $taskRow['Model'],
-        'plate' => $taskRow['Plate_Num'],
-        'service' => $taskRow['Service_Desc'],
-        'date' => $taskRow['Date'],
-        'time' => $taskRow['Time'],
-        'location' => $taskRow['Location'],
-        'status' => $taskRow['Status'],
-        'estimated_date' => $taskRow['Estimated_Date'],
-        'is_this_week' => $isThisWeek,
-        'is_next_week' => $isNextWeek
-    ];
+        // Check if the task is in the next week
+        $isNextWeek = $estimatedDate >= $nextWeekStart && $estimatedDate <= $nextWeekEnd;
+
+        // Append task details to the tasks array
+        $tasks[] = [
+            'brand' => $taskRow['Brand'],
+            'model' => $taskRow['Model'],
+            'plate' => $taskRow['Plate_Num'],
+            'service' => $taskRow['Service_Desc'],
+            'date' => $taskRow['Date'],
+            'time' => $taskRow['Time'],
+            'location' => $taskRow['Location'],
+            'status' => $taskRow['Status'],
+            'estimated_date' => $taskRow['Estimated_Date'],
+            'is_this_week' => $isThisWeek,
+            'is_next_week' => $isNextWeek
+        ];
+    }
+
+    $taskStmt->close(); // Close the statement for each iteration
 }
-$taskStmt->close();
 ?>
 
 <!DOCTYPE html>

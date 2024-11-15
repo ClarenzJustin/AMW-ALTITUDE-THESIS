@@ -11,40 +11,62 @@ if (empty($aid)) {
     die('No mechanic ID found in session.');
 }
 
+$mechQuery = "SELECT Mech_ID FROM mechanic_credentials WHERE Acc_ID = ?";
+$mechStmt = $mysqli->prepare($mechQuery);
+$mechStmt->bind_param("i", $aid);
+$mechStmt->execute();
+$mechStmt->bind_result($mech_id);
+$mechStmt->fetch();
+$mechStmt->close();
+
+$getAppointments = "SELECT Appointment_ID FROM appointment_mechanic WHERE Mech_ID = ?";
+$getAppointmentsStmt = $mysqli->prepare($getAppointments);
+$getAppointmentsStmt->bind_param("i", $mech_id);
+$getAppointmentsStmt->execute();
+$appointmentResult = $getAppointmentsStmt->get_result();
+$getAppointmentsStmt->close();
+$apIDs = [];
+
+while ($row = $appointmentResult->fetch_assoc()){
+    $ap_id = $row['Appointment_ID'];
+    $apIDs[] = $ap_id;
+}
+
 $appointments = [];
 
+foreach ($apIDs as $appointmentID) {
 // Query to fetch appointment data for the mechanic
-$sql = "
+    $sql = "
     SELECT ap.Estimated_Date, ap.Service_ID, cs.Service_Desc
     FROM appointments ap
-    JOIN mechanic_credentials mc ON ap.Mech_ID = mc.Mech_ID
     JOIN car_services cs ON ap.Service_ID = cs.Service_ID
-    WHERE mc.Mech_ID = ? AND ap.Status = 'Pending' AND ap.status != 'Done'
+    WHERE ap.Appointment_ID = ? AND ap.Status = 'Pending' AND ap.status != 'Done'
 ";
 
-$stmt = $mysqli->prepare($sql);
-if ($stmt === false) {
-    die('Query preparation failed: ' . $mysqli->error);
-}
-
-$stmt->bind_param("i", $aid);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        $appointments[] = [
-            'title' => $row['Service_Desc'],
-            'start' => date('Y-m-d', strtotime($row['Estimated_Date'])),
-        ];
+    $stmt = $mysqli->prepare($sql);
+    if ($stmt === false) {
+        die('Query preparation failed: ' . $mysqli->error);
     }
-} else {
-    if ($result->num_rows === 0) {
-        $no_appointments_message = "No appointments found for this mechanic.";
-    }
-}
 
-$stmt->close();
+    $stmt->bind_param("i", $appointmentID);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $appointments[] = [
+                'title' => $row['Service_Desc'],
+                'start' => date('Y-m-d', strtotime($row['Estimated_Date'])),
+            ];
+        }
+    } else {
+        if ($result->num_rows === 0) {
+            $no_appointments_message = "No appointments found for this mechanic.";
+        }
+    }
+
+    $stmt->close();
+}
 ?>
 
 <!DOCTYPE html>
