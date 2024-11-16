@@ -150,7 +150,7 @@
         </div>
 
         <div class="text-center mb-4">
-            <button class="btn btn-primary" onclick="downloadAnalyticsData()">Download Analytics Data</button>
+            <button class="btn btn-primary" onclick="downloadAnalyticsData()">Download Auto Generated Report</button>
         </div>
 
         <!-- Sticky Footer -->
