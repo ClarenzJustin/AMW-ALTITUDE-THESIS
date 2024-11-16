@@ -189,7 +189,7 @@ try {
         <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>
         <p>Service Fee: ₱<?php echo htmlspecialchars($serviceFee); ?></p>
         <p>Disclaimer: Your booking request can be rejected and rescheduled by Autobarts.
-            Additional charges and services may be added during the appointment or ongoing repairs.</p>
+            Additional charges and services may be applied during the appointment or repairs.</p>
 
         <input type="hidden" id="serviceID" value="<?php echo htmlspecialchars($serviceID); ?>">
 
