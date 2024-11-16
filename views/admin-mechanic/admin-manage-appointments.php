@@ -127,12 +127,12 @@
                         </form>
                       </td>
                       <td>
-                        <a href="admin-update-appointment.php?a_id=<?php echo $row->ID; ?>" class="badge badge-success">
-                          <i class="fa fa-user-edit"></i> Update
-                        </a>
-                        <a href="#" onclick="confirmDelete(<?php echo $row->ID; ?>, '<?php echo $row->source; ?>')" class="badge badge-danger">
-                          <i class="fa fa-trash"></i> Cancel
-                        </a>
+                          <a href="admin-update-appointment.php?a_id=<?php echo $row->ID; ?>&source=<?php echo $row->source; ?>" class="badge badge-success">
+                              <i class="fa fa-user-edit"></i> Update
+                          </a>
+                          <a href="#" onclick="confirmDelete(<?php echo $row->ID; ?>, '<?php echo $row->source; ?>')" class="badge badge-danger">
+                              <i class="fa fa-trash"></i> Cancel
+                          </a>
                       </td>
                     </tr>
                   <?php

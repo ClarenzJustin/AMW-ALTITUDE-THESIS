@@ -67,9 +67,9 @@
 
                 <tbody>
                   <?php
-                    $query = "SELECT Log_ID, Vehicle_Owner, Service, Mechanic, Date, Feedback, View
+                    $query = "SELECT Job_Order, Vehicle_Owner, Service, Mechanic, Date, Feedback, View
                               FROM appointment_logs WHERE Feedback != 'None'
-                              ORDER BY View ASC, Date DESC"; // Sort by View (unviewed first) and Date
+                              ORDER BY View ASC, Date DESC";
                     $stmt = $mysqli->prepare($query);
                     $stmt->execute();
                     $res = $stmt->get_result();
