@@ -1548,6 +1548,58 @@ body.my-appoints {
     background-color: #cce0ff;
 }
 
+/* carHistory.php */
+.car-history-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.car-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.car-history-table th, .car-history-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.car-history-table th {
+    background-color: #1360B6;
+    color: white;
+}
+
+.car-history-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.car-history-table tr:hover {
+    background-color: #ddd;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+    .car-history-table th, .car-history-table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .home-footer-button {
+        margin-bottom: 10px;
+        width: 100%;
+    }
+}
+
 /* Responsive Design */
 @media screen and (max-width: 768px) {
     .car-list-table {
