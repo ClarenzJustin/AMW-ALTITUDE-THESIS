@@ -1,0 +1,53 @@
+<?php
+require('../core/sessionValidation.php');
+require('../core/db.php');
+
+$loggedInAccID = $_SESSION['Acc_ID'];
+
+$carQuery = "SELECT Car_ID, Brand, Model, Year, Plate_Num, Fuel_Type 
+             FROM car_information 
+             WHERE CarOwner_ID = (SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?)";
+$carStmt = $conn->prepare($carQuery);
+$carStmt->bind_param("i", $loggedInAccID);
+$carStmt->execute();
+$carResult = $carStmt->get_result();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Car History</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="profile-page">
+    <div class="profile-header">
+        <h1>My Registered Cars</h1>
+    </div>
+    
+
+    <div class="home-footer">
+        <button class="home-footer-button" onclick="location.href='homepage.php'">
+            <img src="../assets/images/home.png" alt="Home">
+            <span>Home</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='myAppointments.php'">
+            <img src="../assets/images/user-appoint.png" alt="Appointments">
+            <span>Appointments</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='estimates.php'">
+            <img src="../assets/images/calculator.png" alt="Estimation">
+            <span>Estimation</span>
+        </button>
+        <button class="home-footer-button" onclick="location.href='carList.php'">
+            <img src="../assets/images/car-register.png" alt="Car Register">
+            <span>Your Vehicles</span>
+    </button>
+        <button class="home-footer-button" onclick="location.href='profile_form.php'">
+            <img src="../assets/images/user-profile.png" alt="Profile">
+            <span>Profile</span>
+        </button>
+    </div>
+</body>
+</html>
