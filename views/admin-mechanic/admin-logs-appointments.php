@@ -47,7 +47,7 @@
                     <th>Vehicle Owner</th>
                     <th>Service</th>
                     <th>Mechanic</th>
-                    <th>Date</th>
+                    <th>Release Date</th>
                     <th>Location</th>
                   </tr>
                 </thead>

@@ -76,19 +76,11 @@ if (isset($_POST['approve_booking'])) {
                     <i class="fas fa-table"></i> Bookings
                 </div>
                 <div class="card-body">
-                    <!-- Sorting Dropdown -->
-                    <div class="form-group">
-                        <label for="sortOption">Sort Bookings:</label>
-                        <select class="form-control" id="sortOption">
-                            <option value="asc" <?php echo (isset($_GET['sort']) && $_GET['sort'] == 'asc') ? 'selected' : ''; ?>>First to Request</option>
-                            <option value="desc" <?php echo (isset($_GET['sort']) && $_GET['sort'] == 'desc') ? 'selected' : ''; ?>>Last to Request</option>
-                        </select>
-                    </div>
-
                     <div class="table-responsive">
                         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                             <thead>
                             <tr>
+                                <th>#</th>
                                 <th>Car Owner</th>
                                 <th>Vehicle</th>
                                 <th>Date</th>
@@ -119,6 +111,7 @@ if (isset($_POST['approve_booking'])) {
                             while ($row = $res->fetch_object()) {
                                 ?>
                                 <tr id="booking-<?php echo $row->Appointment_ID; ?>">
+                                    <td><?php echo $row->Appointment_ID; ?></td>
                                     <td><?php echo $row->Car_Owner; ?></td>
                                     <td><?php echo $row->Vehicle; ?></td>
                                     <td><?php echo $row->Date; ?></td>
@@ -139,12 +132,7 @@ if (isset($_POST['approve_booking'])) {
                         </table>
                     </div>
                 </div>
-                <div class="card-footer small text-muted">
-                    <?php
-                    date_default_timezone_set("Africa/Nairobi");
-                    echo "The time is " . date("h:i:sa");
-                    ?>
-                </div>
+                <div class="card-footer small text-muted"></div>
             </div>
         </div>
         <!-- /.container-fluid -->
@@ -240,11 +228,11 @@ if (isset($_POST['approve_booking'])) {
 <script src="vendor/jquery/jquery.min.js"></script>
 <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-<script src="vendor/js/chart.js/Chart.min.js"></script>
+<script src="vendor/chart.js/Chart.min.js"></script>
 <script src="vendor/datatables/jquery.dataTables.js"></script>
 <script src="vendor/datatables/dataTables.bootstrap4.js"></script>
 <script src="vendor/js/sb-admin.min.js"></script>
-<script src="vendor/js/demo/chart-area-demo.js"></script>
+<script src="vendor/js/demo/datatables-demo.js"></script>
 <script src=vendor/js/book-admin.js></script>
 
 <script>
