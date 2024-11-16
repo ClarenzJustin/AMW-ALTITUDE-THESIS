@@ -188,6 +188,8 @@ try {
         <h2 class="popup-title">Home Service</h2>
         <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>
         <p>Service Fee: ₱<?php echo htmlspecialchars($serviceFee); ?></p>
+        <p>Disclaimer: Your booking request can be rejected and rescheduled by Autobarts.
+            Additional charges and services may be added during the appointment or ongoing repairs.</p>
 
         <input type="hidden" id="serviceID" value="<?php echo htmlspecialchars($serviceID); ?>">
 
