@@ -10,14 +10,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['plateNumber'])) {
 
     $normalizedPlateNumber = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $plateNumber)); 
 
-    $sql = " SELECT ci.Brand, ci.Model, ci.Year, ci.Fuel_Type, ap.Date,
-                 al.Service AS Service_Desc, co.L_Name, co.F_Name
-             FROM car_information ci
-             JOIN appointments ap ON ci.Car_ID = ap.Car_ID
-             JOIN appointment_logs al ON ap.Job_Order = al.Job_Order
-             JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
-             WHERE  REPLACE(UPPER(ci.Plate_Num), ' ', '') = 'ABC123'
-             AND ap.Status IN ('Done', 'Complete');";
+    $sql = "SELECT ci.Brand, ci.Model, ci.Year, ci.Fuel_Type,
+                   al.Job_Order, al.Service AS Service_Desc, al.Mechanic, ap.Location, al.Release_Date,
+                   co.L_Name, co.F_Name
+            FROM car_information ci
+            JOIN appointments ap ON ci.Car_ID = ap.Car_ID
+            JOIN appointment_logs al ON ap.Job_Order = al.Job_Order
+            JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
+            WHERE REPLACE(UPPER(ci.Plate_Num), ' ', '') = ?
+            AND ap.Status IN ('Done', 'Complete');";
     $stmt = $mysqli->prepare($sql);
     $stmt->bind_param("s", $normalizedPlateNumber);
     $stmt->execute();
@@ -46,12 +47,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['plateNumber'])) {
 
         if ($result->num_rows > 0) {
             $output .= "<table class='vehicle-history'>";
-            $output .= "<tr><th>Service Description</th><th>Date</th></tr>";
+            $output .= "<tr><th>Job Order</th><th>Service Description</th><th>Mechanic</th><th>Location</th><th>Release Date</th></tr>";
 
             while ($row = $result->fetch_assoc()) {
                 $output .= "<tr>";
+                $output .= "<td>" . htmlspecialchars($row['Job_Order']) . "</td>";
                 $output .= "<td>" . htmlspecialchars($row['Service_Desc']) . "</td>";
-                $output .= "<td>" . htmlspecialchars($row['Date']) . "</td>";
+                $output .= "<td>" . htmlspecialchars($row['Mechanic']) . "</td>";
+                $output .= "<td>" . htmlspecialchars($row['Location']) . "</td>";
+                $output .= "<td>" . htmlspecialchars($row['Release_Date']) . "</td>";
                 $output .= "</tr>";
             }
 
