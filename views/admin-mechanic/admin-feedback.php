@@ -9,7 +9,7 @@
       $view = $_GET['view'];
       $f_id = $_GET['f_id'];
 
-      $update_query = "UPDATE appointment_logs SET View = ? WHERE Log_ID = ?";
+      $update_query = "UPDATE appointment_logs SET View = ? WHERE Job_Order = ?";
       $stmt = $mysqli->prepare($update_query);
       $stmt->bind_param("ii", $view, $f_id);
       $stmt->execute();
@@ -84,9 +84,9 @@
                       <td><?php echo htmlspecialchars($row->Service); ?></td>
                       <td>
                         <?php if ($row->View == 0): ?>
-                          <a href="admin-feedback.php?f_id=<?php echo $row->Log_ID; ?>&view=1" class="badge badge-success"><i class="fa fa-check"></i> Read</a>
+                          <a href="admin-feedback.php?f_id=<?php echo $row->Job_Order; ?>&view=1" class="badge badge-success"><i class="fa fa-check"></i> Read</a>
                         <?php else: ?>
-                          <a href="admin-feedback.php?f_id=<?php echo $row->Log_ID; ?>&view=0" class="badge badge-warning"><i class="fa fa-eye-slash"></i> Unread</a>
+                          <a href="admin-feedback.php?f_id=<?php echo $row->Job_Order; ?>&view=0" class="badge badge-warning"><i class="fa fa-eye-slash"></i> Unread</a>
                         <?php endif; ?>
                       </td>
                     </tr>
