@@ -97,7 +97,17 @@ if (isset($_POST['status']) && isset($_POST['appointment_id'])) {
                                             <td><?php echo htmlspecialchars($row->Vehicle_Owner); ?></td>
                                             <td><?php echo htmlspecialchars($row->Date); ?></td>
                                             <td><?php echo htmlspecialchars($row->Time); ?></td>
-                                            <td><?php echo htmlspecialchars($row->Plate_Num); ?></td>
+                                            <td><?php
+                                                    $plate = $row->Plate_Num;
+                                                    if (strlen($plate) == 6) {
+                                                        echo substr($plate, 0, 3) . ' ' . substr($plate, 3, 3);
+                                                    } elseif (strlen($plate) == 7) {
+                                                        echo substr($plate, 0, 3) . ' ' . substr($plate, 3, 4);
+                                                    } else {
+                                                        echo $plate;
+                                                    }
+                                                ?>
+                                            </td>
                                             <td><?php echo htmlspecialchars($row->Mechanics); ?></td>
                                             <td><?php echo htmlspecialchars($row->Service_Desc); ?></td>
                                             <td><?php echo htmlspecialchars($row->Location); ?></td>
@@ -107,7 +117,7 @@ if (isset($_POST['status']) && isset($_POST['appointment_id'])) {
                                                     <?php if ($row->Status == 'Accepted'): ?>
                                                         <button type="submit" name="status" value="Pending" class="btn btn-warning">Pending</button>
                                                     <?php elseif ($row->Status == 'Pending'): ?>
-                                                        <button type="submit" name="status" value="Done" class="btn btn-success">Done</button>
+                                                        <a href="admin-done-appointments.php?appointment_id=<?php echo $row->Appointment_ID; ?>" class="btn btn-success">Done</a>
                                                     <?php elseif ($row->Status == 'Done'): ?>
                                                         <button type="button" class="btn btn-secondary" disabled>Done</button>
                                                     <?php endif; ?>

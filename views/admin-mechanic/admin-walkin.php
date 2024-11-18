@@ -96,7 +96,17 @@ if (isset($_POST['status']) && isset($_POST['walk_id'])) {
                                                 ?>
                                             </td>
                                             <td><?php echo htmlspecialchars($row->Mechanics); ?></td>
-                                            <td><?php echo htmlspecialchars($row->Plate_Num); ?></td>
+                                            <td><?php
+                                                    $plate = $row->Plate_Num;
+                                                    if (strlen($plate) == 6) {
+                                                        echo substr($plate, 0, 3) . ' ' . substr($plate, 3, 3);
+                                                    } elseif (strlen($plate) == 7) {
+                                                        echo substr($plate, 0, 3) . ' ' . substr($plate, 3, 4);
+                                                    } else {
+                                                        echo $plate;
+                                                    }
+                                                ?>
+                                            </td>
                                             <td><?php echo htmlspecialchars($row->Service_Desc); ?></td>
                                             <td>
                                                 <form action="admin-walkin.php" method="POST" style="display: inline;">
@@ -104,7 +114,7 @@ if (isset($_POST['status']) && isset($_POST['walk_id'])) {
                                                     <?php if ($row->Status == 'Accepted'): ?>
                                                         <button type="submit" name="status" value="Pending" class="btn btn-warning">Pending</button>
                                                     <?php elseif ($row->Status == 'Pending'): ?>
-                                                        <button type="submit" name="status" value="Done" class="btn btn-success">Done</button>
+                                                        <a href="admin-done-walkin.php?walk_id=<?php echo $row->Walk_ID; ?>" class="btn btn-success">Done</a>
                                                     <?php elseif ($row->Status == 'Done'): ?>
                                                         <button type="button" class="btn btn-secondary" disabled>Done</button>
                                                     <?php endif; ?>
