@@ -47,7 +47,7 @@
         </a>
         <div class="dropdown-menu" aria-labelledby="pagesDropdown">
           <h6 class="dropdown-header">Bookings:</h6>
-          <a class="dropdown-item" href="admin-walk-in.php">Add</a>
+          <a class="dropdown-item" href="admin-add-walkin.php">Add</a>
           <a class="dropdown-item" href="admin-manage-appointments.php">Manage</a>
           <a class="dropdown-item" href="admin-request-appointments.php">Requests</a>
           <a class="dropdown-item" href="admin-logs-appointments.php">Logs</a>

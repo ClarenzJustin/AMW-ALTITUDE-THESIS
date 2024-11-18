@@ -2,6 +2,8 @@
 session_start();
 include('vendor/inc/config.php');
 
+$error = ""; // Initialize error variable
+
 if (isset($_POST['login'])) {
     $uname = $_POST['uname'];
     $pwd = $_POST['pwd'];
@@ -63,6 +65,7 @@ if (isset($_POST['login'])) {
 }
 ?>
 
+<!-- HTML part -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,43 +81,43 @@ if (isset($_POST['login'])) {
     <link href="vendor/css/sb-admin.css" rel="stylesheet">
     <style>
         body {
-            background-color: white; /* Set background to white */
+            background-color: white;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh; /* Full screen height */
-            margin: 0; /* Remove default margins */
+            height: 100vh;
+            margin: 0;
         }
         .card-login {
-            background-color: #f8f9fa; /* Light gray background for the form */
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow for depth */
-            border-radius: 10px; /* Rounded corners */
+            background-color: #f8f9fa;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
             width: 100%;
-            max-width: 400px; /* Restrict maximum width */
+            max-width: 400px;
         }
         .card-header {
-            background-color: #dc3545; /* Red background for the header */
+            background-color: #dc3545;
             color: white;
             font-weight: bold;
             text-align: center;
             font-size: 1.5em;
-            border-top-left-radius: 10px; /* Rounded corners for the top */
+            border-top-left-radius: 10px;
             border-top-right-radius: 10px;
         }
         .card-body {
-            padding: 20px; /* Add padding inside the form */
+            padding: 20px;
         }
         .btn-login {
-            background-color: #dc3545; /* Red background for the button */
-            color: white; /* White text for contrast */
-            border: none; /* Remove default border */
+            background-color: #dc3545;
+            color: white;
+            border: none;
             padding: 10px;
             font-size: 1em;
-            border-radius: 5px; /* Rounded corners */
-            transition: background-color 0.3s ease; /* Smooth hover effect */
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
         }
         .btn-login:hover {
-            background-color: darkred; /* Darker red on hover */
+            background-color: darkred;
         }
     </style>
 </head>
@@ -149,8 +152,14 @@ if (isset($_POST['login'])) {
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script src="vendor/js/swal.js"></script>
+
+    <?php if ($error): ?>
+        <script>
+            swal("Error", "<?php echo $error; ?>", "error");
+        </script>
+    <?php endif; ?>
+
     <script>
-        // Function to toggle password visibility
         document.getElementById('showPassword').addEventListener('change', function () {
             var passwordField = document.getElementById('inputPassword');
             if (this.checked) {
