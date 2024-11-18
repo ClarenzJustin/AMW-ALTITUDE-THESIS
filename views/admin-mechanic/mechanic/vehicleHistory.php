@@ -8,32 +8,25 @@ $aid = $_SESSION['a_id'];
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['plateNumber'])) {
     $plateNumber = $_POST['plateNumber'];
 
-    // Normalize the plate number by removing spaces (including non-breaking spaces), 
-    // converting to uppercase, and stripping out any non-alphanumeric characters
     $normalizedPlateNumber = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $plateNumber)); 
 
-    // Query to get vehicle info and service history
-    $sql = "
-        SELECT ci.Brand, ci.Model, ci.Year, ci.Fuel_Type, ap.Date, cs.Service_Desc, co.L_Name, co.F_Name
-        FROM car_information ci
-        JOIN appointments ap ON ci.Car_ID = ap.Car_ID
-        JOIN car_services cs ON ap.Service_ID = cs.Service_ID
-        JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
-        WHERE REPLACE(UPPER(ci.Plate_Num), ' ', '') = ? AND ap.Status = 'Done'
-    ";
-
+    $sql = " SELECT ci.Brand, ci.Model, ci.Year, ci.Fuel_Type, ap.Date,
+                 al.Service AS Service_Desc, co.L_Name, co.F_Name
+             FROM car_information ci
+             JOIN appointments ap ON ci.Car_ID = ap.Car_ID
+             JOIN appointment_logs al ON ap.Job_Order = al.Job_Order
+             JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
+             WHERE  REPLACE(UPPER(ci.Plate_Num), ' ', '') = 'ABC123'
+             AND ap.Status IN ('Done', 'Complete');";
     $stmt = $mysqli->prepare($sql);
     $stmt->bind_param("s", $normalizedPlateNumber);
     $stmt->execute();
     $result = $stmt->get_result();
 
-    // Query to get basic vehicle info even if no service history
-    $infoSql = "
-        SELECT ci.Brand, ci.Model, ci.Year, ci.Fuel_Type, co.L_Name, co.F_Name
+    $infoSql = "SELECT ci.Brand, ci.Model, ci.Year, ci.Fuel_Type, co.L_Name, co.F_Name
         FROM car_information ci
         JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
-        WHERE REPLACE(UPPER(ci.Plate_Num), ' ', '') = ?
-    ";
+        WHERE REPLACE(UPPER(ci.Plate_Num), ' ', '') = ?";
 
     $infoStmt = $mysqli->prepare($infoSql);
     $infoStmt->bind_param("s", $normalizedPlateNumber);
@@ -51,7 +44,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['plateNumber'])) {
         $output .= "<p class='center-text vehicle-info'>" . htmlspecialchars($vehicleInfo) . "</p>";
         $output .= "<p class='center-text customer-name'>Customer name: " . htmlspecialchars($customerName) . "</p>";
 
-        // Check if there are completed services
         if ($result->num_rows > 0) {
             $output .= "<table class='vehicle-history'>";
             $output .= "<tr><th>Service Description</th><th>Date</th></tr>";
@@ -73,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['plateNumber'])) {
 
     $stmt->close();
     $infoStmt->close();
-    echo $output;  // Send only the search result content
+    echo $output;
     exit;
 }
 ?>
@@ -134,15 +126,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['plateNumber'])) {
 
                 xhr.onreadystatechange = function() {
                     if (xhr.readyState == 4 && xhr.status == 200) {
-                        // Update the history container only after receiving the response
                         document.getElementById('history').innerHTML = xhr.responseText;
                     }
                 };
 
-                // Send the plate number as part of the POST data
                 xhr.send('plateNumber=' + encodeURIComponent(plateNumber));
             } else {
-                // Clear the results if no input
                 document.getElementById('history').innerHTML = '';
             }
         });

@@ -33,35 +33,29 @@ $aid = $_SESSION['a_id'];
                     if (isset($_POST['plate_num'])) {
                         $plateNumber = $_POST['plate_num'];
 
-                        $query = "SELECT ci.Plate_Num, CONCAT(co.F_Name, ' ', co.L_Name) AS Car_Owner, ci.Brand, ci.Model, ci.Year, ci.Fuel_Type
-                                  FROM car_information ci
-                                  JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
-                                  WHERE ci.Plate_Num = ?";
+                         $query = "SELECT Job_Order, Plate_Num, Car_Info, Vehicle_Owner
+                                    FROM appointment_logs
+                                    WHERE Plate_Num = ?";
                         $stmt = $mysqli->prepare($query);
                         $stmt->bind_param("s", $plateNumber);
                         $stmt->execute();
                         $result = $stmt->get_result();
 
                         if ($result->num_rows > 0) {
-                            $carInfo = $result->fetch_object();
+                            $logDetails = $result->fetch_object();
 
-                            // Format the plate number
-                            $plateNumberFormatted = strtoupper($carInfo->Plate_Num);
+                            $plateNumberFormatted = strtoupper($logDetails->Plate_Num);
                             if (!preg_match('/\s/', $plateNumberFormatted)) {
                                 $plateNumberFormatted = substr($plateNumberFormatted, 0, 3) . ' ' . substr($plateNumberFormatted, 3);
                             }
-
-                            // Format the car details
-                            $vehicleDetails = "{$carInfo->Brand} {$carInfo->Model} {$carInfo->Year} {$carInfo->Fuel_Type}";
                             ?>
 
-                            <!-- Display formatted details -->
                             <div class="text-center mt-4">
                                 <h3>Service History for: <?php echo $plateNumberFormatted; ?></h3>
-                                <p style="font-size: 1.4em;"><?php echo $vehicleDetails; ?></p>
+                                <p style="font-size: 1.4em;"><?php echo htmlspecialchars($logDetails->Car_Info); ?></p>
                                 <div style="display: inline;">
                                     <h5 style="display: inline;">Vehicle Owner:</h5>
-                                    <p style="display: inline; font-size: 1.2em;"><?php echo $carInfo->Car_Owner; ?></p>
+                                    <p style="display: inline; font-size: 1.2em;"><?php echo htmlspecialchars($logDetails->Vehicle_Owner); ?></p>
                                 </div>
                             </div>
 
@@ -75,6 +69,7 @@ $aid = $_SESSION['a_id'];
                                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                                     <thead>
                                     <tr>
+                                        <th>Job Order</th>
                                         <th>Service Description</th>
                                         <th>Date</th>
                                         <th>Mechanic Name</th>
@@ -83,12 +78,8 @@ $aid = $_SESSION['a_id'];
                                     </thead>
                                     <tbody>
                                     <?php
-                                    $historyQuery = "SELECT cs.Service_Desc, a.Date, CONCAT(m.F_Name, ' ', m.L_Name) AS Mechanic_Name, a.Location
-                                                     FROM appointments a
-                                                     JOIN car_services cs ON a.Service_ID = cs.Service_ID
-                                                     JOIN mechanic_credentials m ON a.Mech_ID = m.Mech_ID
-                                                     JOIN car_information ci ON a.Car_ID = ci.Car_ID
-                                                     WHERE ci.Plate_Num = ? AND a.Status = 'Done'";
+                                    $historyQuery = "SELECT Job_Order, Service, Release_Date, Mechanic, Location FROM appointment_logs
+                                                     WHERE Plate_Num = ?";
                                     $stmtHistory = $mysqli->prepare($historyQuery);
                                     $stmtHistory->bind_param("s", $plateNumber);
                                     $stmtHistory->execute();
@@ -97,9 +88,10 @@ $aid = $_SESSION['a_id'];
                                     while ($row = $historyResult->fetch_object()) {
                                         ?>
                                         <tr>
-                                            <td><?php echo $row->Service_Desc; ?></td>
-                                            <td><?php echo date("F d, Y", strtotime($row->Date)); ?></td>
-                                            <td><?php echo $row->Mechanic_Name; ?></td>
+                                            <td><?php echo $row->Job_Order; ?></td>
+                                            <td><?php echo $row->Service; ?></td>
+                                            <td><?php echo date("F d, Y", strtotime($row->Release_Date)); ?></td>
+                                            <td><?php echo $row->Mechanic; ?></td>
                                             <td><?php echo $row->Location; ?></td>
                                         </tr>
                                         <?php
