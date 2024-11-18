@@ -168,12 +168,19 @@ $stmt->close();
 
     <?php include("vendor/inc/footer.php"); ?>
 
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <?php include('vendor/inc/logoutModal.php');?>
+
     <!-- Bootstrap core JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
     <script>
-        // Pass the total number of mechanics from PHP to JavaScript
         var maxMechanics = <?php echo $total_mechanics; ?>;
     </script>
     <script>

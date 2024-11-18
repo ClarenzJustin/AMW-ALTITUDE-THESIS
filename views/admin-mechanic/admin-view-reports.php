@@ -40,7 +40,6 @@
                                     Total Registered Users</div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php
-                                        // Query to get total number of users
                                         $result = mysqli_query($mysqli, "SELECT COUNT(CarOwner_ID) as total_users FROM car_owner_credentials");
                                         $row = mysqli_fetch_assoc($result);
                                         echo $row['total_users'];
@@ -62,7 +61,6 @@
                                     Total Appointments</div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php
-                                        // Query to get total number of appointments
                                         $result = mysqli_query($mysqli, "SELECT COUNT(Appointment_ID) as total_appointments FROM appointments");
                                         $row = mysqli_fetch_assoc($result);
                                         echo $row['total_appointments'];
@@ -87,7 +85,6 @@
                                     Total Estimates</div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php
-                                        // Query to get total estimates
                                         $result = mysqli_query($mysqli, "SELECT COUNT(Estimate_ID) as total_estimates FROM estimates");
                                         $row = mysqli_fetch_assoc($result);
                                         echo $row['total_estimates'];
@@ -110,7 +107,6 @@
                                     Total Mechanics</div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php
-                                        // Query to get total mechanics
                                         $result = mysqli_query($mysqli, "SELECT COUNT(Mech_ID) as total_mechanics FROM mechanic_credentials");
                                         $row = mysqli_fetch_assoc($result);
                                         echo $row['total_mechanics'];
@@ -133,8 +129,7 @@
                                     Total Feedbacks</div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php
-                                        // Query to get total feedbacks
-                                        $result = mysqli_query($mysqli, "SELECT COUNT(Feedback) as total_feedbacks FROM appointments");
+                                        $result = mysqli_query($mysqli, "SELECT COUNT(Feedback) as total_feedbacks FROM appointment_logs");
                                         $row = mysqli_fetch_assoc($result);
                                         echo $row['total_feedbacks'];
                                     ?>
@@ -258,7 +253,7 @@
           doc.text("Feedbacks:", 10, yOffset);
           yOffset += 10;
           const feedbacks = <?php
-              $result = mysqli_query($mysqli, "SELECT a.Feedback, cs.Service_Desc FROM appointments a JOIN car_services cs ON a.Service_ID = cs.Service_ID WHERE a.Feedback IS NOT NULL");
+              $result = mysqli_query($mysqli, "SELECT Feedback, Service FROM appointment_logs WHERE Feedback IS NOT NULL");
               $rows = [];
               while ($row = mysqli_fetch_assoc($result)) {
                   $rows[] = $row;
@@ -270,7 +265,7 @@
                   head: [['Feedback', 'Service Description']],
                   body: feedbacks.map(feedback => [
                       feedback.Feedback,
-                      feedback.Service_Desc
+                      feedback.Service
                   ]),
                   startY: yOffset
               });

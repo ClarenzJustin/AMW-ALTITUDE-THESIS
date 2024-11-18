@@ -127,6 +127,11 @@ $aid = $_SESSION['a_id'];
 
 <?php include('vendor/inc/footer.php'); ?>
 
+<!-- Scroll to Top Button-->
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+
 <!-- Logout Modal-->
 <?php include('vendor/inc/logoutModal.php'); ?>
 
