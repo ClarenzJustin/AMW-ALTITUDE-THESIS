@@ -84,19 +84,20 @@ try {
     }
     $stmt->close();
 
-    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Job_Order, a.Date, a.Time, s.Service_Desc, a.Car_ID,
-                              a.Location, a.Status, a.Release_Date, s.Service_Fee, ci.Model AS Car_Model
-                              FROM appointments a
-                              JOIN car_services s ON a.Service_ID = s.Service_ID
-                              JOIN car_information ci ON a.Car_ID = ci.Car_ID
-                              WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
-                              AND a.Status IN ('Done', 'Complete')
-                              ORDER BY
-                                  CASE WHEN a.Status = 'Done' THEN 1
-                                       WHEN a.Status = 'Complete' THEN 2
-                                  END,
-                                  a.Date DESC,
-                                  a.Time DESC";
+    $doneAppointmentsQuery = "SELECT a.Appointment_ID, a.Job_Order, a.Date, a.Time, al.Service, a.Car_ID,
+                                      a.Location, a.Status, al.Release_Date, s.Service_Fee, ci.Model AS Car_Model
+                               FROM appointments a
+                               JOIN car_services s ON a.Service_ID = s.Service_ID
+                               JOIN car_information ci ON a.Car_ID = ci.Car_ID
+                               LEFT JOIN appointment_logs al ON a.Job_Order = al.Job_Order  -- Added the join with appointment_logs
+                               WHERE a.Car_ID IN (SELECT Car_ID FROM car_information WHERE CarOwner_ID = ?)
+                               AND a.Status IN ('Done', 'Complete')
+                               ORDER BY
+                                   CASE WHEN a.Status = 'Done' THEN 1
+                                        WHEN a.Status = 'Complete' THEN 2
+                                   END,
+                                   a.Date DESC,
+                                   a.Time DESC";
 
     $stmt = $conn->prepare($doneAppointmentsQuery);
     if ($stmt === false) {
@@ -164,8 +165,11 @@ try {
                     <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Date']); ?></div>
                 </div>
             </button>
-
             <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
+                <div class="appointment-detail">
+                    <label>Job Order:</label>
+                    <span><?php echo htmlspecialchars($appointment['Job_Order']); ?></span>
+                </div>
                 <div class="appointment-detail">
                     <label>Time:</label>
                     <span><?php if ($appointment['Time'] === '00:00:00'){
@@ -173,10 +177,6 @@ try {
                         } else {
                             echo htmlspecialchars($appointment['Time']);
                         }?></span>
-                </div>
-                <div class="appointment-detail">
-                    <label>Fee:</label>
-                    <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
                 </div>
                 <div class="appointment-detail">
                     <label>Mechanic:</label>
@@ -220,19 +220,19 @@ try {
             <button class="appointment-btn" onclick="toggleDetails('<?php echo $appointment['Appointment_ID']; ?>')">
                 <div class="appointment-info">
                     <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Car_Model']); ?></div>
-                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Service_Desc']); ?></div>
+                    <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Service']); ?></div>
                     <div class="appointment-info-item"><?php echo htmlspecialchars($appointment['Date']); ?></div>
                 </div>s
             </button>
 
             <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
                 <div class="appointment-detail">
-                    <label>Time:</label>
-                    <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
+                    <label>Job Order:</label>
+                    <span><?php echo 'po ' . htmlspecialchars($appointment['Job_Order']); ?></span>
                 </div>
                 <div class="appointment-detail">
-                    <label>Fee:</label>
-                    <span>₱<?php echo htmlspecialchars($appointment['Service_Fee']); ?></span>
+                    <label>Time:</label>
+                    <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
                 </div>
                 <div class="appointment-detail">
                     <label>Mechanic:</label>

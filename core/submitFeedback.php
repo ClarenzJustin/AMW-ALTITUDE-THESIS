@@ -36,75 +36,28 @@ function getMechanicList($Appointment_ID): string
 if (isset($_POST['appointment_id']) && isset($_POST['feedback'])) {
     $appointment_id = $_POST['appointment_id'];
     $feedback = empty($_POST['feedback']) ? 'None' : $_POST['feedback'];
-    $status = 'Complete';
-    $view = 0;
-    $mechanic = getMechanicList($appointment_id);
 
-    $logQuery = "SELECT a. Job_Order, a.Date, a.Location, cs.Service_Desc,
-            CONCAT(co.F_Name, ' ', co.L_Name) AS Vehicle_Owner,
-            ci.Plate_Num,
-            CONCAT(ci.Brand, ' ', ci.Model, ' ', ci.Year, ' ', ci.Fuel_Type) AS Car_Info
-        FROM appointments AS a
-        JOIN car_information AS ci ON ci.Car_ID = a.Car_ID
-        JOIN car_owner_credentials AS co ON co.CarOwner_ID = ci.CarOwner_ID
-        JOIN car_services AS cs ON cs.Service_ID = a.Service_ID
-        WHERE a.Appointment_ID = ?";
+    $updateFeedbackQuery = "UPDATE appointment_logs
+                            SET Feedback = ?
+                            WHERE Job_Order = (SELECT Job_Order FROM appointments WHERE Appointment_ID = ?)";
+    $stmtUpdateFeedback = $conn->prepare($updateFeedbackQuery);
+    $stmtUpdateFeedback->bind_param("si", $feedback, $appointment_id);
 
-    $stmtLog = $conn->prepare($logQuery);
-    $stmtLog->bind_param("i", $appointment_id);
-    $stmtLog->execute();
-    $stmtLog->bind_result($job_order, $date, $location, $service_desc, $vehicle_owner, $plate_num, $car_info);
+    if ($stmtUpdateFeedback->execute()) {
+        $updateStatusQuery = "UPDATE appointments
+                              SET Status = 'Complete'
+                              WHERE Appointment_ID = ?";
+        $stmtUpdateStatus = $conn->prepare($updateStatusQuery);
+        $stmtUpdateStatus->bind_param("i", $appointment_id);
+        $stmtUpdateStatus->execute();
 
-    if ($stmtLog->fetch()) {
-        $logData = [
-            'job_order' => $job_order,
-            'date' => $date,
-            'service_desc' => $service_desc,
-            'vehicle_owner' => $vehicle_owner,
-            'plate_num' => $plate_num,
-            'car_info' => $car_info,
-            'location' => $location,
-            'feedback' => $feedback
-        ];
+        echo "<script>alert('Thank you for submitting feedback! The status has been updated to Complete.');
+              window.location.href = '../views/myAppointments.php';</script>";
     } else {
-        echo "Error fetching appointment details.";
+        echo "<script>alert('Error updating feedback.');</script>";
     }
-    $stmtLog->close();
 
-    if (isset($logData)) {
-
-        $insertLogQuery = "INSERT INTO appointment_logs (Job_Order, Plate_Num, Car_Info, Vehicle_Owner, Service, Mechanic, Date, Location, Feedback, View)
-                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        $stmtInsertLog = $conn->prepare($insertLogQuery);
-
-        if ($stmtInsertLog === false) {
-            die("Error preparing insert statement: " . $conn->error);
-        }
-
-        $stmtInsertLog->bind_param(
-            "issssssssi",
-            $logData['job_order'],
-            $logData['plate_num'],
-            $logData['car_info'],
-            $logData['vehicle_owner'],
-            $logData['service_desc'],
-            $mechanic,
-            $logData['date'],
-            $logData['location'],
-            $logData['feedback'],
-            $view
-        );
-
-        if ($stmtInsertLog->execute()) {
-            echo "<script>alert('Thank you for submitting feedback! Log created successfully.');
-                  window.location.href = '../views/myAppointments.php';</script>";
-        } else {
-            echo "Error inserting into appointment logs.";
-        }
-
-        $stmtInsertLog->close();
-    }
-} else {
-    echo "Invalid request.";
+    $stmtUpdateFeedback->close();
+    $stmtUpdateStatus->close();
 }
 ?>
