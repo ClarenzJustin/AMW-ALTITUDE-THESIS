@@ -61,7 +61,7 @@ try {
     $carOwnerID = $ownerData['CarOwner_ID'];
     $stmt->close();
 
-    $appointmentsQuery = "SELECT a.Appointment_ID, a.Date, a.Time, s.Service_Desc, a.Car_ID, 
+    $appointmentsQuery = "SELECT a.Appointment_ID, a.Job_Order, a.Date, a.Time, s.Service_Desc, a.Car_ID, 
                           a.Location, a.Status, a.Estimated_Date, s.Service_Fee, ci.Model AS Car_Model
                           FROM appointments a
                           JOIN car_services s ON a.Service_ID = s.Service_ID
@@ -166,13 +166,13 @@ try {
                 </div>
             </button>
             <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
-                <div class="appointment-detail">
-                    <label>Job Order:</label>
-                    <span><?php echo htmlspecialchars($appointment['Job_Order']); ?></span>
-                </div>
+<!--                <div class="appointment-detail">-->
+<!--                    <label>Job Order:</label>-->
+<!--                    <span>--><?php //echo htmlspecialchars($appointment['Job_Order']); ?><!--</span>-->
+<!--                </div>-->
                 <div class="appointment-detail">
                     <label>Time:</label>
-                    <span><?php if ($appointment['Time'] === '00:00:00'){
+                    <span><?php if ($appointment['Time'] === null){
                             echo htmlspecialchars("No time is assigned at the moment");
                         } else {
                             echo htmlspecialchars($appointment['Time']);
