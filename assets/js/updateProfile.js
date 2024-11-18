@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function validateName(name) {
-        return /^[A-Za-z-]+$/.test(name);
+        return /^[A-Za-z-\s]+$/.test(name);
     }
 
     function validateMobile(mobile) {

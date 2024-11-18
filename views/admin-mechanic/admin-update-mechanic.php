@@ -105,7 +105,7 @@ if (isset($_POST['update_mech'])) {
         $stmt_admin_password->store_result();
         $stmt_admin_password->bind_result($stored_admin_password);
         $stmt_admin_password->fetch();
-        if (!password_verify($admin_password, $stored_admin_password)) {
+        if ($admin_password === $stored_admin_password) {
             $err = 'Incorrect admin password!';
         }
     }
