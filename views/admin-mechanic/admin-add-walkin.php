@@ -53,7 +53,6 @@ if (isset($_POST['add_walk-in'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <?php include('vendor/inc/head.php'); ?>
@@ -96,12 +95,12 @@ if (isset($_POST['add_walk-in'])) {
                             <div class="form-group">
                                 <label for="plate">Plate Number</label>
                                 <input type="text" class="form-control" id="plate" name="plate"
-                                             value="<?php echo htmlspecialchars($plate ?? ''); ?>" required>
+                                       value="<?php echo htmlspecialchars($plate ?? ''); ?>" required>
                             </div>
                             <div class="form-group">
                                 <label for="vehicle">Vehicle Information</label>
                                 <input type="text" class="form-control" id="vehicle" name="vehicle"
-                                             value="<?php echo htmlspecialchars($vehicle ?? ''); ?>" required>
+                                       value="<?php echo htmlspecialchars($vehicle ?? ''); ?>" required>
                             </div>
                             <div class="form-group">
                                 <label for="service">Service</label>
@@ -144,7 +143,6 @@ if (isset($_POST['add_walk-in'])) {
                             </div>
                             <button type="submit" name="add_walk-in" class="btn btn-primary">Add Walk-In</button>
                         </form>
-                         <!-- End Form-->
                     </div>
                 </div>
             <hr>
@@ -174,6 +172,42 @@ if (isset($_POST['add_walk-in'])) {
     <script src="vendor/js/demo/datatables-demo.js"></script>
     <script src="vendor/js/demo/chart-area-demo.js"></script>
     <script src="vendor/js/swal.js"></script>
+    <script>
+        // Function to sanitize the vehicle owner, vehicle info, and plate number inputs
+        function sanitizeInput(input, type) {
+            let sanitizedValue = input.value;
+
+            if (type === 'vehicle_owner' || type === 'vehicle_info') {
+                // Allow letters, numbers, period, hyphen, and spaces between words
+                sanitizedValue = sanitizedValue.replace(/[^a-zA-Z0-9.-\s]/g, ''); // Allow only valid characters
+                // Replace multiple spaces with a single space
+                sanitizedValue = sanitizedValue.replace(/\s+/g, ' ');
+                // Capitalize the first letter of each word
+                sanitizedValue = sanitizedValue.replace(/\b\w/g, function(char) {
+                    return char.toUpperCase();
+                });
+            } else if (type === 'plate_number') {
+                // Plate number: Allow only letters and numbers, no spaces or special characters
+                sanitizedValue = sanitizedValue.replace(/[^a-zA-Z0-9]/g, ''); // Only allow letters and numbers
+                sanitizedValue = sanitizedValue.toUpperCase(); // Convert to uppercase
+            }
+
+            input.value = sanitizedValue;
+        }
+
+        // Attach event listeners to sanitize the fields as the user types
+        document.getElementById('w_name').addEventListener('input', function() {
+            sanitizeInput(this, 'vehicle_owner');
+        });
+
+        document.getElementById('vehicle').addEventListener('input', function() {
+            sanitizeInput(this, 'vehicle_info');
+        });
+
+        document.getElementById('plate').addEventListener('input', function() {
+            sanitizeInput(this, 'plate_number');
+        });
+    </script>
 
 </body>
 </html>

@@ -119,11 +119,11 @@
                       <td>
                         <?php
                           if ($row->Status == 'Accepted') {
-                            echo '<span class="badge badge-warning">Pending</span>';
+                            echo '<span class="badge badge-secondary">Accepted</span>';
                           } elseif ($row->Status == 'Pending') {
-                            echo '<span class="badge badge-success">Done</span>';
+                            echo '<span class="badge badge-warning">Pending</span>';
                           } elseif ($row->Status == 'Done') {
-                            echo '<span class="badge badge-secondary">Done</span>';
+                            echo '<span class="badge badge-success">Done</span>';
                           }
                         ?>
                       </td>
