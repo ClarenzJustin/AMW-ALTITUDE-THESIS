@@ -40,7 +40,7 @@ foreach ($apIDs as $appointmentID) {
     SELECT ap.Estimated_Date, ap.Service_ID, cs.Service_Desc
     FROM appointments ap
     JOIN car_services cs ON ap.Service_ID = cs.Service_ID
-    WHERE ap.Appointment_ID = ? AND ap.Status = 'Pending' AND ap.status != 'Done'
+    WHERE ap.Appointment_ID = ? AND ap.Status != 'Done' AND ap.Status != 'Rejected' AND ap.Status != 'Cancelled' 
 ";
 
     $stmt = $mysqli->prepare($sql);
@@ -60,7 +60,7 @@ foreach ($apIDs as $appointmentID) {
             ];
         }
     } else {
-        if ($result->num_rows === 0) {
+        if ($result->num_rows < 0) {
             $no_appointments_message = "No appointments found for this mechanic.";
         }
     }
@@ -152,8 +152,9 @@ foreach ($apIDs as $appointmentID) {
             start: app.start,
             // Assign CSS classes based on status
             classNames: [
-                app.status === 'Done' ? 'appointment-completed' : 
-                (app.status === 'Requested' || app.status === 'Pending' ? 'appointment-pending' : 'appointment-other')
+                app.status === 'Done' ? 'appointment-completed' :
+                app.status === 'Pending' ? 'appointment-pending' :
+                app.status === 'Accepted' ? 'appointment-other' : 'appointment-other'
             ],
             description: app.status
         })),

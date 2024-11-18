@@ -96,9 +96,9 @@ if (isset($_POST['status']) && isset($_POST['appointment_id'])) {
                                             <td><?php echo 'po ' . htmlspecialchars($row->Job_Order); ?></td>
                                             <td><?php echo htmlspecialchars($row->Vehicle_Owner); ?></td>
                                             <td><?php echo htmlspecialchars($row->Date); ?></td>
-                                            <td><?php echo htmlspecialchars($row->Mechanics); ?></td>
                                             <td><?php echo htmlspecialchars($row->Time); ?></td>
                                             <td><?php echo htmlspecialchars($row->Plate_Num); ?></td>
+                                            <td><?php echo htmlspecialchars($row->Mechanics); ?></td>
                                             <td><?php echo htmlspecialchars($row->Service_Desc); ?></td>
                                             <td><?php echo htmlspecialchars($row->Location); ?></td>
                                             <td>

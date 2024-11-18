@@ -19,7 +19,7 @@ if (isset($_GET['date'])) {
         JOIN car_information ci ON ap.Car_ID = ci.Car_ID
         JOIN car_services cs ON ap.Service_ID = cs.Service_ID
         JOIN car_owner_credentials co ON ci.CarOwner_ID = co.CarOwner_ID
-        WHERE ap.Estimated_Date = ? AND ap.Status = 'Pending' AND ap.status != 'Done'
+        WHERE ap.Estimated_Date = ? AND ap.Status != 'Rejected' AND ap.status != 'Done' AND ap.Status != 'Cancelled'
     ";
 
     $stmt = $mysqli->prepare($sql);

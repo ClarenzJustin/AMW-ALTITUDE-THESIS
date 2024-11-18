@@ -168,7 +168,11 @@ try {
             <div id="details-<?php echo $appointment['Appointment_ID']; ?>" class="appointment-details">
                 <div class="appointment-detail">
                     <label>Time:</label>
-                    <span><?php echo htmlspecialchars($appointment['Time']); ?></span>
+                    <span><?php if ($appointment['Time'] === '00:00:00'){
+                            echo htmlspecialchars("No time is assigned at the moment");
+                        } else {
+                            echo htmlspecialchars($appointment['Time']);
+                        }?></span>
                 </div>
                 <div class="appointment-detail">
                     <label>Fee:</label>
