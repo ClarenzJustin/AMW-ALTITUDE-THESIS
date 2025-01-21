@@ -249,8 +249,8 @@
             <span class="modal-close" id="close-terms-btn">&times;</span>
             <div class="modal-header">Terms and Privacy Policy</div>
             <div class="modal-body">
-                <h4>Effective Date: </h4>
-                <h4>Last Updated: </h4>
+                <h4>Effective Date: 1/1/2025 </h4>
+                <h4>Last Updated: 1/1/2025 </h4>
 
                 <h4>1. Introduction</h4>
                 <p>Welcome to Altitude! By using Altitude, you agree to be bound by these Terms and Privacy Policy.
@@ -367,8 +367,8 @@
                 <p>If you have any questions or concerns about these Terms and Privacy Policy, please contact us with
                     the following:</p>
                 <ul>
-                    <li>Phone Number:</li>
-                    <li>Email Address:</li>
+                    <li>Phone Number: 0922 887 6800</li>
+                    <li>Email Address: admin.autobarts@gmail.com</li>
                 </ul>
             </div>
         </div>
