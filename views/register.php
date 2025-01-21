@@ -7,148 +7,191 @@
     <title>Registration</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
     <style>
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 60px 20px;
-            animation: fadeIn 0.3s ease;
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
         }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+        to {
+            opacity: 1;
         }
+    }
 
+    .modal-content {
+        background-color: #ffffff;
+        margin: auto;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        width: 90%;
+        max-width: 600px;
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-body {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #555;
+        max-height: 250px;
+        overflow-y: auto;
+        margin-bottom: 15px;
+    }
+
+    .modal-footer {
+        text-align: right;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .terms-btn {
+        display: inline-block;
+        margin-top: 15px;
+        cursor: pointer;
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .terms-btn:hover {
+        text-decoration: underline;
+    }
+
+    .error-message {
+        color: #ff4d4f;
+        font-size: 12px;
+        display: none;
+    }
+
+    .modal-close {
+        color: #999;
+        font-size: 25px;
+        text-decoration: none;
+        cursor: pointer;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus {
+        color: #333;
+    }
+
+    .registration-form {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+
+    .terms-container {
+        margin-bottom: 20px;
+        font-weight: lighter;
+        color: white;
+        font-size: small;
+    }
+
+    .register-btn-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .done-btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        opacity: 0.6;
+        pointer-events: none;
+        font-size: 14px;
+    }
+
+    .done-btn.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Mobile-specific styles */
+    @media (max-width: 768px) {
         .modal-content {
-            background-color: #ffffff;
-            margin: auto;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            width: 100%;
-            max-width: 600px;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateY(-20px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+            padding: 15px;
         }
 
         .modal-header {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            font-size: 18px;
         }
 
         .modal-body {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #555;
-            max-height: 300px;
-            overflow-y: auto;
-            margin-bottom: 20px;
-        }
-
-        .modal-footer {
-            text-align: right;
-            padding-top: 10px;
-            border-top: 1px solid #ddd;
-            margin-top: 10px;
+            font-size: 14px;
         }
 
         .terms-btn {
-            display: inline-block;
-            margin-top: 15px;
-            cursor: pointer;
-            color: #007bff;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .terms-btn:hover {
-            text-decoration: underline;
-        }
-
-        .error-message {
-            color: #ff4d4f;
-            font-size: 14px;
-            display: none;
-        }
-
-        .modal-close {
-            color: #999;
-            font-size: 30px;
-            text-decoration: none;
-            cursor: pointer;
-            position: absolute;
-            top: 10px;
-            right: 15px;
-        }
-        .modal-close:hover,
-        .modal-close:focus {
-            color: #333;
-        }
-
-
-        /* Additional styles for form elements */
-        .registration-form {
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .terms-container {
-            margin-bottom: 20px;
-            font-weight: lighter;
-            color: white;
-            font-size: small;
-        }
-
-        .register-btn-container {
-            display: flex;
-            justify-content: center;
+            font-size: 12px;
         }
 
         .done-btn {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            opacity: 0.6;
-            pointer-events: none;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .modal-header {
+            font-size: 16px;
         }
 
-        .done-btn.active {
-            opacity: 1;
-            pointer-events: auto;
+        .modal-body {
+            font-size: 12px;
         }
-    </style>
+
+        .done-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .modal-close {
+            font-size: 20px;
+        }
+    }
+</style>
+
 </head>
 
 <body>
