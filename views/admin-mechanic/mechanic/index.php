@@ -5,7 +5,6 @@ include('../vendor/inc/checklogin.php');
 check_login();
 $aid = $_SESSION['a_id'];
 
-// Get the current date and the start of the week
 $currentDate = new DateTime();
 $currentWeekStart = new DateTime();
 $currentWeekStart->modify('monday this week');
@@ -17,7 +16,6 @@ $nextWeekStart->modify('monday next week');
 $nextWeekEnd = new DateTime();
 $nextWeekEnd->modify('sunday next week');
 
-// Fetch mechanic's username
 $query = "SELECT Username FROM accounts WHERE Acc_ID = ?";
 $stmt = $mysqli->prepare($query);
 $stmt->bind_param("i", $aid);
@@ -26,7 +24,6 @@ $stmt->bind_result($username);
 $stmt->fetch();
 $stmt->close();
 
-// Fetch mechanic ID from mechanic_credentials
 $mechQuery = "SELECT Mech_ID FROM mechanic_credentials WHERE Acc_ID = ?";
 $mechStmt = $mysqli->prepare($mechQuery);
 $mechStmt->bind_param("i", $aid);
@@ -51,7 +48,6 @@ while ($row = $appointmentResult->fetch_assoc()){
 }
 
 foreach ($apIDs as $apID) {
-    // Fetch tasks assigned to the mechanic from appointments
     $taskQuery = "
     SELECT ci.Brand, ci.Model, ci.Plate_Num, cs.Service_Desc, ap.Date, ap.Time, ap.Location, ap.Status, ap.Estimated_Date
     FROM appointments ap
@@ -65,22 +61,18 @@ foreach ($apIDs as $apID) {
         die("Failed to prepare statement: " . $mysqli->error);
     }
 
-    $taskStmt->bind_param("i", $apID); // Bind the correct Appointment ID
+    $taskStmt->bind_param("i", $apID);
     $taskStmt->execute();
     $taskResult = $taskStmt->get_result();
 
-    // Iterate over the fetched results
     while ($taskRow = $taskResult->fetch_assoc()) {
-        $taskDate = new DateTime($taskRow['Date']);            // Task Date
-        $estimatedDate = new DateTime($taskRow['Estimated_Date']); // Estimated Date
+        $taskDate = new DateTime($taskRow['Date']);
+        $estimatedDate = new DateTime($taskRow['Estimated_Date']);
 
-        // Check if the task is in the current week
         $isThisWeek = $estimatedDate >= $currentWeekStart && $estimatedDate <= $currentWeekEnd;
 
-        // Check if the task is in the next week
         $isNextWeek = $estimatedDate >= $nextWeekStart && $estimatedDate <= $nextWeekEnd;
 
-        // Append task details to the tasks array
         $tasks[] = [
             'brand' => $taskRow['Brand'],
             'model' => $taskRow['Model'],
@@ -96,7 +88,7 @@ foreach ($apIDs as $apID) {
         ];
     }
 
-    $taskStmt->close(); // Close the statement for each iteration
+    $taskStmt->close();
 }
 ?>
 
@@ -122,7 +114,6 @@ foreach ($apIDs as $apID) {
         </button>
     </div>
 
-    <!-- Search Input Field -->
     <input type="text" id="searchInput" class="search-bar" placeholder="Search tasks..." style="display:none;">
 
     <ul class="task-list" id="taskList">
@@ -131,7 +122,6 @@ foreach ($apIDs as $apID) {
     <?php else : ?>
         <?php foreach ($tasks as $index => $task) : ?>
             <li class="task-item" data-task="task<?php echo $index; ?>" data-service="<?php echo htmlspecialchars($task['service']); ?>">
-                <!-- Circle Color Logic: Red for this week, Green for next week, Grey for later -->
                 <span class="circle 
                     <?php 
                         if ($task['is_this_week']) {
@@ -157,14 +147,9 @@ foreach ($apIDs as $apID) {
         <?php endforeach; ?>
     <?php endif; ?>
 </ul>
-
-
-    <!-- No tasks found message -->
     <p id="noTasksMessage" class="no-tasks-message" style="display:none;">Task does not exist.</p>
 </div>
 
-
-    
 <div class="mech-footer">
         <button class="mech-footer-button" onclick="location.href='index.php'">
             <img src="mechanic.png" alt="Tasks">
@@ -185,7 +170,6 @@ foreach ($apIDs as $apID) {
     </div>
     
     <script>
-        // Toggle visibility of task details on click
         document.getElementById('taskList').addEventListener('click', function(event) {
             if (event.target.tagName === 'LI') {
                 const detailsDiv = event.target.nextElementSibling;
@@ -193,7 +177,6 @@ foreach ($apIDs as $apID) {
             }
         });
 
-        // JavaScript to handle search functionality
 document.getElementById('searchButton').addEventListener('click', function() {
     const searchInput = document.getElementById('searchInput');
     searchInput.style.display = searchInput.style.display === 'none' ? 'block' : 'none';
@@ -207,14 +190,13 @@ document.getElementById('searchInput').addEventListener('input', function() {
     tasks.forEach(function(task) {
         const serviceText = task.getAttribute('data-service').toLowerCase();
         if (serviceText.includes(searchQuery)) {
-            task.style.display = 'block'; // Show matching task
+            task.style.display = 'block';
             foundTask = true;
         } else {
-            task.style.display = 'none'; // Hide non-matching task
+            task.style.display = 'none';
         }
     });
 
-    // Show "No Tasks Found" message if no tasks are displayed
     const noTasksMessage = document.getElementById('noTasksMessage');
     if (foundTask) {
         noTasksMessage.style.display = 'none';

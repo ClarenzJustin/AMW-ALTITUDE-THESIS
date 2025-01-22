@@ -111,7 +111,7 @@ if (isset($_POST['add_mechanic'])) {
             $imgContent = file_get_contents($imgFile);
         } else {
             // Use a default image if none is uploaded
-            $imgContent = file_get_contents('database/default-profile.png');
+            $imgContent = file_get_contents('database/bartsLogo.png');
         }
 
         // Hash password only if no errors

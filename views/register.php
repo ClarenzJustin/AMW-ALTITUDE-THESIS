@@ -222,7 +222,7 @@
             <div class="error-message" id="userNameError">Invalid username! </div>
 
             <h6> Phone Number </h6>
-            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number" pattern="[0-9]{11}" maxlength="11" required>
+            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number (9784738273)" pattern="[0-9]{11}" maxlength="10" required>
 
 
             <h6> Password </h6>
@@ -243,7 +243,6 @@
         </form>
     </div>
 
-    <!-- Modal for Terms and Conditions -->
     <div id="terms-modal" class="modal">
         <div class="modal-content">
             <span class="modal-close" id="close-terms-btn">&times;</span>
@@ -375,7 +374,6 @@
     </div>
 
     <script>
-        // Terms and Conditions modal control
         const openTermsBtn = document.getElementById('open-terms-btn');
         const termsModal = document.getElementById('terms-modal');
         const closeTermsBtn = document.getElementById('close-terms-btn');
@@ -387,12 +385,10 @@
             termsModal.style.display = "block";
         });
 
-        // Close the terms modal
         closeTermsBtn.addEventListener('click', () => {
             termsModal.style.display = "none";
         });
 
-        // Disable or enable the Done button based on checkbox state
         agreeTermsCheckbox.addEventListener('change', () => {
             if (agreeTermsCheckbox.checked) {
                 doneBtn.classList.add('active');

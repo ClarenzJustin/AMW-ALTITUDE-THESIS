@@ -2,7 +2,7 @@
 session_start();
 include('vendor/inc/config.php');
 
-$error = ""; // Initialize error variable
+$error = "";
 
 if (isset($_POST['login'])) {
     $uname = $_POST['uname'];
@@ -30,7 +30,6 @@ if (isset($_POST['login'])) {
                     $stmt->fetch();
 
                     if ($Acc_Type === 'CarOwner') {
-                        // If the account is a CarOwner, show "Account Not Found" regardless of the password
                         $error = "Access Denied: Account Not Found";
                     } elseif (password_verify($pwd, $hashed_pwd)) {
                         $_SESSION['a_id'] = $Acc_ID;
@@ -65,7 +64,6 @@ if (isset($_POST['login'])) {
 }
 ?>
 
-<!-- HTML part -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -147,7 +145,6 @@ if (isset($_POST['login'])) {
         </div>
     </div>
 
-    <!-- Bootstrap core JavaScript -->
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>

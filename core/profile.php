@@ -8,7 +8,6 @@ if (!isset($_SESSION['username'])) {
 
 $username = $_SESSION['username'];
 
-// First, query for account type
 $sql = "SELECT Acc_ID, Acc_Type FROM accounts WHERE Username = ?";
 if ($stmt = $conn->prepare($sql)) {
     $stmt->bind_param("s", $username);
@@ -18,7 +17,7 @@ if ($stmt = $conn->prepare($sql)) {
     if ($result->num_rows > 0) {
         $row = $result->fetch_assoc();
         $accountType = $row['Acc_Type'];
-        $accID = $row['Acc_ID'];  // Save the account ID for the next query
+        $accID = $row['Acc_ID'];
     } else {
         echo "No user found!";
         exit();
@@ -31,7 +30,7 @@ if ($accountType == 'Mechanic') {
     $sql = "SELECT F_Name AS firstName, L_Name AS lastName, Phone_Number AS mobileNumber
             FROM mechanic_credentials WHERE Acc_ID = ?";
 } else {
-   
+
     $sql = "SELECT F_Name AS firstName, L_Name AS lastName, Phone_Number AS mobileNumber, Address AS address
             FROM car_owner_credentials WHERE Acc_ID = ?";
 }
@@ -56,7 +55,6 @@ if ($stmt = $conn->prepare($sql)) {
 
 $conn->close();
 ?>
-
 
 <script type="text/javascript">
     window.onload = function() {

@@ -1,13 +1,12 @@
 <?php
 require('db.php');
 session_start();
+include('vendor/inc/config.php');
 
 $username = $_POST['userName'];
 $password = $_POST['password'];
 
-// Modify query to select Acc_ID along with other fields
-$loginSQL = "SELECT Acc_ID, Password, Username, Acc_Type, Status FROM accounts WHERE Username = ? AND Acc_Type = 'CarOwner'";
-
+$loginSQL = "SELECT Acc_ID, Password, Username, Acc_Type, Status FROM accounts WHERE Username = ?";
 $loginstmt = $conn->prepare($loginSQL);
 $loginstmt->bind_param("s", $username);
 $loginstmt->execute();
@@ -20,41 +19,42 @@ if ($result->num_rows > 0) {
     if (password_verify($password, $row['Password'])) {
 
         $status = htmlspecialchars($row['Status']);
+        $acc_type = $row['Acc_Type'];
 
-        if ($status === "Online"){
-            echo "<script>
-                    alert('Sorry, your account is currently logged in in another device.')
-                    window.location.href = '../index.php';
-                  </script>";
+        if ($status === "Online") {
+            $_SESSION['login_error'] = 'Access Denied: Account Already Logged In';
+            header("Location: ../index.php");
+            exit();
         } else {
-
-            // Store Acc_ID, Username, and Acc_Type in session
+            $_SESSION['a_id'] = $row['Acc_ID'];
             $_SESSION['Acc_ID'] = $row['Acc_ID'];
             $_SESSION['username'] = $row['Username'];
-            $_SESSION['acc_type'] = $row['Acc_Type'];
+            $_SESSION['acc_type'] = $acc_type;
 
-            // Update user status to 'Online'
             $updateStatusSQL = "UPDATE accounts SET Status = 'Online' WHERE Username = ?";
             $updateStatusStmt = $conn->prepare($updateStatusSQL);
             $updateStatusStmt->bind_param("s", $username);
             $updateStatusStmt->execute();
             $updateStatusStmt->close();
 
-            // Redirect to homepage
-            header("Location: ../views/homepage.php");
+            if ($acc_type === 'CarOwner') {
+                header("Location: ../views/homepage.php");
+            } elseif ($acc_type === 'Mechanic') {
+                header("Location: ../views/admin-mechanic/mechanic/index.php");
+            } elseif ($acc_type === 'Admin') {
+                header("Location: ../views/admin-mechanic/admin-dashboard.php");
+            }
             exit();
         }
     } else {
-        echo "<script>
-               alert('Invalid username or password');
-               window.location.href = '../index.php';
-              </script>";
+        $_SESSION['login_error'] = 'Access Denied: Incorrect Password';
+        header("Location: ../index.php");
+        exit();
     }
 } else {
-    echo "<script>
-           alert('Account not found');
-           window.location.href = '../index.php';
-          </script>";
+    $_SESSION['login_error'] = 'Access Denied: Account Not Found';
+    header("Location: ../index.php");
+    exit();
 }
 
 $loginstmt->close();
