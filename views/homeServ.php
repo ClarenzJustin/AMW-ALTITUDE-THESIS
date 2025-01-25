@@ -184,6 +184,9 @@ try {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
 </head>
 <body class="service-body">
+    <div class="backButton">
+        <button class="#" onclick="history.back()">Back</button>
+    </div>
     <div class="service-popup-container" id="servicePopup">
         <h2 class="popup-title">Home Service</h2>
         <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>

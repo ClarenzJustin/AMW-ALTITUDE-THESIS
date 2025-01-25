@@ -1,5 +1,25 @@
 <?php
 session_start();
+
+require('core/db.php');
+
+if (isset($_SESSION['username'])) {
+    $username = $_SESSION['username'];
+
+    $updateStatusSQL = "UPDATE accounts  SET Status = 'Offline' WHERE Username = ?";
+    $updateStatusStmt = $conn->prepare($updateStatusSQL);
+
+    if ($updateStatusStmt) {
+        $updateStatusStmt->bind_param("s", $username);
+        $updateStatusStmt->execute();
+        $updateStatusStmt->close();
+    } else {
+        die("Error preparing statement: " . $conn->error);
+    }
+
+    session_unset();
+    session_destroy();
+}
 ?>
 
 <!DOCTYPE html>
