@@ -11,6 +11,10 @@ $carStmt = $conn->prepare($carQuery);
 $carStmt->bind_param("i", $loggedInAccID);
 $carStmt->execute();
 $carResult = $carStmt->get_result();
+
+$appointmentQuery = "SELECT Car_ID FROM appointments WHERE Car_ID = ? AND Status IN ('Pending', 'Requested')";
+$appointmentStmt = $conn->prepare($appointmentQuery);
+$appointmentStmt->bind_param("i", $carID);
 ?>
 
 <!DOCTYPE html>
@@ -41,6 +45,17 @@ $carResult = $carStmt->get_result();
                <?php
                if ($carResult->num_rows > 0) {
                    while ($carRow = $carResult->fetch_assoc()) {
+                       $carID = $carRow['Car_ID'];
+                       
+                       // Check if the car has a pending or requested appointment
+                       $appointmentStmt->execute();
+                       $appointmentStmt->store_result();
+                       
+                       $disabled = '';
+                       if ($appointmentStmt->num_rows > 0) {
+                           $disabled = 'disabled';  // Disable the button
+                       }
+
                        echo "<tr>
                                <td>" . htmlspecialchars($carRow['Brand']) . "</td>
                                <td>" . htmlspecialchars($carRow['Model']) . "</td>
@@ -49,7 +64,7 @@ $carResult = $carStmt->get_result();
                                <td>" . htmlspecialchars($carRow['Fuel_Type']) . "</td>
                                <td>
                                    <button onclick=\"location.href='carHistory.php?Car_ID=" . $carRow['Car_ID'] . "'\">History</button>
-                                   <button onclick=\"location.href='updateVehicle.php?Car_ID=" . $carRow['Car_ID'] . "'\">Update</button>
+                                   <button onclick=\"location.href='updateVehicle.php?Car_ID=" . $carRow['Car_ID'] . "'\" $disabled>Update</button>
                                </td>
                              </tr>";
                    }
@@ -77,7 +92,7 @@ $carResult = $carStmt->get_result();
         <button class="home-footer-button" onclick="location.href='carList.php'">
             <img src="../assets/images/car-register.png" alt="Car Register">
             <span>Your Vehicles</span>
-    </button>
+        </button>
         <button class="home-footer-button" onclick="location.href='profile_form.php'">
             <img src="../assets/images/user-profile.png" alt="Profile">
             <span>Profile</span>
@@ -87,6 +102,7 @@ $carResult = $carStmt->get_result();
 </html>
 
 <?php
+$appointmentStmt->close();
 $carStmt->close();
 $conn->close();
 ?>
