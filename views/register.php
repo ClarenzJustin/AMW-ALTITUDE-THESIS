@@ -222,7 +222,7 @@
             <div class="error-message" id="userNameError">Invalid username! </div>
 
             <h6> Phone Number </h6>
-            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number (9784738273)" pattern="[0-9]{11}" maxlength="10" required>
+            <input type="tel" id="pNum" name="pNum" placeholder="Phone Number (9784738273)" pattern="[1-9][0-9]{9}" maxlength="10" required>
 
 
             <h6> Password </h6>
