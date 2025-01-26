@@ -25,7 +25,7 @@
 }
 
 .service-card {
-    background-color: #ffffff;
+    ground-color: #ffffff;
     border-radius: 15px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
     width: 250px;
@@ -182,4 +182,64 @@
 
 .popup-close-button:hover {
     color: #000;
+}
+
+.backButton {
+    display: flex;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    gap: 8px;
+}
+
+.back-btn .icon {
+    font-size: 18px;
+}
+
+.back-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.back-btn:active {
+    background-color: #004080;
+}
+
+@media (max-width: 768px) {
+    .back-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .back-btn .icon {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+
+    .backButton {
+        justify-content: left;
+    }
+
+    .back-btn .icon {
+        font-size: 14px;
+    }
 }

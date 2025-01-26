@@ -1,112 +1,111 @@
-/* Apply background color to body */
-      body {
-          background-color: #1360B6 !important; /* Ensures the body background stays consistent */
-          opacity: 0;
-          transition: opacity 1s ease-in-out;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          min-height: 100vh;
-          margin: 0;
-      }
+body {
+    background-color: #1360B6 !important; /* Ensures the body background stays consistent */
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
 
-      /* Fade-in effect when page loads */
-      body.loaded {
-          opacity: 1;
-      }
+/* Fade-in effect when page loads */
+body.loaded {
+    opacity: 1;
+}
 
-      /* Ensure consistent background for the entire section */
-      .bg-primary {
-          background-color: #1360B6 !important; /* Same background color for the section */
-      }
+/* Ensure consistent background for the entire section */
+.bg-primary {
+    background-color: #1360B6 !important; /* Same background color for the section */
+}
 
-      /* Fade-in animation for elements with different delays */
-      .fade-in {
-          opacity: 0;
-          animation: fadeInAnimation 1s forwards;
-      }
+/* Fade-in animation for elements with different delays */
+.fade-in {
+    opacity: 0;
+    animation: fadeInAnimation 1s forwards;
+}
 
-      .logo {
-          animation-delay: 0s; /* Logo appears first */
-      }
+.logo {
+    animation-delay: 0s; /* Logo appears first */
+}
 
-      .trusted {
-          animation-delay: 0.5s; /* "Your Trusted Car Services" appears second */
-      }
+.trusted {
+    animation-delay: 0.5s; /* "Your Trusted Car Services" appears second */
+}
 
-      .form-section {
-          animation-delay: 1s; /* Form appears third */
-      }
+.form-section {
+    animation-delay: 1s; /* Form appears third */
+}
 
-      /* Keyframes for fade-in animation */
-      @keyframes fadeInAnimation {
-          0% {
-              opacity: 0;
-          }
-          100% {
-              opacity: 1;
-          }
-      }
+/* Keyframes for fade-in animation */
+@keyframes fadeInAnimation {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
 
-      /* Card Animation - Slide in from the right */
-      .card {
-          transform: translateX(100%);
-          opacity: 0;
-          transition: transform 0.5s ease, opacity 0.5s ease;
-      }
+/* Card Animation - Slide in from the right */
+.card {
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
 
-      body.loaded .card {
-          transform: translateX(0);
-          opacity: 1;
-      }
+body.loaded .card {
+    transform: translateX(0);
+    opacity: 1;
+}
 
-      /* Form Input transition - Smooth focus effect */
-      .form-control {
-          transition: border-color 0.3s ease, box-shadow 0.3s ease;
-      }
+/* Form Input transition - Smooth focus effect */
+.form-control {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
 
-      .form-control:focus {
-          border-color: #0056b3;
-          box-shadow: 0 0 5px rgba(0, 86, 179, 0.5);
-      }
+.form-control:focus {
+    border-color: #0056b3;
+    box-shadow: 0 0 5px rgba(0, 86, 179, 0.5);
+}
 
-      /* Button Hover transition */
-      .btn-primary {
-          transition: background-color 0.3s ease, transform 0.2s ease;
-      }
+/* Button Hover transition */
+.btn-primary {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
 
-      .btn-primary:hover {
-          background-color: #0056b3;
-          transform: translateY(-2px);
-      }
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
 
-      /* Fade-in error message */
-      .alert {
-          opacity: 0;
-          transition: opacity 1s ease-in-out;
-      }
+/* Fade-in error message */
+.alert {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
 
-      .alert.show {
-          opacity: 1;
-      }
+.alert.show {
+    opacity: 1;
+}
 
 
-      /* Hide trusted text and paragraph on mobile screens */
-      @media (max-width: 767px) {
-          .form-section {
-              margin-bottom: 0;
-              padding-bottom: 0;
-          }
+/* Hide trusted text and paragraph on mobile screens */
+@media (max-width: 767px) {
+    .form-section {
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
 
-          .d-flex.gap-2.gap-md-4.flex-column.flex-md-row.justify-content-md-end.mt-4 {
-              margin-top: 0;
-          }
+    .d-flex.gap-2.gap-md-4.flex-column.flex-md-row.justify-content-md-end.mt-4 {
+        margin-top: 0;
+    }
 
-          .card-body {
-              padding-bottom: 0;
-          }
+    .card-body {
+        padding-bottom: 0;
+    }
 
-          .trusted {
-              display: none; /* Hide 'Your Trusted Car Services' */
-          }
-      }
+    .trusted {
+        display: none; /* Hide 'Your Trusted Car Services' */
+    }
+}

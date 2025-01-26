@@ -168,6 +168,12 @@ try {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
 </head>
 <body class="service-body">
+<div class="backButton">
+    <button class="back-btn" onclick="history.back()">
+        <span class="icon">&#8592;</span> Back
+    </button>
+</div>
+</div>
     <div class="service-popup-container" id="servicePopup">
         <h2 class="popup-title">Shop Appointment</h2>
         <p>Service: <?php echo htmlspecialchars($serviceDesc); ?></p>
