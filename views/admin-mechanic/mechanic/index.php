@@ -49,12 +49,11 @@ while ($row = $appointmentResult->fetch_assoc()){
 
 foreach ($apIDs as $apID) {
     $taskQuery = "
-    SELECT ci.Brand, ci.Model, ci.Plate_Num, cs.Service_Desc, ap.Date, ap.Time, ap.Location, ap.Status, ap.Estimated_Date
-    FROM appointments ap
-    JOIN car_information ci ON ap.Car_ID = ci.Car_ID
-    JOIN car_services cs ON ap.Service_ID = cs.Service_ID
-    WHERE ap.Appointment_ID = ? AND ap.Status != 'Done'
-    ";
+        SELECT ci.Brand, ci.Model, ci.Plate_Num, cs.Service_Desc, ap.Date, ap.Time, ap.Location, ap.Status, ap.Estimated_Date
+        FROM appointments ap
+        JOIN car_information ci ON ap.Car_ID = ci.Car_ID
+        JOIN car_services cs ON ap.Service_ID = cs.Service_ID
+        WHERE ap.Appointment_ID = ? AND ap.Status NOT IN ('Done', 'Complete')";
 
     $taskStmt = $mysqli->prepare($taskQuery);
     if (!$taskStmt) {
