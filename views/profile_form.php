@@ -4,16 +4,24 @@ require('../core/profile.php');
 require('../core/db.php');
 
 $loggedInAccID = $_SESSION['Acc_ID']; 
-$carQuery = "SELECT Plate_Num FROM car_information WHERE CarOwner_ID = (SELECT CarOwner_ID FROM car_owner_credentials WHERE Acc_ID = ?)";
-$carStmt = $conn->prepare($carQuery);
-$carStmt->bind_param("i", $loggedInAccID);
-$carStmt->execute();
-$carResult = $carStmt->get_result();
 
-$cars = [];
-while ($carRow = $carResult->fetch_assoc()) {
-    $cars[] = $carRow['Plate_Num'];
-}
+// Query to check if any cars owned by the user have appointments not marked as "Done"
+$disableButtonQuery = "
+    SELECT 1 
+    FROM appointments a
+    INNER JOIN car_information c ON a.Car_ID = c.Car_ID
+    INNER JOIN car_owner_credentials co ON c.CarOwner_ID = co.CarOwner_ID
+    WHERE co.Acc_ID = ? AND a.Status != 'Done'
+    LIMIT 1
+";
+
+$disableButtonStmt = $conn->prepare($disableButtonQuery);
+$disableButtonStmt->bind_param("i", $loggedInAccID);
+$disableButtonStmt->execute();
+$disableButtonResult = $disableButtonStmt->get_result();
+$disableUpdate = ($disableButtonResult->num_rows > 0); // If a result exists, disable the button
+
+$disableButtonStmt->close();
 ?>
 
 <!DOCTYPE html>
@@ -23,6 +31,15 @@ while ($carRow = $carResult->fetch_assoc()) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <style>
+        /* Styling for disabled button */
+        button:disabled {
+            background-color: gainsboro;
+            color: gray;
+            cursor: not-allowed;
+            border: 1px solid #ccc;
+        }
+    </style>
 </head>
 <body class="profile-page">
     <div class="profile-header">
@@ -51,7 +68,8 @@ while ($carRow = $carResult->fetch_assoc()) {
             <span class="value"><?php echo htmlspecialchars($address); ?></span>
         </div>
 
-        <button id="updateProfile" class="btn" alt="updateProfile">Update Profile</button>
+        <!-- Disable button if there are appointments not marked as "Done" -->
+        <button id="updateProfile" class="btn" alt="updateProfile" <?php echo $disableUpdate ? 'disabled' : ''; ?>>Update Profile</button>
         <div class="profile-dropdown">
             <button class="btn" type="button" onclick="location.href='carRegister.php'">Register a Vehicle</button>
         </div>
@@ -83,3 +101,7 @@ while ($carRow = $carResult->fetch_assoc()) {
     <script src="../assets/js/profileForm.js"></script>
 </body>
 </html>
+
+<?php
+$conn->close();
+?>
